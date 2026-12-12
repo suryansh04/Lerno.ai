@@ -134,7 +134,8 @@ def _speak(text: str, language: str) -> tuple[array.array, list[int]]:
         body["wordDurationsAsOriginalText"] = True
     data = _post(body)
     samples = from_wav(base64.b64decode(data["encodedAudio"]))
-    return samples, _align(text, data["wordDurations"])
+    # Since about Dec 2026 Murf sends the word times as null; speak() then spreads them.
+    return samples, _align(text, data.get("wordDurations") or [])
 
 
 def _speech(samples: array.array) -> tuple[int, int]:
@@ -161,7 +162,7 @@ def speak(text: str, language: str) -> Clip:
     # One sentence Murf spelled its own way must not cost the whole scene its word times, which the highlight and the
     # other languages need.
     if not starts:
-        log.warning("Murf words did not match, so the word times are spread: %s", text[:80])
+        log.warning("Murf words were missing or did not match, so the word times are spread: %s", text[:80])
         return Clip(clip, _spread(text, len(clip) / SAMPLE_RATE))
     lead_ms = first * 1000 / SAMPLE_RATE
     # Murf puts the first word at 0 ms, inside the silence we cut.
