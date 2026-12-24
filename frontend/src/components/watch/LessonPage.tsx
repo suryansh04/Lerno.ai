@@ -189,6 +189,8 @@ export default function LessonPage({ lesson, name, refresh, className }: LessonP
     setWatched((list) => (list.includes(scene) ? list : [...list, scene]));
     setProgress((p) => ({ ...p, [scene]: 1 }));
     setOverlay("quiz");
+    // An open card would cover the quiz. A student typing in one keeps it, or the next letters would act as shortcuts.
+    if (!document.activeElement?.matches("[data-card] :is(input, textarea)")) setCard(null);
   };
 
   const next = () => (scenes[index + 1] ? go(scenes[index + 1].position) : setOverlay("complete"));
