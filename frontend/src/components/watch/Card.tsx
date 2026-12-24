@@ -1,4 +1,4 @@
-import { X } from "@phosphor-icons/react";
+import { X } from "@keyline-icons/react";
 import type { ReactNode } from "react";
 
 import { ICON_BUTTON } from "@/components/app/Sidebar";
@@ -33,7 +33,7 @@ export default function Card({ title, open, onClose, chip, footer, children }: C
         <b className="text-[15px] font-semibold">{title}</b>
         {chip}
         <button type="button" onClick={onClose} aria-label="Close" className={cn(ICON_BUTTON, "ml-auto")}>
-          <X size={18} />
+          <X size={16} />
         </button>
       </div>
       <div

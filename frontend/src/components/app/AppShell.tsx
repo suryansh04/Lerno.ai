@@ -1,4 +1,4 @@
-import { List } from "@phosphor-icons/react";
+import { Menu } from "@keyline-icons/react";
 import { useState } from "react";
 import { Outlet } from "react-router";
 
@@ -38,7 +38,7 @@ export default function AppShell() {
         {/* Three columns keep the logo centred; the account lives in the sidebar, so the right is empty. */}
         <div className="grid h-14 w-full flex-none grid-cols-[1fr_auto_1fr] items-center lg:hidden">
           <button type="button" onClick={() => setDrawer(true)} aria-label="Open lessons" className={ICON_BUTTON}>
-            <List size={18} />
+            <Menu size={20} />
           </button>
           <span className="flex items-center gap-2 font-semibold">
             <LogoIcon className="size-6" />

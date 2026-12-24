@@ -1,4 +1,5 @@
-import { ArrowRightIcon, BookmarkSimpleIcon, GridFourIcon, PercentIcon, TimerIcon } from "@phosphor-icons/react";
+import { ArrowRight, Grid2x2, Percent, Timer } from "@keyline-icons/react";
+import { Bookmark } from "@keyline-icons/react/fill";
 import { m, useInView, useReducedMotion, type Target, type Variants } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -66,8 +67,8 @@ const LEVELS = ["School", "High school", "College"];
 
 const RECENT = [
   ...DEMO_LESSONS.filter((lesson) => lesson !== LESSON),
-  { id: "bayes", title: "Explain Bayes' theorem", topic: "Probability", icon: PercentIcon },
-  { id: "eigen", title: "What is an eigenvector?", topic: "Linear algebra", icon: GridFourIcon },
+  { id: "bayes", title: "Explain Bayes' theorem", topic: "Probability", icon: Percent },
+  { id: "eigen", title: "What is an eigenvector?", topic: "Linear algebra", icon: Grid2x2 },
 ];
 
 export function AskPanel() {
@@ -98,7 +99,7 @@ export function AskPanel() {
 
         <div className="flex items-center justify-between gap-3 border-t border-white/6 pt-5">
           <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
-            <TimerIcon className="size-3.5" />
+            <Timer className="size-3.5" />
             Ready in about 2 min · Animated
           </span>
           <m.span
@@ -107,7 +108,7 @@ export function AskPanel() {
             className="bg-foreground text-background flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium shadow-[0_0_24px_rgba(155,124,255,0.25)]"
           >
             Generate lesson
-            <ArrowRightIcon weight="bold" className="size-3" />
+            <ArrowRight strokeWidth={3} className="size-3" />
           </m.span>
         </div>
 
@@ -358,7 +359,7 @@ export function ExplorePanel() {
             className="absolute bottom-11 max-w-[60%] -translate-x-1/2 rounded-lg border border-white/10 bg-[#101219]/95 px-3 py-2 text-xs leading-relaxed shadow-lg backdrop-blur"
           >
             <span className="text-accent-soft flex items-center gap-1.5 font-medium">
-              <BookmarkSimpleIcon weight="fill" className="size-3" />
+              <Bookmark className="size-3" />
               Note · {formatTime(NOTE_AT)}
             </span>
             <span className="text-secondary-foreground mt-0.5 hidden sm:block">

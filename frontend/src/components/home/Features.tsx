@@ -1,4 +1,4 @@
-import { SquaresFourIcon } from "@phosphor-icons/react";
+import { GridSquares } from "@keyline-icons/react/fill";
 import type { ComponentType } from "react";
 
 import {
@@ -48,7 +48,7 @@ function FeatureCell({ name, detail, Visual, className }: Feature) {
 export default function Features() {
   return (
     <section id="features" className="page-width py-20 md:py-28">
-      <SectionHeading tag="Features" icon={SquaresFourIcon} title="Everything you need to learn visually">
+      <SectionHeading tag="Features" icon={GridSquares} title="Everything you need to learn visually">
         Animated lessons at your level, with a tutor and notes, in one place.
       </SectionHeading>
 

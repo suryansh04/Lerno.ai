@@ -1,4 +1,5 @@
-import { ChartBarIcon, VectorTwoIcon, WaveSineIcon, type Icon } from "@phosphor-icons/react";
+import { ChartColumn, type IconProps, MoveUpRight, Waves } from "@keyline-icons/react";
+import type { ComponentType } from "react";
 
 type LessonId = "integrals" | "derivatives" | "vectors";
 
@@ -9,7 +10,7 @@ export interface Lesson {
   src: string;
   poster: string;
   label: string;
-  icon: Icon;
+  icon: ComponentType<IconProps>;
   start: number;
   duration: number;
   scenes: { at: number; title: string; narration: string }[];
@@ -24,7 +25,7 @@ export const DEMO_LESSONS: Lesson[] = [
     src: "/videos/area-under-curve.mp4",
     poster: "/videos/area-under-curve.webp",
     label: "An AI-generated Lerno lesson on finding the area under a curve",
-    icon: ChartBarIcon,
+    icon: ChartColumn,
     start: 2.5,
     duration: 37.2,
     scenes: [
@@ -55,7 +56,7 @@ export const DEMO_LESSONS: Lesson[] = [
     src: "/videos/sine-derivative.mp4",
     poster: "/videos/sine-derivative.webp",
     label: "An AI-generated Lerno lesson on the derivative of sin(x)",
-    icon: WaveSineIcon,
+    icon: Waves,
     start: 4.5,
     duration: 36.5,
     scenes: [
@@ -86,7 +87,7 @@ export const DEMO_LESSONS: Lesson[] = [
     src: "/videos/vectors.mp4",
     poster: "/videos/vectors.webp",
     label: "An AI-generated Lerno lesson on adding vectors tip to tail",
-    icon: VectorTwoIcon,
+    icon: MoveUpRight,
     start: 3.5,
     duration: 26.6,
     scenes: [

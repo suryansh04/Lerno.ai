@@ -1,4 +1,4 @@
-import { CaretDown } from "@phosphor-icons/react";
+import { ChevronDown } from "@keyline-icons/react";
 import { m, type MotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -166,8 +166,8 @@ export function PhoneIndex({ sections, active, minutes, position, onJump }: Inde
           {active < 0 ? "On this page" : sections[active].title}
         </span>
         <span className="text-muted-foreground flex-none tabular-nums">{timeLeft(minutes)}</span>
-        <CaretDown
-          size={13}
+        <ChevronDown
+          size={16}
           className={cn("text-muted-foreground flex-none transition-transform", open && "rotate-180")}
         />
       </button>

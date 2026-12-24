@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight } from "@keyline-icons/react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
 
@@ -116,7 +116,6 @@ export default function AskBox({
         ) : (
           <ArrowRight
             size={18}
-            weight="bold"
             className={cn(
               "ease-snappy transition-transform duration-[350ms]",
               value && "group-hover/send:translate-x-0.5",

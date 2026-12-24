@@ -1,4 +1,4 @@
-import { NotePencil } from "@phosphor-icons/react";
+import { SquarePen } from "@keyline-icons/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import ActionButton, { type ActionState } from "@/components/watch/ActionButton";
@@ -68,7 +68,7 @@ export default function NotesCard({
                 onClick={onAdd}
                 className="text-foreground rounded-tile focus-visible:ring-accent/60 flex h-10 w-full items-center justify-center gap-2 bg-white/8 text-[13px] font-medium transition-colors outline-none hover:bg-white/12 focus-visible:ring-2"
               >
-                <NotePencil size={16} />
+                <SquarePen size={16} />
                 <span className="tabular-nums">Add a note at {moment}</span>
               </button>
             )}

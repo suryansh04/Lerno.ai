@@ -1,4 +1,4 @@
-import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
+import { Eye, EyeOff } from "@keyline-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useState, type ReactNode } from "react";
 
@@ -21,7 +21,7 @@ interface PasswordFieldProps {
 export default function PasswordField({ label = "Password", error, action, hint, ...input }: PasswordFieldProps) {
   const [shown, setShown] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
-  const Eye = shown ? EyeSlashIcon : EyeIcon;
+  const EyeIcon = shown ? EyeOff : Eye;
 
   return (
     <Field id="password" label={label} error={error} action={action} note={capsLock ? "Caps Lock is on." : hint}>
@@ -54,7 +54,7 @@ export default function PasswordField({ label = "Password", error, action, hint,
               exit={{ opacity: 0, scale: 0.6, rotate: 30 }}
               transition={{ duration: 0.25, ease: EASE_EXPO }}
             >
-              <Eye className="size-4.5" />
+              <EyeIcon className="size-4.5" />
             </m.span>
           </AnimatePresence>
         </button>

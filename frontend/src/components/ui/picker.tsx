@@ -1,5 +1,5 @@
-import { CaretUpDown, Check, type Icon } from "@phosphor-icons/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Check, ChevronsUpDown, type IconProps } from "@keyline-icons/react";
+import { useEffect, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ interface PickerProps<T extends string> {
   // A short grey note beside an option, such as how long it takes.
   note?: (value: T) => string | undefined;
   // Up and down by default: the menu opens either way, by the room on screen.
-  icon?: Icon;
+  icon?: ComponentType<IconProps>;
 }
 
 // A label and a choice, in the site's own menu: the browser's list can't be styled on Windows.
@@ -25,7 +25,7 @@ export default function Picker<T extends string>({
   value,
   onPick,
   note,
-  icon: TriggerIcon = CaretUpDown,
+  icon: TriggerIcon = ChevronsUpDown,
 }: PickerProps<T>) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
@@ -94,7 +94,7 @@ export default function Picker<T extends string>({
         )}
       >
         <span id={`${id}-value`}>{options.find(([option]) => option === value)![1]}</span>
-        <TriggerIcon size={14} className="text-muted-foreground" />
+        <TriggerIcon size={16} className="text-muted-foreground" />
       </button>
 
       <div
@@ -124,7 +124,7 @@ export default function Picker<T extends string>({
           >
             {text}
             {value === option ? (
-              <Check size={14} className="text-accent-soft" />
+              <Check size={16} className="text-accent-soft" />
             ) : (
               note?.(option) && <span className="text-muted-foreground text-xs">{note(option)}</span>
             )}

@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight } from "@keyline-icons/react";
 import { m, useReducedMotion } from "motion/react";
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
 
@@ -50,7 +50,7 @@ export default function TopicSuggestion({ topic, suggestion, onTaken, ref }: Top
         {topic}
       </m.span>
       <m.span {...after(0.45)} aria-hidden="true" className="text-muted-foreground flex-none">
-        <ArrowRight size={13} />
+        <ArrowRight size={14} />
       </m.span>
       <m.button
         type="button"

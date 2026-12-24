@@ -1,4 +1,4 @@
-import { PathIcon } from "@phosphor-icons/react";
+import { Route2 } from "@keyline-icons/react/fill";
 import { useLenis } from "lenis/react";
 import {
   AnimatePresence,
@@ -212,7 +212,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="pt-4 pb-16 md:pb-20">
       <div className="page-width">
-        <SectionHeading tag="How it works" icon={PathIcon} title="From your question to a visual lesson">
+        <SectionHeading tag="How it works" icon={Route2} title="From your question to a visual lesson">
           Ask a question. Watch it come to life.
         </SectionHeading>
       </div>

@@ -1,4 +1,4 @@
-import { Plus, SidebarSimple } from "@phosphor-icons/react";
+import { PanelLeft, Plus } from "@keyline-icons/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
@@ -70,7 +70,7 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
             title={toggleLabel}
             className={cn(ICON_BUTTON, "absolute top-[14px] right-[14px] hidden lg:grid")}
           >
-            <SidebarSimple size={18} />
+            <PanelLeft size={16} />
           </button>
         </div>
 
@@ -84,7 +84,7 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
             rail && "lg:mx-2.5 lg:w-10",
           )}
         >
-          <Plus size={16} weight="bold" className="text-accent-soft flex-none" />
+          <Plus size={16} className="text-accent-soft flex-none" />
           <span className={FADE}>New lesson</span>
         </Link>
 

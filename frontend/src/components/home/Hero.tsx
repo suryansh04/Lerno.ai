@@ -1,4 +1,5 @@
-import { ChatCircleDotsIcon, PlayIcon, StackIcon, TimerIcon } from "@phosphor-icons/react";
+import { Layers, MessageMore, Timer } from "@keyline-icons/react";
+import { Play } from "@keyline-icons/react/fill";
 import { useState } from "react";
 
 import GradientText from "@/components/brand/GradientText";
@@ -8,9 +9,9 @@ import CtaLink from "@/components/ui/cta-link";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 
 const VALUES = [
-  { icon: StackIcon, label: "3 levels" },
-  { icon: TimerIcon, label: "Ready in about 2 minutes" },
-  { icon: ChatCircleDotsIcon, label: "AI tutor" },
+  { icon: Layers, label: "3 levels" },
+  { icon: Timer, label: "Ready in about 2 minutes" },
+  { icon: MessageMore, label: "AI tutor" },
 ];
 
 export default function Hero() {
@@ -54,7 +55,7 @@ export default function Hero() {
             >
               Watch demo
               <span className="grid size-8 place-items-center rounded-full bg-white/10">
-                <PlayIcon weight="fill" className="size-3.5" />
+                <Play className="size-3.5" />
               </span>
             </button>
           </HoverBorderGradient>
@@ -65,7 +66,7 @@ export default function Hero() {
           {VALUES.map(({ icon: Icon, label }, index) => (
             <li key={label} className="flex items-center gap-2">
               {index > 0 && <span aria-hidden="true" className="bg-border mr-4 hidden h-4 w-px sm:block" />}
-              <Icon weight="light" className="size-4 sm:size-5" />
+              <Icon strokeWidth={1.5} className="size-4 sm:size-5" />
               {label}
             </li>
           ))}

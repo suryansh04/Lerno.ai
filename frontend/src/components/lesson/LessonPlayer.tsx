@@ -1,4 +1,4 @@
-import { CornersInIcon, CornersOutIcon } from "@phosphor-icons/react";
+import { Maximize, Minimize } from "@keyline-icons/react";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -78,7 +78,7 @@ export default function LessonPlayer({ lesson, onSecond }: LessonPlayerProps) {
         {expanded && <CloseButton onClick={() => setExpanded(false)} className={cn(zooming && "opacity-0")} />}
         <VideoControls controls={controls} className={cn("transition-opacity duration-200", zooming && "opacity-0")}>
           <BarButton label={expanded ? "Shrink" : "Expand"} onClick={() => setExpanded((isExpanded) => !isExpanded)}>
-            {expanded ? <CornersInIcon className="size-4" /> : <CornersOutIcon className="size-4" />}
+            {expanded ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
           </BarButton>
         </VideoControls>
       </m.div>

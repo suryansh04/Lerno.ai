@@ -1,4 +1,4 @@
-import { CornersInIcon, CornersOutIcon, SpeakerHighIcon, SpeakerSlashIcon } from "@phosphor-icons/react";
+import { Maximize, Minimize, Volume, VolumeOff } from "@keyline-icons/react";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -91,10 +91,10 @@ function DemoPlayer({ onClose }: { onClose: () => void }) {
         <CloseButton ref={closeButton} onClick={close} />
         <VideoControls controls={controls}>
           <BarButton label={muted ? "Unmute" : "Mute"} onClick={() => setMuted(!muted)}>
-            {muted ? <SpeakerSlashIcon className="size-4" /> : <SpeakerHighIcon className="size-4" />}
+            {muted ? <VolumeOff className="size-4" /> : <Volume className="size-4" />}
           </BarButton>
           <BarButton label={fullscreen.full ? "Exit full screen" : "Full screen"} onClick={fullscreen.toggle}>
-            {fullscreen.full ? <CornersInIcon className="size-4" /> : <CornersOutIcon className="size-4" />}
+            {fullscreen.full ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
           </BarButton>
         </VideoControls>
       </m.section>

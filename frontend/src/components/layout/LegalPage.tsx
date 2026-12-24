@@ -1,4 +1,4 @@
-import { ArrowLeft } from "@phosphor-icons/react";
+import { ArrowLeft } from "@keyline-icons/react";
 import { type ReactNode, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
@@ -45,7 +45,7 @@ export default function LegalPage({
             }}
             className="text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft size={16} />
             Back
           </Link>
           <h1 className="mt-4 text-[32px] leading-tight font-semibold tracking-[-0.03em] sm:text-[40px]">{title}</h1>

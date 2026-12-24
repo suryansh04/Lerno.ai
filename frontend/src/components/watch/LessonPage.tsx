@@ -1,4 +1,5 @@
-import { CornersIn, CornersOut, NotePencil, Pause, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
+import { Maximize, Minimize, SquarePen, Volume, VolumeOff } from "@keyline-icons/react";
+import { Pause } from "@keyline-icons/react/fill";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { ICON_BUTTON } from "@/components/app/Sidebar";
@@ -429,7 +430,7 @@ export default function LessonPage({ lesson, name, refresh, className }: LessonP
                   )}
                 >
                   <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={CONTROL}>
-                    {playing ? <Pause size={18} weight="fill" /> : <PlayIcon size={16} />}
+                    {playing ? <Pause size={18} /> : <PlayIcon size={16} />}
                   </button>
                   <button
                     type="button"
@@ -438,7 +439,7 @@ export default function LessonPage({ lesson, name, refresh, className }: LessonP
                     aria-pressed={muted}
                     className={cn(CONTROL, muted && "text-accent-soft")}
                   >
-                    {muted ? <SpeakerSlash size={18} /> : <SpeakerHigh size={18} />}
+                    {muted ? <VolumeOff size={18} /> : <Volume size={18} />}
                   </button>
                   <TimeLabel video={videoEl} duration={duration} />
                   <Scrub
@@ -457,7 +458,7 @@ export default function LessonPage({ lesson, name, refresh, className }: LessonP
                     title={notesFull ? NOTES_FULL : undefined}
                     className={cn(CONTROL, "group relative disabled:cursor-default disabled:opacity-40")}
                   >
-                    <NotePencil size={18} />
+                    <SquarePen size={18} />
                     {!notesFull && <span className={HINT}>Add a note</span>}
                   </button>
                   <button
@@ -466,7 +467,7 @@ export default function LessonPage({ lesson, name, refresh, className }: LessonP
                     aria-label={fullscreen.full ? "Exit full screen" : "Full screen"}
                     className={CONTROL}
                   >
-                    {fullscreen.full ? <CornersIn size={18} /> : <CornersOut size={18} />}
+                    {fullscreen.full ? <Minimize size={18} /> : <Maximize size={18} />}
                   </button>
                 </div>
               </>

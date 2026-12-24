@@ -1,4 +1,9 @@
-import { ChatCircle, CheckCircle, NotePencil } from "@phosphor-icons/react";
+import { CircleCheck, Message, SquarePen } from "@keyline-icons/react";
+import {
+  CircleCheck as CircleCheckFill,
+  Message as MessageFill,
+  SquarePen as SquarePenFill,
+} from "@keyline-icons/react/fill";
 
 import { HINT } from "@/components/watch/shared";
 import { cn } from "@/lib/utils";
@@ -6,9 +11,9 @@ import { cn } from "@/lib/utils";
 export type CardName = "tutor" | "notes" | "quiz";
 
 const ITEMS = [
-  { name: "tutor", label: "Tutor", key: "T", Icon: ChatCircle },
-  { name: "notes", label: "Notes", key: "N", Icon: NotePencil },
-  { name: "quiz", label: "Quiz", key: "Q", Icon: CheckCircle },
+  { name: "tutor", label: "Tutor", key: "T", Icon: Message, OpenIcon: MessageFill },
+  { name: "notes", label: "Notes", key: "N", Icon: SquarePen, OpenIcon: SquarePenFill },
+  { name: "quiz", label: "Quiz", key: "Q", Icon: CircleCheck, OpenIcon: CircleCheckFill },
 ] as const;
 
 interface DockProps {
@@ -28,7 +33,7 @@ export default function Dock({ card, onPick }: DockProps) {
         "ease-snappy transition-[right] duration-[450ms] lg:right-(--rail-edge)",
       )}
     >
-      {ITEMS.map(({ name, label, key, Icon }) => (
+      {ITEMS.map(({ name, label, key, Icon, OpenIcon }) => (
         <button
           key={name}
           type="button"
@@ -44,7 +49,7 @@ export default function Dock({ card, onPick }: DockProps) {
               : "text-secondary-foreground hover:text-foreground sm:hover:bg-white/6",
           )}
         >
-          <Icon size={17} weight={card === name ? "fill" : "regular"} />
+          {card === name ? <OpenIcon size={16} /> : <Icon size={16} />}
           {label}
           <span className={HINT}>
             Press <kbd className="text-foreground font-sans">{key}</kbd>

@@ -1,4 +1,4 @@
-import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { Menu, X } from "@keyline-icons/react";
 import { m, MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -78,7 +78,7 @@ export default function Navbar() {
             aria-expanded={open}
             className="text-foreground rounded-lg p-2 md:hidden"
           >
-            {open ? <XIcon className="size-5" /> : <ListIcon className="size-5" />}
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </m.button>
         </m.nav>
 

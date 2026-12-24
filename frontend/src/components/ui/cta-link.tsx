@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowUpRight } from "@keyline-icons/react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
@@ -26,10 +26,7 @@ export default function CtaLink({ to, size = "md", children }: CtaLinkProps) {
     >
       <CtaReveal />
       {children}
-      <ArrowUpRightIcon
-        weight="bold"
-        className="cta-hover:translate-x-0.5 cta-hover:-translate-y-0.5 ease-snappy size-4 transition-transform duration-350 motion-reduce:transition-none"
-      />
+      <ArrowUpRight className="cta-hover:translate-x-0.5 cta-hover:-translate-y-0.5 ease-snappy size-4 transition-transform duration-350 motion-reduce:transition-none" />
     </Link>
   );
 }

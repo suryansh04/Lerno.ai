@@ -1,4 +1,4 @@
-import { CaretDownIcon } from "@phosphor-icons/react";
+import { ChevronDown } from "@keyline-icons/react";
 import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
@@ -92,7 +92,7 @@ export default function Demo() {
                   <span className="truncate">
                     Lerno · <span className="text-foreground">{lesson.title}</span>
                   </span>
-                  <CaretDownIcon weight="bold" className="text-foreground size-3 flex-none sm:hidden" />
+                  <ChevronDown strokeWidth={3} className="text-foreground size-3 flex-none sm:hidden" />
                   <select
                     aria-label="Example lesson"
                     value={lesson.id}

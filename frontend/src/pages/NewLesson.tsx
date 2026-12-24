@@ -1,4 +1,4 @@
-import { CaretDown } from "@phosphor-icons/react";
+import { ChevronDown } from "@keyline-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useOutletContext } from "react-router";
@@ -191,7 +191,7 @@ export default function NewLesson() {
         </div>
 
         <div className="mt-3.5 flex flex-col items-center gap-2.5 px-1.5 sm:flex-row sm:justify-between sm:gap-4">
-          <Picker label="Explain it for" options={LEVEL_OPTIONS} value={level} onPick={setLevel} icon={CaretDown} />
+          <Picker label="Explain it for" options={LEVEL_OPTIONS} value={level} onPick={setLevel} icon={ChevronDown} />
           {hint && (
             <span className={cn("text-xs tabular-nums", tooShort || full ? "text-danger" : "text-muted-foreground")}>
               {hint}

@@ -1,4 +1,4 @@
-import { Check, SidebarSimple, WarningCircle } from "@phosphor-icons/react";
+import { Check, CircleAlert, PanelRight } from "@keyline-icons/react";
 
 import { ICON_BUTTON } from "@/components/app/Sidebar";
 import Thumbnail from "@/components/app/Thumbnail";
@@ -116,7 +116,7 @@ export default function ScenesPanel(props: ScenesPanelProps) {
           aria-label={strip ? "Show scenes" : "Collapse scenes"}
           className={cn(ICON_BUTTON, "hidden lg:grid", !strip && "ml-auto")}
         >
-          <SidebarSimple size={18} mirrored />
+          <PanelRight size={16} />
         </button>
       </div>
       {strip ? <Filmstrip {...props} /> : <SceneList {...props} />}
@@ -170,7 +170,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                     )}
                   </>
                 ) : (
-                  <WarningCircle size={20} />
+                  <CircleAlert size={20} />
                 )}
               </div>
               <div>
@@ -195,7 +195,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                     "Now playing"
                   ) : done ? (
                     <>
-                      <Check size={13} weight="bold" />
+                      <Check size={12} strokeWidth={3} />
                       Watched
                     </>
                   ) : kept > 0 ? (
@@ -264,7 +264,7 @@ function Filmstrip({ scenes, current, watched, progress, onSelect, video }: Scen
                   )}
                 </>
               ) : (
-                <WarningCircle size={14} />
+                <CircleAlert size={16} />
               )}
               <span className="text-foreground pointer-events-none absolute top-1/2 right-[52px] -translate-y-1/2 rounded-[7px] bg-[#1a1b26] px-2 py-1 text-xs whitespace-nowrap opacity-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                 {label}

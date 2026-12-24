@@ -1,4 +1,4 @@
-import { Check, CircleNotch } from "@phosphor-icons/react";
+import { Check, LoaderCircle } from "@keyline-icons/react";
 import { useLayoutEffect, useRef, type ButtonHTMLAttributes } from "react";
 
 import { cn } from "@/lib/utils";
@@ -51,8 +51,8 @@ export default function ActionButton({ state, labels, disabled, className, ...pr
               STATES[i] === state ? "opacity-100 delay-75 duration-150" : "opacity-0 duration-75",
             )}
           >
-            {i === 1 && <CircleNotch size="1.1em" className="motion-safe:animate-spin" />}
-            {i === 2 && <Check size="1.1em" weight="bold" />}
+            {i === 1 && <LoaderCircle size="1.1em" className="motion-safe:animate-spin" />}
+            {i === 2 && <Check size="1.1em" strokeWidth={2.5} />}
             {label}
           </span>
         ))}

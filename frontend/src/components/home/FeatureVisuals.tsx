@@ -1,4 +1,4 @@
-import { BookmarkSimpleIcon } from "@phosphor-icons/react";
+import { Bookmark } from "@keyline-icons/react/fill";
 import { AnimatePresence, m, useInView, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 
@@ -420,7 +420,7 @@ export function NotesVisual() {
           <span className="text-muted-foreground text-xs tabular-nums">
             Note · Scene {NOTE_SCENE} · <span className="text-accent-soft">{formatTime(NOTE_AT)}</span>
           </span>
-          <BookmarkSimpleIcon weight="fill" className="text-accent size-4" />
+          <Bookmark className="text-accent size-4" />
         </div>
         <p className="mt-2 font-medium">{AREA_LESSON.title}</p>
         <p className="text-secondary-foreground mt-1 leading-relaxed">

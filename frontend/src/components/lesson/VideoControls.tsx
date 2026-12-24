@@ -1,4 +1,5 @@
-import { PauseIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import { X } from "@keyline-icons/react";
+import { Pause, Play } from "@keyline-icons/react/fill";
 import type { ReactNode, RefObject } from "react";
 
 import type useVideoControls from "@/hooks/useVideoControls";
@@ -28,7 +29,7 @@ export default function VideoControls({
       )}
     >
       <BarButton label={playing ? "Pause" : "Play"} onClick={toggle}>
-        {playing ? <PauseIcon weight="fill" className="size-4" /> : <PlayIcon weight="fill" className="size-4" />}
+        {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
       </BarButton>
       <button ref={seekBarRef} type="button" onClick={seek} aria-label="Seek" className="relative h-6 flex-1">
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/18" />
@@ -76,7 +77,7 @@ export function CloseButton({ onClick, ref, className }: CloseButtonProps) {
         className,
       )}
     >
-      <XIcon className="size-4" />
+      <X className="size-4" />
     </button>
   );
 }

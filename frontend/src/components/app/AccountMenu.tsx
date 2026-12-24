@@ -1,4 +1,4 @@
-import { CaretUpDown, Keyboard, Lifebuoy, SignOut } from "@phosphor-icons/react";
+import { ChevronsUpDown, Keyboard, Lifebuoy, LogOut } from "@keyline-icons/react";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 
@@ -97,7 +97,7 @@ export default function AccountMenu() {
           <b className="block text-[13px] font-medium">{name}</b>
           <small className="text-muted-foreground block truncate text-[11px]">{user.email}</small>
         </span>
-        <CaretUpDown size={14} className={cn("text-muted-foreground mr-1 flex-none", FADE)} />
+        <ChevronsUpDown size={16} className={cn("text-muted-foreground mr-1 flex-none", FADE)} />
       </button>
 
       {createPortal(
@@ -110,9 +110,9 @@ export default function AccountMenu() {
           style={place.style}
           className={cn(
             "rounded-row fixed z-50 bg-[#12131b] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.55)]",
-            place.side === "right" ? "w-[248px] origin-bottom-left" : "origin-bottom",
-            "transition-[opacity,scale] duration-[140ms] ease-out",
-            open ? "scale-100 opacity-100" : "pointer-events-none scale-[0.96] opacity-0",
+            place.side === "right" && "w-[248px]",
+            "transition-opacity duration-[140ms] ease-out",
+            !open && "pointer-events-none opacity-0",
           )}
         >
           <div className="flex items-center gap-2.5 px-2 pt-1.5 pb-2.5">
@@ -137,7 +137,7 @@ export default function AccountMenu() {
             }
             className={cn(ITEM, "h-11")}
           >
-            <Lifebuoy size={15} className="flex-none" />
+            <Lifebuoy size={16} className="flex-none" />
             <span>
               Get help
               <small aria-live="polite" className="text-muted-foreground block text-[11px]">
@@ -154,7 +154,7 @@ export default function AccountMenu() {
             }}
             className={ITEM}
           >
-            <Keyboard size={15} />
+            <Keyboard size={16} />
             Keyboard shortcuts
           </button>
           <button
@@ -167,7 +167,7 @@ export default function AccountMenu() {
             }}
             className={ITEM}
           >
-            <SignOut size={15} />
+            <LogOut size={16} />
             Sign out
           </button>
           <div className="mx-1 my-1 h-px bg-white/7" />

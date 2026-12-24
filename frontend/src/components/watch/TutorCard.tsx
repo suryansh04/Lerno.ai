@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight } from "@keyline-icons/react";
 import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 
 import Card from "@/components/watch/Card";
@@ -67,7 +67,7 @@ export default function TutorCard({ open, onClose, tutor, moment, onAsk }: Tutor
                 draft.trim() && !locked ? "bg-foreground text-background" : "text-muted-foreground bg-[#1a1c26]",
               )}
             >
-              <ArrowRight size={16} weight="bold" />
+              <ArrowRight size={16} />
             </button>
           </form>
           {draft.length >= COUNTER_FROM && (
