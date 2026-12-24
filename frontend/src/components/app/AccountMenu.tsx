@@ -1,10 +1,11 @@
-import { CaretUpDown, Keyboard, SignOut } from "@phosphor-icons/react";
+import { CaretUpDown, Keyboard, Lifebuoy, SignOut } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 
 import Avatar from "@/components/app/Avatar";
 import ShortcutsDialog from "@/components/app/ShortcutsDialog";
 import { FADE } from "@/components/app/Sidebar";
+import { CONTACT, LEGAL_LINKS } from "@/content/site-links";
 import useAuth from "@/hooks/useAuth";
 import { userName } from "@/lib/auth";
 import signOut from "@/lib/signOut";
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 const GAP = 8;
 const WIDE = 1024;
+const ITEMS = "[role=menuitem]";
 const ITEM =
   "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 w-full items-center gap-2.5 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
 
@@ -20,6 +22,7 @@ export default function AccountMenu() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [shortcuts, setShortcuts] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [place, setPlace] = useState<{ style: CSSProperties; side: "right" | "top" }>({ style: {}, side: "top" });
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -33,6 +36,7 @@ export default function AccountMenu() {
         ? { side: "right", style: { left: sidebar.right + GAP, bottom: window.innerHeight - row.bottom } }
         : { side: "top", style: { left: row.left, bottom: window.innerHeight - row.top + 6, width: row.width } },
     );
+    setCopied(false);
     setOpen(true);
   };
 
@@ -43,7 +47,7 @@ export default function AccountMenu() {
 
   useEffect(() => {
     if (!open) return;
-    menu.current?.querySelector("button")?.focus();
+    menu.current?.querySelector<HTMLElement>(ITEMS)?.focus();
     const outside = (event: PointerEvent) => {
       const target = event.target as Node;
       if (!menu.current?.contains(target) && !trigger.current?.contains(target)) setOpen(false);
@@ -59,8 +63,8 @@ export default function AccountMenu() {
 
   // The menu pattern: arrows move between items, Esc closes and returns to the row, Tab leaves.
   const onKey = (event: KeyboardEvent) => {
-    const items = [...menu.current!.querySelectorAll("button")];
-    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    const items = [...menu.current!.querySelectorAll<HTMLElement>(ITEMS)];
+    const at = items.indexOf(document.activeElement as HTMLElement);
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       items[(at + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
@@ -121,6 +125,26 @@ export default function AccountMenu() {
             </span>
           </div>
           <div className="mx-1 mb-1 h-px bg-white/7" />
+          {/* Copies too: with no mail app set up, a mail link does nothing. */}
+          <a
+            href={`mailto:${CONTACT}`}
+            role="menuitem"
+            onClick={() =>
+              navigator.clipboard.writeText(CONTACT).then(
+                () => setCopied(true),
+                () => {},
+              )
+            }
+            className={cn(ITEM, "h-11")}
+          >
+            <Lifebuoy size={15} className="flex-none" />
+            <span>
+              Get help
+              <small aria-live="polite" className="text-muted-foreground block text-[11px]">
+                {copied ? "Address copied" : CONTACT}
+              </small>
+            </span>
+          </a>
           <button
             type="button"
             role="menuitem"
@@ -146,6 +170,22 @@ export default function AccountMenu() {
             <SignOut size={15} />
             Sign out
           </button>
+          <div className="mx-1 my-1 h-px bg-white/7" />
+          <div className="flex">
+            {LEGAL_LINKS.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                role="menuitem"
+                onClick={() => close(false)}
+                className={cn(ITEM, "text-muted-foreground w-auto text-xs")}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>,
         document.body,
       )}

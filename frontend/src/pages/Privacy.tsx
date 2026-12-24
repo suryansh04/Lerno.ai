@@ -1,4 +1,5 @@
-import LegalPage, { CONTACT } from "@/components/layout/LegalPage";
+import LegalPage from "@/components/layout/LegalPage";
+import { CONTACT } from "@/content/site-links";
 
 const MAIL = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
@@ -209,6 +210,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
+      updated="24 December 2026"
       intro={
         <p>
           Lerno turns maths questions into short animated lessons. To do that, it needs a little of your data. This page

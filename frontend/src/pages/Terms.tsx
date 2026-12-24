@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
-import LegalPage, { CONTACT } from "@/components/layout/LegalPage";
+import LegalPage from "@/components/layout/LegalPage";
+import { CONTACT } from "@/content/site-links";
 
 const MAIL = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
@@ -171,6 +172,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of service"
+      updated="6 November 2026"
       intro={
         <p>
           These terms explain the rules for using Lerno, in plain words. The most important part: lessons are made by AI

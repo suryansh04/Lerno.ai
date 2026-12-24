@@ -7,16 +7,15 @@ import Footer from "@/components/layout/Footer";
 import { PhoneIndex, RailIndex } from "@/components/layout/LegalIndex";
 import useReading from "@/hooks/useReading";
 
-export const CONTACT = "support@lerno.dev";
-export const UPDATED = "6 November 2026";
-
 // Long legal text, set for reading: one narrow column, with an index that follows the reader.
 export default function LegalPage({
   title,
+  updated,
   intro,
   sections,
 }: {
   title: string;
+  updated: string;
   intro: ReactNode;
   sections: { id: string; title: string; body: ReactNode }[];
 }) {
@@ -50,7 +49,7 @@ export default function LegalPage({
             Back
           </Link>
           <h1 className="mt-4 text-[32px] leading-tight font-semibold tracking-[-0.03em] sm:text-[40px]">{title}</h1>
-          <p className="text-muted-foreground mt-3 text-sm">Last updated {UPDATED}</p>
+          <p className="text-muted-foreground mt-3 text-sm">Last updated {updated}</p>
           <div className="text-secondary-foreground mt-8 text-[15px] leading-7">{intro}</div>
 
           <PhoneIndex {...index} />

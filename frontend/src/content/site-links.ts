@@ -8,4 +8,6 @@ export const LEGAL_LINKS = [
   { label: "Privacy", href: "/privacy" },
 ];
 
+export const CONTACT = "support@lerno.dev";
+
 export const COPYRIGHT = `© ${new Date().getFullYear()} Lerno`;
