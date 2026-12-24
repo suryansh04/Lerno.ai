@@ -39,80 +39,63 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ data, rail, onToggleRail, open, onClose }: SidebarProps) {
+  const toggleLabel = rail ? "Show lessons" : "Hide lessons";
+
   return (
-    <aside
-      aria-label="Lessons"
-      data-rail={rail || undefined}
-      className={cn(
-        "group/sidebar bg-surface rounded-panel fixed inset-y-2 left-2 z-20 flex w-[min(300px,calc(100vw-48px))] flex-col overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_30px_80px_rgba(0,0,0,0.7)]",
-        "ease-snappy transition-[translate,width] duration-[450ms]",
-        open ? "translate-x-0" : "-translate-x-[calc(100%+16px)]",
-        "lg:relative lg:inset-auto lg:my-2.5 lg:ml-2.5 lg:translate-x-0 lg:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
-        rail ? "lg:w-[60px]" : "lg:w-[272px]",
-      )}
-    >
-      <div
-        className={cn(
-          "group/head relative flex h-[60px] flex-none items-center gap-2.5 pr-3 pl-4",
-          rail && "lg:pl-[17px]",
-        )}
-      >
-        <button
-          type="button"
-          onClick={rail ? onToggleRail : undefined}
-          tabIndex={rail ? 0 : -1}
-          className={cn(
-            "flex items-center gap-[9px] text-base font-semibold tracking-tight whitespace-nowrap",
-            !rail && "cursor-default",
-          )}
-        >
-          {/* In the rail the toggle takes the logo's place on hover: they swap, they never stack. */}
-          <LogoIcon
-            className={cn(
-              "size-[26px] flex-none transition-opacity duration-150",
-              rail && "lg:group-hover/head:opacity-0 lg:group-has-[[data-rail-toggle]:focus-visible]/head:opacity-0",
-            )}
-          />
+    <div data-rail={rail || undefined} className="group/sidebar lg:flex lg:h-svh lg:flex-col">
+      {/* `w-0 min-w-full` keeps the faded name from holding the narrow column open. */}
+      <div className="hidden h-[58px] w-0 min-w-full flex-none items-center overflow-hidden pl-[27px] lg:flex">
+        <Link to="/new" className="flex items-center gap-[9px] font-semibold tracking-tight whitespace-nowrap">
+          <LogoIcon className="size-[26px] flex-none" />
           <span className={FADE}>Lerno</span>
-        </button>
-        <button
-          type="button"
-          onClick={onToggleRail}
-          data-rail-toggle
-          aria-label={rail ? "Expand sidebar" : "Collapse sidebar"}
-          className={cn(
-            ICON_BUTTON,
-            "ml-auto hidden lg:grid",
-            rail &&
-              "absolute top-[14px] left-[14px] m-0 opacity-0 transition-[opacity,color,background-color] duration-150 group-hover/head:opacity-100 focus-visible:opacity-100",
-          )}
-        >
-          <SidebarSimple size={18} />
-        </button>
+        </Link>
       </div>
 
-      <Link
-        to="/new"
-        onClick={onClose}
+      <aside
+        aria-label="Lessons"
         className={cn(
-          "rounded-tile mx-3 mt-1 flex h-10 flex-none items-center gap-2.5 px-3 text-sm font-medium whitespace-nowrap",
-          RAISED_KEY,
-          PRESS,
-          rail && "lg:mx-2.5 lg:w-10",
+          "bg-surface rounded-panel fixed inset-y-2 left-2 z-20 flex w-[min(300px,calc(100vw-48px))] flex-col overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_30px_80px_rgba(0,0,0,0.7)]",
+          "ease-snappy transition-[translate,width] duration-[450ms]",
+          open ? "translate-x-0" : "-translate-x-[calc(100%+16px)]",
+          "lg:relative lg:inset-auto lg:mb-2.5 lg:ml-2.5 lg:min-h-0 lg:flex-1 lg:translate-x-0 lg:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
+          rail ? "lg:w-[60px]" : "lg:w-[272px]",
         )}
       >
-        <Plus size={16} weight="bold" className="text-accent-soft flex-none" />
-        <span className={FADE}>New lesson</span>
-      </Link>
+        <div className="relative flex h-[60px] flex-none items-center pl-4">
+          <b className={cn("text-[15px] font-semibold whitespace-nowrap", FADE)}>Your lessons</b>
+          <button
+            type="button"
+            onClick={onToggleRail}
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            className={cn(ICON_BUTTON, "absolute top-[14px] right-[14px] hidden lg:grid")}
+          >
+            <SidebarSimple size={18} />
+          </button>
+        </div>
 
-      <p className={cn("text-muted-foreground mx-4 mt-[22px] mb-1.5 text-xs whitespace-nowrap", FADE)}>Your lessons</p>
-      <LessonList data={data} onClose={onClose} />
+        <Link
+          to="/new"
+          onClick={onClose}
+          className={cn(
+            "rounded-tile mx-3 mt-1 flex h-10 flex-none items-center gap-2.5 px-3 text-sm font-medium whitespace-nowrap",
+            RAISED_KEY,
+            PRESS,
+            rail && "lg:mx-2.5 lg:w-10",
+          )}
+        >
+          <Plus size={16} weight="bold" className="text-accent-soft flex-none" />
+          <span className={FADE}>New lesson</span>
+        </Link>
 
-      <div className="grid flex-none gap-2.5 border-t border-white/5 p-3">
-        {data.usage && <UsageMeter {...data.usage} />}
-        <AccountMenu />
-      </div>
-    </aside>
+        <LessonList data={data} onClose={onClose} />
+
+        <div className="grid flex-none gap-2.5 border-t border-white/5 p-3">
+          {data.usage && <UsageMeter {...data.usage} />}
+          <AccountMenu />
+        </div>
+      </aside>
+    </div>
   );
 }
 
@@ -126,7 +109,13 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
   const repeated = new Set(names.filter((name, index) => names.indexOf(name) !== index));
 
   return (
-    <div className={cn("relative min-h-0 flex-1", FADE)}>
+    // Hidden, not only faded, in the rail: the Tab key must not reach lessons nobody can see.
+    <div
+      className={cn(
+        "relative mt-3 min-h-0 flex-1 transition-[opacity,visibility] duration-200",
+        "lg:group-data-rail/sidebar:invisible lg:group-data-rail/sidebar:opacity-0",
+      )}
+    >
       <ul data-lenis-prevent className="h-full [scrollbar-width:none] overflow-y-auto px-2">
         {failed && (
           <li className="text-muted-foreground px-2 py-1 text-xs whitespace-nowrap">Couldn't load your lessons.</li>
