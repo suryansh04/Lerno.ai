@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import AccountMenu from "@/components/app/AccountMenu";
 import LessonRow from "@/components/app/LessonRow";
 import Placeholder from "@/components/app/Placeholder";
+import RowMarks from "@/components/app/RowMarks";
 import { LogoIcon } from "@/components/brand/Logo";
 import type { AppData } from "@/hooks/useAppData";
 import { lessonName, type Usage } from "@/lib/api";
@@ -116,45 +117,49 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
         "lg:group-data-rail/sidebar:invisible lg:group-data-rail/sidebar:opacity-0",
       )}
     >
-      <ul data-lenis-prevent className="h-full [scrollbar-width:none] overflow-y-auto px-2">
-        {failed && (
-          <li className="text-muted-foreground px-2 py-1 text-xs whitespace-nowrap">Couldn't load your lessons.</li>
-        )}
-        {data.lessons?.length === 0 && (
-          <li>
-            <Suspense>
-              <EmptyLessons />
-            </Suspense>
-          </li>
-        )}
-        {data.lessons?.map((lesson, index) => (
-          <li
-            key={lesson.id}
-            className={cn(expected > 0 && "motion-safe:animate-enter")}
-            style={{ animationDelay: `${SETTLE_MS + Math.min(index, SKELETON_ROWS) * 35}ms` }}
-          >
-            <LessonRow
-              lesson={lesson}
-              repeated={repeated.has(lessonName(lesson))}
-              onOpen={onClose}
-              onRename={(title) => data.rename(lesson.id, title)}
-              onDelete={() => data.remove(lesson.id)}
-            />
-          </li>
-        ))}
-        {data.lessons && data.hasMore && data.more !== "failed" && <MoreRows onNear={data.loadMore} />}
-        {data.more === "failed" && (
-          <li>
-            <button
-              type="button"
-              onClick={data.loadMore}
-              className="text-muted-foreground hover:text-foreground px-2 py-1.5 text-xs whitespace-nowrap transition-colors"
+      <div data-lenis-prevent className="h-full [scrollbar-width:none] overflow-y-auto px-2">
+        <ul className="relative isolate">
+          <RowMarks />
+          {failed && (
+            <li className="text-muted-foreground px-2 py-1 text-xs whitespace-nowrap">Couldn't load your lessons.</li>
+          )}
+          {data.lessons?.length === 0 && (
+            <li>
+              <Suspense>
+                <EmptyLessons />
+              </Suspense>
+            </li>
+          )}
+          {data.lessons?.map((lesson, index) => (
+            <li
+              key={lesson.id}
+              data-path={`/lesson/${lesson.id}`}
+              className={cn(expected > 0 && "motion-safe:animate-enter")}
+              style={{ animationDelay: `${SETTLE_MS + Math.min(index, SKELETON_ROWS) * 35}ms` }}
             >
-              Couldn't load more. Try again
-            </button>
-          </li>
-        )}
-      </ul>
+              <LessonRow
+                lesson={lesson}
+                repeated={repeated.has(lessonName(lesson))}
+                onOpen={onClose}
+                onRename={(title) => data.rename(lesson.id, title)}
+                onDelete={() => data.remove(lesson.id)}
+              />
+            </li>
+          ))}
+          {data.lessons && data.hasMore && data.more !== "failed" && <MoreRows onNear={data.loadMore} />}
+          {data.more === "failed" && (
+            <li>
+              <button
+                type="button"
+                onClick={data.loadMore}
+                className="text-muted-foreground hover:text-foreground px-2 py-1.5 text-xs whitespace-nowrap transition-colors"
+              >
+                Couldn't load more. Try again
+              </button>
+            </li>
+          )}
+        </ul>
+      </div>
       {expected > 0 && (
         <Placeholder loading={!data.lessons && !data.failed} className="absolute inset-x-2 top-0">
           {Array.from({ length: expected }, (_, index) => (
@@ -184,7 +189,7 @@ function MoreRows({ onNear }: { onNear: () => void }) {
   useEffect(() => {
     const row = ref.current!;
     const observer = new IntersectionObserver((entries) => entries[0].isIntersecting && onNear(), {
-      root: row.closest("ul"),
+      root: row.closest("[data-lenis-prevent]"),
       rootMargin: LOAD_AHEAD,
     });
     observer.observe(row);

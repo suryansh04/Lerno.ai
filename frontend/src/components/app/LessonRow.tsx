@@ -49,9 +49,7 @@ export default function LessonRow({ lesson, repeated, onOpen, onRename, onDelete
           title={lesson.status === "failed" ? "Couldn't make this lesson" : lesson.topic}
           className={cn(
             "rounded-tile flex h-8 items-center gap-2.5 px-2 text-sm whitespace-nowrap transition-colors duration-200",
-            active
-              ? "text-foreground bg-accent/12"
-              : "text-secondary-foreground hover:text-foreground hover:bg-white/4",
+            active ? "text-foreground pointer-coarse:bg-accent/12" : "text-secondary-foreground hover:text-foreground",
             editable && "group-hover/row:pr-9 group-has-focus-visible/row:pr-9 pointer-coarse:pr-9",
           )}
         >
@@ -122,7 +120,9 @@ function RowMenu({ name, onRename, onDelete }: { name: string; onRename: () => v
     style.bottom = below ? "auto" : `${window.innerHeight - top + MENU_GAP}px`;
     style.right = `${window.innerWidth - right}px`;
     // It stays where it opened, so a scroll would leave it beside another lesson.
-    trigger.current!.closest("ul")?.addEventListener("scroll", () => menu.current?.hidePopover(), { once: true });
+    trigger
+      .current!.closest("[data-lenis-prevent]")
+      ?.addEventListener("scroll", () => menu.current?.hidePopover(), { once: true });
   };
 
   const pick = (action: () => void) => () => {

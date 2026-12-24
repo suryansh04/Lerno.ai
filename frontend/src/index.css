@@ -17,6 +17,19 @@
 @custom-variant cta-press (&:is(:where(.cta)[data-pressed] *));
 
 /* Lerno palette, dark only. */
+/* The lesson marks' edges, registered so each can slide at its own speed. */
+@property --mark-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --mark-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @theme {
   --font-sans: "Geist Variable", sans-serif;
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
