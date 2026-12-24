@@ -18,7 +18,7 @@ import useNotes, { type Note } from "@/hooks/useNotes";
 import useTutor from "@/hooks/useTutor";
 import useVideoTime from "@/hooks/useVideoTime";
 import useVoice from "@/hooks/useVoice";
-import { LEVELS, type Language, type LessonWithScenes, type Scene } from "@/lib/api";
+import { LEVEL_CLASSES, LEVELS, type Language, type LessonWithScenes, type Scene } from "@/lib/api";
 import { saveProgress, saveScenesRail, savedProgress, savedScenesRail } from "@/lib/saved";
 import { cn, formatTime } from "@/lib/utils";
 
@@ -312,7 +312,9 @@ export default function LessonPage({ lesson, refresh, className }: LessonPagePro
         <div className="pointer-events-none absolute -inset-x-4 inset-y-0 bg-[radial-gradient(550px_350px_at_50%_40%,rgba(122,96,230,0.16),transparent)] lg:inset-x-0" />
         {!online && <p className="text-muted-foreground relative mb-2 text-center text-xs">You're offline.</p>}
         <div className="relative mx-auto max-w-[min(1040px,max(440px,calc((100vh-330px)*16/9)))]">
-          <small className="text-muted-foreground text-[13px]">{LEVELS[lesson.audience]}</small>
+          <small className="text-muted-foreground text-[13px]">
+            Explained for {LEVELS[lesson.audience]} ({LEVEL_CLASSES[lesson.audience]})
+          </small>
           <h1 className="mt-0.5 text-xl font-semibold tracking-[-0.02em] lg:text-2xl">
             {lesson.title ?? lesson.topic}
           </h1>
@@ -492,7 +494,8 @@ export default function LessonPage({ lesson, refresh, className }: LessonPagePro
             {overlay === "complete" && (
               <CompleteOverlay
                 score={scoreOf(scenes, answers)}
-                total={scenes.length}
+                // Skipped checks are left out, so skipping is not counted as a wrong answer.
+                total={scenes.filter((s) => answers[s.position] !== undefined).length}
                 onAgain={() => go(scenes[0].position)}
                 onAskTutor={() => {
                   setOverlay(null);

@@ -85,7 +85,7 @@ export function CompleteOverlay({ score, total, onAgain, onAskTutor }: CompleteO
     <Overlay label="Lesson complete" className="justify-items-center text-center">
       <h2 className="text-[17px] font-semibold tracking-[-0.015em] sm:text-[22px]">Lesson complete</h2>
       <p className="text-secondary-foreground text-sm">
-        You got {score} of {total} quick checks right.
+        {total > 0 ? `You got ${score} of ${total} quick checks right.` : "You skipped the quick checks."}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" onClick={onAgain} className={BUTTON}>

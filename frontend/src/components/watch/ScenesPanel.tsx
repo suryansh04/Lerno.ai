@@ -133,6 +133,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
         const on = scene.position === current;
         const done = watched.includes(scene.position);
         const length = scene.duration_seconds ?? 0;
+        const kept = progress[scene.position] ?? 0;
         return (
           <li key={scene.position}>
             <button
@@ -153,12 +154,10 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
               >
                 {scene.video_url ? (
                   <>
-                    {scene.thumbnail_url && (
-                      <Thumbnail src={scene.thumbnail_url} className={on ? "" : "opacity-75"} />
-                    )}
-                    {(on || done || (progress[scene.position] ?? 0) > 0) && (
+                    {scene.thumbnail_url && <Thumbnail src={scene.thumbnail_url} className={on ? "" : "opacity-75"} />}
+                    {(on || done || kept > 0) && (
                       <SceneRing
-                        kept={progress[scene.position] ?? 0}
+                        kept={kept}
                         done={done}
                         video={on ? video : null}
                         className="top-1 right-1 size-[18px]"
@@ -199,8 +198,11 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                       <Check size={13} weight="bold" />
                       Watched
                     </>
+                  ) : kept > 0 ? (
+                    // Says what the ring on the picture shows; the time is on the picture already.
+                    `${Math.round(kept * 100)}% watched`
                   ) : (
-                    length > 0 && formatTime(length)
+                    "Not started"
                   )}
                 </small>
               </div>
