@@ -13,7 +13,8 @@ db: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY, SyncClientOptions
 
 
 def owned_lesson(lesson_id: UUID, user_id: str, fields: tuple[str, ...] = ("*",)) -> dict:
-    rows = db.table("lessons").select(*fields).eq("id", str(lesson_id)).eq("user_id", user_id).execute().data
+    query = db.table("lessons").select(*fields).eq("id", str(lesson_id)).eq("user_id", user_id)
+    rows = query.is_("deleted_at", "null").execute().data
     if not rows:
         raise HTTPException(404, "Lesson not found")
     return rows[0]

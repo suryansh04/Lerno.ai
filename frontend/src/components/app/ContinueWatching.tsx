@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import Placeholder from "@/components/app/Placeholder";
 import Thumbnail from "@/components/app/Thumbnail";
 import PlayIcon from "@/components/ui/play-icon";
-import { LEVELS, type Lesson, type Scene } from "@/lib/api";
+import { lessonName, LEVELS, type Lesson, type Scene } from "@/lib/api";
 import { fetchLesson, storedLesson } from "@/lib/lessonStore";
 import { type LessonCounts, savedProgress } from "@/lib/saved";
 import { SETTLE_MS } from "@/lib/styles";
@@ -109,7 +109,7 @@ function LessonCard({ lesson, enter, index }: { lesson: Lesson; enter: boolean; 
           </span>
         )}
       </div>
-      <b className="self-end truncate text-sm font-medium lg:mx-1.5 lg:mt-3 lg:block">{lesson.title ?? lesson.topic}</b>
+      <b className="self-end truncate text-sm font-medium lg:mx-1.5 lg:mt-3 lg:block">{lessonName(lesson)}</b>
       <small className="text-muted-foreground self-start text-xs lg:mx-1.5 lg:mt-0.5 lg:block">
         {LEVELS[lesson.audience]}
         {scenes.length > 0 && ` · Scene ${current} of ${scenes.length}`}

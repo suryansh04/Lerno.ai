@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import useAuth from "@/hooks/useAuth";
-import { api, isMaking, type Lesson, type Usage } from "@/lib/api";
+import { api, type ApiError, isMaking, type Lesson, type Usage } from "@/lib/api";
+import { forgetLesson } from "@/lib/lessonStore";
 import { type LessonCounts, saveCounts, savedCounts } from "@/lib/saved";
 
 const POLL_MS = 5000;
@@ -19,6 +20,8 @@ export interface AppData {
   hasMore: boolean;
   more: "idle" | "loading" | "failed";
   loadMore: () => void;
+  rename: (id: string, title: string) => Promise<void>;
+  remove: (id: string) => Promise<void>;
 }
 
 // The sidebar and the pages share one copy, so a new lesson shows everywhere at once.
@@ -80,6 +83,20 @@ export default function useAppData(): AppData {
     );
   }, [oldest, hasMore, more]);
 
+  const rename = useCallback(async (id: string, title: string) => {
+    const renamed = await api<Lesson>(`/lessons/${id}`, { method: "PATCH", body: JSON.stringify({ title }) });
+    setLessons((loaded) => loaded!.map((lesson) => (lesson.id === id ? renamed : lesson)));
+  }, []);
+
+  const remove = useCallback(async (id: string) => {
+    await api(`/lessons/${id}`, { method: "DELETE" }).catch((error: ApiError) => {
+      // Already deleted, in another tab.
+      if (error.status !== 404) throw error;
+    });
+    forgetLesson(id);
+    setLessons((loaded) => loaded!.filter((lesson) => lesson.id !== id));
+  }, []);
+
   // While a lesson is being made, its spinner must turn into a result without a page refresh.
   const making = lessons?.some(isMaking) ?? false;
   useEffect(() => {
@@ -88,7 +105,7 @@ export default function useAppData(): AppData {
     return () => clearInterval(timer);
   }, [making, reload]);
 
-  return { lessons, usage, failed, lastCounts, reload, hasMore, more, loadMore };
+  return { lessons, usage, failed, lastCounts, reload, hasMore, more, loadMore, rename, remove };
 }
 
 // A reload gets the newest page only, so the older pages already loaded stay below it. Joined by id: a date in the

@@ -138,7 +138,27 @@ def delete_old_logs() -> None:
         db.table(table).delete().lt("created_at", window_start()).execute()
 
 
+def _remove_folder(bucket: str, folder: str) -> None:
+    files = db.storage.from_(bucket).list(folder)
+    if files:
+        db.storage.from_(bucket).remove([f"{folder}/{file['name']}" for file in files])
+
+
+def remove_deleted_lessons() -> None:
+    lessons = db.table("lessons").select("id, user_id").lt("deleted_at", window_start()).execute().data
+    for lesson in lessons:
+        # Files first: the row goes only when they are gone, so a failure is tried again. It takes the notes, scenes and
+        # voices with it.
+        try:
+            _remove_folder(VIDEO_BUCKET, f"{lesson['user_id']}/{lesson['id']}")
+            _remove_folder(THUMBNAIL_BUCKET, lesson["id"])
+            db.table("lessons").delete().eq("id", lesson["id"]).execute()
+        except Exception:
+            log.exception("Removing deleted lesson %s failed", lesson["id"])
+
+
 def clean_up() -> None:
     expire_stale_lessons()
     dub.expire_stale_voices()
     delete_old_logs()
+    remove_deleted_lessons()

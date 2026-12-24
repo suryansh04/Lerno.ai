@@ -9,7 +9,9 @@ create table lessons (
   error text,
   created_at timestamptz not null default now(),
   -- When the lesson became ready or failed; used to estimate the wait.
-  finished_at timestamptz
+  finished_at timestamptz,
+  -- Hidden at once, removed a day later: until then a deleted lesson still counts toward the daily limit.
+  deleted_at timestamptz
 );
 create index lessons_user_created on lessons (user_id, created_at desc);
 create index lessons_created on lessons (created_at);

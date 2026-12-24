@@ -41,11 +41,12 @@ const subscribeOnline = (onChange: () => void) => {
 
 interface LessonPageProps {
   lesson: LessonWithScenes;
+  name: string;
   refresh: () => Promise<void>;
   className?: string;
 }
 
-export default function LessonPage({ lesson, refresh, className }: LessonPageProps) {
+export default function LessonPage({ lesson, name, refresh, className }: LessonPageProps) {
   const scenes = lesson.scenes;
   const [start] = useState(() => savedProgress(lesson.id));
   const [scene, setScene] = useState(() =>
@@ -315,9 +316,7 @@ export default function LessonPage({ lesson, refresh, className }: LessonPagePro
           <small className="text-muted-foreground text-[13px]">
             Explained for {LEVELS[lesson.audience]} ({LEVEL_CLASSES[lesson.audience]})
           </small>
-          <h1 className="mt-0.5 text-xl font-semibold tracking-[-0.02em] lg:text-2xl">
-            {lesson.title ?? lesson.topic}
-          </h1>
+          <h1 className="mt-0.5 text-xl font-semibold tracking-[-0.02em] lg:text-2xl">{name}</h1>
 
           {/* On phones the film runs edge to edge, like a video app; the main area's 16px gutter is undone here. A quiz
               is too tall for a 16:9 phone film, so there the film grows to hold it. */}

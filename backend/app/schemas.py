@@ -19,6 +19,10 @@ class LessonCreate(RequestBody):
     language: Language | None = None
 
 
+class LessonUpdate(RequestBody):
+    title: str = Field(min_length=1, max_length=200)
+
+
 class VoiceCreate(RequestBody):
     language: Language
 

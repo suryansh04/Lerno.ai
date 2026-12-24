@@ -7,6 +7,7 @@ import LessonPage from "@/components/watch/LessonPage";
 import LessonSkeleton from "@/components/watch/LessonSkeleton";
 import type { AppData } from "@/hooks/useAppData";
 import useLesson from "@/hooks/useLesson";
+import { lessonName } from "@/lib/api";
 import { UNDERLINE } from "@/lib/styles";
 
 export default function Lesson() {
@@ -26,6 +27,9 @@ function LessonScreen({ id }: { id: string }) {
     () => lesson === null && (lessons === null || lessons.find((l) => l.id === id)?.status === "ready"),
   );
 
+  // The list has a new name first, right after a rename.
+  const name = lessons?.find((l) => l.id === id)?.title ?? (lesson && lessonName(lesson)) ?? "";
+
   let screen = null;
   if (missing)
     screen = (
@@ -42,7 +46,12 @@ function LessonScreen({ id }: { id: string }) {
     screen = <MakingScreen lesson={lesson} offline={offline} onReady={open} />;
   else if (lesson)
     screen = (
-      <LessonPage lesson={lesson} refresh={refresh} className={cold ? "motion-safe:animate-fade-in" : undefined} />
+      <LessonPage
+        lesson={lesson}
+        name={name}
+        refresh={refresh}
+        className={cold ? "motion-safe:animate-fade-in" : undefined}
+      />
     );
 
   return (

@@ -59,6 +59,7 @@ export const LEVEL_CLASSES: Record<Level, string> = {
 
 export type LessonWithScenes = Lesson & { scenes: Scene[] };
 
+export const lessonName = (lesson: Lesson) => lesson.title ?? lesson.topic;
 export const isMaking = (lesson: Lesson) => lesson.status === "queued" || lesson.status === "generating";
 
 // status is 0 when the server could not be reached at all.

@@ -22,12 +22,13 @@ from app.db import (
     lesson_scenes,
     lessons_used,
     log_use,
+    now_iso,
     owned_lesson,
     thumbnail_path,
     unlog_use,
 )
-from app.schemas import Language, LessonCreate, VoiceCreate
-from app.services import dub, llm
+from app.schemas import Language, LessonCreate, LessonUpdate, VoiceCreate
+from app.services import dub, llm, pipeline
 
 router = APIRouter(prefix="/lessons")
 log = logging.getLogger(__name__)
@@ -114,7 +115,7 @@ def list_lessons(
     limit: int = Query(LESSON_PAGE_LIMIT, ge=1, le=LESSON_PAGE_LIMIT),
     user_id: str = Depends(current_user),
 ):
-    query = db.table("lessons").select(*LESSON_FIELDS).eq("user_id", user_id)
+    query = db.table("lessons").select(*LESSON_FIELDS).eq("user_id", user_id).is_("deleted_at", "null")
     if before:
         # The id breaks ties, so two lessons made in the same instant are never skipped.
         at = owned_lesson(before, user_id, ("created_at",))["created_at"]
@@ -138,6 +139,25 @@ def read_lesson(lesson_id: UUID, user_id: str = Depends(current_user)):
         scene["thumbnail_url"] = _thumbnail_url(lesson["id"], scene["position"]) if path else None
         scene["voices"] = by_scene.get(scene["position"], {})
     return lesson | {"scenes": scenes}
+
+
+# The job making a lesson still writes to it, so a change waits until it ends.
+def _change_lesson(lesson_id: UUID, user_id: str, fields: dict) -> dict:
+    lesson = owned_lesson(lesson_id, user_id, ("id", "status"))
+    if lesson["status"] in pipeline.ACTIVE:
+        raise HTTPException(409, "This lesson is still being made. Please try again when it is ready.")
+    return db.table("lessons").update(fields).eq("id", lesson["id"]).select(*LESSON_FIELDS).execute().data[0]
+
+
+@router.patch("/{lesson_id}")
+def update_lesson(lesson_id: UUID, body: LessonUpdate, user_id: str = Depends(current_user)):
+    return _change_lesson(lesson_id, user_id, body.model_dump())
+
+
+# Only hidden here: a row removed at once would give its daily try back. The clean-up removes it a day later.
+@router.delete("/{lesson_id}", status_code=204)
+def delete_lesson(lesson_id: UUID, user_id: str = Depends(current_user)):
+    _change_lesson(lesson_id, user_id, {"deleted_at": now_iso()})
 
 
 # What the page asks while a voice is being made: only this language, so the lesson's own video links stay as they are.

@@ -1,13 +1,13 @@
 import { Plus, SidebarSimple } from "@phosphor-icons/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 
 import AccountMenu from "@/components/app/AccountMenu";
+import LessonRow from "@/components/app/LessonRow";
 import Placeholder from "@/components/app/Placeholder";
 import { LogoIcon } from "@/components/brand/Logo";
 import type { AppData } from "@/hooks/useAppData";
-import { isMaking, type Lesson } from "@/lib/api";
-import { prefetchLesson } from "@/lib/lessonStore";
+import { lessonName } from "@/lib/api";
 import { PRESS, RAISED_KEY, SETTLE_MS } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -117,13 +117,12 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
 }
 
 function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
-  const { pathname } = useLocation();
   // Placeholders only on a cold load, for as many rows as the last visit had.
   const [expected] = useState(() =>
     data.lessons ? 0 : Math.min(data.lastCounts?.lessons ?? UNKNOWN_ROWS, SKELETON_ROWS),
   );
   const failed = data.failed && !data.lessons;
-  const names = data.lessons?.map(nameOf) ?? [];
+  const names = data.lessons?.map(lessonName) ?? [];
   const repeated = new Set(names.filter((name, index) => names.indexOf(name) !== index));
 
   return (
@@ -139,33 +138,21 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
             </Suspense>
           </li>
         )}
-        {data.lessons?.map((lesson, index) => {
-          const prefetch = lesson.status === "ready" ? () => prefetchLesson(lesson.id) : undefined;
-          return (
-            <li
-              key={lesson.id}
-              className={cn(expected > 0 && "motion-safe:animate-enter")}
-              style={{ animationDelay: `${SETTLE_MS + Math.min(index, SKELETON_ROWS) * 35}ms` }}
-            >
-              <Link
-                to={`/lesson/${lesson.id}`}
-                onClick={onClose}
-                onPointerEnter={prefetch}
-                onFocus={prefetch}
-                title={lesson.status === "failed" ? "Couldn't make this lesson" : lesson.topic}
-                className={cn(
-                  "rounded-row flex h-8 items-center gap-2.5 px-2 text-sm whitespace-nowrap transition-colors duration-200",
-                  pathname === `/lesson/${lesson.id}`
-                    ? "text-foreground bg-accent/8 shadow-[inset_0_0_0_1px_rgba(155,124,255,0.18)]"
-                    : "text-secondary-foreground hover:text-foreground hover:bg-white/4",
-                )}
-              >
-                <span className="flex-1 truncate">{nameOf(lesson)}</span>
-                <RowNote lesson={lesson} repeated={repeated.has(nameOf(lesson))} />
-              </Link>
-            </li>
-          );
-        })}
+        {data.lessons?.map((lesson, index) => (
+          <li
+            key={lesson.id}
+            className={cn(expected > 0 && "motion-safe:animate-enter")}
+            style={{ animationDelay: `${SETTLE_MS + Math.min(index, SKELETON_ROWS) * 35}ms` }}
+          >
+            <LessonRow
+              lesson={lesson}
+              repeated={repeated.has(lessonName(lesson))}
+              onOpen={onClose}
+              onRename={(title) => data.rename(lesson.id, title)}
+              onDelete={() => data.remove(lesson.id)}
+            />
+          </li>
+        ))}
         {data.lessons && data.hasMore && data.more !== "failed" && <MoreRows onNear={data.loadMore} />}
         {data.more === "failed" && (
           <li>
@@ -222,23 +209,6 @@ function MoreRows({ onNear }: { onNear: () => void }) {
       ))}
     </li>
   );
-}
-
-const nameOf = (lesson: Lesson) => lesson.title ?? lesson.topic;
-
-// The time for a lesson made today, the date for an older one.
-function madeAt(lesson: Lesson) {
-  const made = new Date(lesson.created_at);
-  return made.toDateString() === new Date().toDateString()
-    ? made.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
-    : made.toLocaleDateString([], { day: "numeric", month: "short" });
-}
-
-// A lesson that isn't ready says so; lessons with the same name show when each was made, to tell them apart.
-function RowNote({ lesson, repeated }: { lesson: Lesson; repeated: boolean }) {
-  const failed = lesson.status === "failed";
-  const note = isMaking(lesson) ? "Making" : failed ? "Failed" : repeated && madeAt(lesson);
-  return note && <span className={cn("text-[11px]", failed ? "text-danger" : "text-muted-foreground")}>{note}</span>;
 }
 
 function UsageMeter({ used, limit }: { used: number; limit: number }) {
