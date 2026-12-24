@@ -1,4 +1,4 @@
-import { Plus, SidebarSimple, WarningCircle } from "@phosphor-icons/react";
+import { Plus, SidebarSimple } from "@phosphor-icons/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
@@ -123,6 +123,8 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
     data.lessons ? 0 : Math.min(data.lastCounts?.lessons ?? UNKNOWN_ROWS, SKELETON_ROWS),
   );
   const failed = data.failed && !data.lessons;
+  const names = data.lessons?.map(nameOf) ?? [];
+  const repeated = new Set(names.filter((name, index) => names.indexOf(name) !== index));
 
   return (
     <div className={cn("relative min-h-0 flex-1", FADE)}>
@@ -158,9 +160,8 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
                     : "text-secondary-foreground hover:text-foreground hover:bg-white/4",
                 )}
               >
-                <StatusMark lesson={lesson} />
-                <span className="flex-1 truncate">{lesson.title ?? lesson.topic}</span>
-                {isMaking(lesson) && <span className="text-muted-foreground text-[11px]">Making</span>}
+                <span className="flex-1 truncate">{nameOf(lesson)}</span>
+                <RowNote lesson={lesson} repeated={repeated.has(nameOf(lesson))} />
               </Link>
             </li>
           );
@@ -192,9 +193,6 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
 function SkeletonRow({ index }: { index: number }) {
   return (
     <span className="flex h-8 items-center gap-2.5 px-2">
-      <span className="grid size-4 flex-none place-items-center">
-        <i className="size-1.5 rotate-45 rounded-[2px] bg-white/8" />
-      </span>
       <i
         className="h-2.5 rounded-full bg-white/6 motion-safe:animate-pulse"
         style={{ width: `${ROW_WIDTHS[index % ROW_WIDTHS.length]}%`, animationDelay: `${index * 120}ms` }}
@@ -226,18 +224,21 @@ function MoreRows({ onNear }: { onNear: () => void }) {
   );
 }
 
-function StatusMark({ lesson }: { lesson: Lesson }) {
-  return (
-    <span className="grid size-4 flex-none place-items-center">
-      {isMaking(lesson) ? (
-        <span className="border-accent-soft/25 border-t-accent-soft size-3 animate-spin rounded-full border-[1.5px]" />
-      ) : lesson.status === "failed" ? (
-        <WarningCircle size={14} className="text-danger" />
-      ) : (
-        <i className="size-1.5 rotate-45 rounded-[2px] bg-[#2d3040]" />
-      )}
-    </span>
-  );
+const nameOf = (lesson: Lesson) => lesson.title ?? lesson.topic;
+
+// The time for a lesson made today, the date for an older one.
+function madeAt(lesson: Lesson) {
+  const made = new Date(lesson.created_at);
+  return made.toDateString() === new Date().toDateString()
+    ? made.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+    : made.toLocaleDateString([], { day: "numeric", month: "short" });
+}
+
+// A lesson that isn't ready says so; lessons with the same name show when each was made, to tell them apart.
+function RowNote({ lesson, repeated }: { lesson: Lesson; repeated: boolean }) {
+  const failed = lesson.status === "failed";
+  const note = isMaking(lesson) ? "Making" : failed ? "Failed" : repeated && madeAt(lesson);
+  return note && <span className={cn("text-[11px]", failed ? "text-danger" : "text-muted-foreground")}>{note}</span>;
 }
 
 function UsageMeter({ used, limit }: { used: number; limit: number }) {
