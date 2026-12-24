@@ -20,10 +20,10 @@ from app.db import (
     count_last_24h,
     db,
     lesson_scenes,
-    lessons_used,
     log_use,
     now_iso,
     owned_lesson,
+    recent_lessons,
     thumbnail_path,
     unlog_use,
 )
@@ -43,9 +43,10 @@ VOICE_FIELDS = ("position", "language", "status", "narration", "word_starts_ms",
 
 # `unsaved` is 1 before the new lesson is saved, so the counts include it either way.
 def _limit_error(user_id: str, unsaved: int = 0) -> str | None:
-    if lessons_used(user_id) + unsaved > DAILY_LESSON_LIMIT:
+    used, tries = recent_lessons(user_id)
+    if len(used) + unsaved > DAILY_LESSON_LIMIT:
         return f"You can create {DAILY_LESSON_LIMIT} lessons every 24 hours. Please try again later."
-    if count_last_24h("lessons", user_id) + unsaved > DAILY_ATTEMPT_LIMIT:
+    if len(tries) + unsaved > DAILY_ATTEMPT_LIMIT:
         return "Too many lessons failed in the last 24 hours. Please try again later."
     if count_last_24h("lessons") + unsaved > GLOBAL_DAILY_LESSON_LIMIT:
         return "Lerno is at capacity right now. Please try again later."

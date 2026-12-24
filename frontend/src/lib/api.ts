@@ -47,6 +47,8 @@ export interface Usage {
   limit: number;
   tries: number;
   try_limit: number;
+  // When the next lesson can be made; null while one can be made now.
+  next_at: string | null;
 }
 
 export const LEVELS: Record<Level, string> = { school: "School", high_school: "High school", college: "College" };

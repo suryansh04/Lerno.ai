@@ -7,9 +7,9 @@ import LessonRow from "@/components/app/LessonRow";
 import Placeholder from "@/components/app/Placeholder";
 import { LogoIcon } from "@/components/brand/Logo";
 import type { AppData } from "@/hooks/useAppData";
-import { lessonName } from "@/lib/api";
+import { lessonName, type Usage } from "@/lib/api";
 import { PRESS, RAISED_KEY, SETTLE_MS } from "@/lib/styles";
-import { cn } from "@/lib/utils";
+import { cn, formatNext } from "@/lib/utils";
 
 const EmptyLessons = lazy(() => import("@/components/app/EmptyLessons"));
 
@@ -200,12 +200,15 @@ function MoreRows({ onNear }: { onNear: () => void }) {
   );
 }
 
-function UsageMeter({ used, limit }: { used: number; limit: number }) {
+function UsageMeter({ used, limit, next_at }: Usage) {
   const left = Math.max(limit - used, 0);
   return (
     <div className={cn("motion-safe:animate-enter grid gap-[7px] px-1 pt-1 pb-0.5 whitespace-nowrap", FADE)}>
       <p className="text-secondary-foreground text-xs">
-        {left} of {limit} lessons left today
+        {left} of {limit} lessons left
+        {left === 0 && next_at && (
+          <span className="text-muted-foreground mt-0.5 block">Next one {formatNext(next_at)}</span>
+        )}
       </p>
       <div className="grid grid-flow-col gap-1">
         {Array.from({ length: limit }, (_, index) => (

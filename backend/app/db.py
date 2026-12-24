@@ -37,13 +37,9 @@ def window_start() -> str:
     return now_iso(timedelta(hours=24))
 
 
-def _last_24h(table: str, user_id: str | None = None):
-    query = db.table(table).select("id", count="exact", head=True).gte("created_at", window_start())
-    return query.eq("user_id", user_id) if user_id else query
-
-
 def count_last_24h(table: str, user_id: str | None = None) -> int:
-    return _last_24h(table, user_id).execute().count
+    query = db.table(table).select("id", count="exact", head=True).gte("created_at", window_start())
+    return (query.eq("user_id", user_id) if user_id else query).execute().count
 
 
 def log_use(table: str, user_id: str, limit: int, message: str) -> str:
@@ -63,6 +59,9 @@ def unlog_use(table: str, log_id: str) -> None:
     db.table(table).delete().eq("id", log_id).execute()
 
 
-def lessons_used(user_id: str) -> int:
+# When the user's lessons of the last 24 hours were made, oldest first: the ones that count, then all tries.
+def recent_lessons(user_id: str) -> tuple[list[str], list[str]]:
+    query = db.table("lessons").select("status, created_at").eq("user_id", user_id).gte("created_at", window_start())
+    rows = query.order("created_at").execute().data
     # Failed lessons are free: they don't count against the user's daily limit.
-    return _last_24h("lessons", user_id).neq("status", "failed").execute().count
+    return [row["created_at"] for row in rows if row["status"] != "failed"], [row["created_at"] for row in rows]

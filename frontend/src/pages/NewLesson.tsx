@@ -12,7 +12,7 @@ import type { AppData } from "@/hooks/useAppData";
 import { api, ApiError, LEVEL_CLASSES, LEVELS, type Lesson, type Level, type Usage } from "@/lib/api";
 import { rememberMade } from "@/lib/lessonStore";
 import { lastLanguage, saveLevel, savedLevel } from "@/lib/saved";
-import { cn } from "@/lib/utils";
+import { cn, formatNext } from "@/lib/utils";
 import { EASE_EXPO } from "@/lib/variants";
 
 const LEVEL_OPTIONS = (Object.keys(LEVELS) as Level[]).map(
@@ -45,7 +45,6 @@ const EXAMPLES: Record<Level, string[]> = {
 };
 const CHIP_COUNT = 3;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const COUNTER_FROM = 180;
 
 export default function NewLesson() {
@@ -63,7 +62,7 @@ export default function NewLesson() {
   const input = useRef<HTMLInputElement>(null);
   const pickSuggestion = useRef<() => void>(null);
 
-  const limit = limitNotice(lessons, usage);
+  const limit = limitNotice(usage);
   const newUser = lessons ? lessons.length === 0 : !lastCounts?.lessons;
 
   const submit = async () => {
@@ -208,19 +207,7 @@ export default function NewLesson() {
 
         {(limit || error) && (
           <p role="status" className="text-secondary-foreground mt-3.5 text-[13px]">
-            {limit ? (
-              <>
-                {limit.time ? (
-                  <>
-                    {limit.text} at <b className="text-foreground font-medium">{limit.time}</b>.
-                  </>
-                ) : (
-                  `${limit.text} later.`
-                )}
-              </>
-            ) : (
-              error
-            )}
+            {limit || error}
           </p>
         )}
       </section>
@@ -230,25 +217,13 @@ export default function NewLesson() {
   );
 }
 
-// Which limit locks the box, and when the oldest lesson that counts drops out of the 24 hours.
-function limitNotice(lessons: Lesson[] | null, usage: Usage | null) {
-  if (!lessons || !usage) return null;
-  const recent = lessons.filter((lesson) => Date.parse(lesson.created_at) > Date.now() - DAY_MS);
-  if (usage.used >= usage.limit)
-    return {
-      text: `You've used today's ${usage.limit} lessons. You get one back`,
-      time: backAt(recent.filter((lesson) => lesson.status !== "failed")),
-    };
-  if (usage.tries >= usage.try_limit)
-    return { text: "Too many lessons failed today. You can try again", time: backAt(recent) };
-  return null;
-}
-
-// Empty when the user's clock runs ahead of the server's; the message then leaves the time out.
-function backAt(lessons: Lesson[]) {
-  if (!lessons.length) return "";
-  const oldest = Math.min(...lessons.map((lesson) => Date.parse(lesson.created_at)));
-  return new Date(oldest + DAY_MS).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+// Which limit locks the box. An older server sends no time; the message then says "later".
+function limitNotice(usage: Usage | null) {
+  if (!usage) return "";
+  const next = usage.next_at ? formatNext(usage.next_at) : "later";
+  if (usage.used >= usage.limit) return `You've used your ${usage.limit} lessons. You get the next one ${next}.`;
+  if (usage.tries >= usage.try_limit) return `Too many lessons failed in the last 24 hours. You can try again ${next}.`;
+  return "";
 }
 
 // Faint graph paper behind the ask box, faded out at the edges so it never widens the column.

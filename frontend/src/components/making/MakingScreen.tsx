@@ -135,7 +135,7 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
               Change the question
             </Link>
             <p className="text-muted-foreground mt-1 max-w-[380px] text-xs">
-              Failed lessons don't use up your daily lessons.
+              Failed lessons don't use up your lessons.
             </p>
           </>
         ) : (
