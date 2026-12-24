@@ -25,7 +25,14 @@ export default function VoicePicker({
 
   return (
     <div className={cn("mt-3 flex flex-col items-end gap-1.5 sm:mt-4", className)}>
-      <Picker label="Voice" options={OPTIONS} value={voice.language} onPick={onPick} />
+      {/* A language not made yet waits about 30 seconds, so the student knows before picking it. */}
+      <Picker
+        label="Voice"
+        options={OPTIONS}
+        value={voice.language}
+        onPick={onPick}
+        note={(language) => (voice.isReady(language) ? undefined : "30 s")}
+      />
 
       <p aria-live="polite" className="text-muted-foreground text-xs empty:hidden">
         {voice.error ??

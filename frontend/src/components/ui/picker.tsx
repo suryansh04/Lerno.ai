@@ -12,6 +12,8 @@ interface PickerProps<T extends string> {
   options: readonly (readonly [T, string])[];
   value: T;
   onPick: (value: T) => void;
+  // A short grey note beside an option, such as how long it takes.
+  note?: (value: T) => string | undefined;
   // Up and down by default: the menu opens either way, by the room on screen.
   icon?: Icon;
 }
@@ -22,6 +24,7 @@ export default function Picker<T extends string>({
   options,
   value,
   onPick,
+  note,
   icon: TriggerIcon = CaretUpDown,
 }: PickerProps<T>) {
   const [open, setOpen] = useState(false);
@@ -120,7 +123,11 @@ export default function Picker<T extends string>({
             className={cn(ITEM, value === option && "text-foreground")}
           >
             {text}
-            {value === option && <Check size={14} className="text-accent-soft" />}
+            {value === option ? (
+              <Check size={14} className="text-accent-soft" />
+            ) : (
+              note?.(option) && <span className="text-muted-foreground text-xs">{note(option)}</span>
+            )}
           </button>
         ))}
       </div>
