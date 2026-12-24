@@ -105,9 +105,9 @@ export default function Picker<T extends string>({
         onKeyDown={onKey}
         className={cn(
           "rounded-row absolute right-0 z-30 w-[200px] bg-[#12131b] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.55)]",
-          up ? "bottom-full mb-1.5 origin-bottom-right" : "top-full mt-1.5 origin-top-right",
-          "transition-[opacity,scale] duration-[140ms] ease-out",
-          open ? "scale-100 opacity-100" : "pointer-events-none scale-[0.96] opacity-0",
+          up ? "bottom-full mb-1.5" : "top-full mt-1.5",
+          "transition-opacity duration-[140ms] ease-out",
+          !open && "pointer-events-none opacity-0",
         )}
       >
         {options.map(([option, text]) => (
