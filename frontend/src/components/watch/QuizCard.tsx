@@ -38,7 +38,7 @@ export default function QuizCard({ open, onClose, scenes, answers, onPick }: Qui
             onPick={(choice) => onPick(scene.position, choice)}
             small
           />
-          <div className="rounded-tight mt-1 bg-white/3 px-3 py-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+          <div className="rounded-tight mt-1 bg-white/3 px-3 py-2.5 inset-ring inset-ring-white/6">
             <p className="text-secondary-foreground text-sm">{scene.fr_question}</p>
             {shown.includes(scene.position) ? (
               <p className="mt-1.5 text-sm">{scene.fr_answer}</p>
@@ -46,7 +46,7 @@ export default function QuizCard({ open, onClose, scenes, answers, onPick }: Qui
               <button
                 type="button"
                 onClick={() => setShown([...shown, scene.position])}
-                className="text-accent-soft tap relative mt-1.5 text-[13px]"
+                className="text-accent-soft tap text-2sm relative mt-1.5"
               >
                 Show answer
               </button>

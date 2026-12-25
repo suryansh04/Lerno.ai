@@ -11,7 +11,7 @@ export default function SubmitButton({ pending, children }: { pending?: boolean;
       {...CTA_POINTER}
       className={cn(
         CTA,
-        "rounded-control mt-8 h-12 text-sm font-semibold transition-[box-shadow,scale,opacity] hover:shadow-[0_0_44px_rgba(155,124,255,0.5)] disabled:cursor-wait disabled:opacity-70",
+        "rounded-control hover:shadow-glow-lg mt-8 h-12 text-sm font-semibold transition-[box-shadow,scale,opacity] disabled:cursor-wait disabled:opacity-70",
         PRESS,
       )}
     >

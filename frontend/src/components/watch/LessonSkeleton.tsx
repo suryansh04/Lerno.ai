@@ -20,7 +20,7 @@ export default function LessonSkeleton() {
           <div className="mt-0.5 flex h-7 items-center lg:h-8">
             <i className={cn(BAR, "h-4 w-64 max-w-full lg:h-5")} />
           </div>
-          <div className="mt-2.5 aspect-video overflow-hidden rounded-xl bg-black shadow-[0_40px_120px_-40px_rgba(120,90,230,0.6),0_0_0_1px_rgba(255,255,255,0.07)] lg:mt-4 lg:rounded-2xl">
+          <div className="shadow-film mt-2.5 aspect-video overflow-hidden rounded-xl bg-black ring-1 ring-white/7 lg:mt-4 lg:rounded-2xl">
             <div className="size-full bg-white/3 motion-safe:animate-pulse" />
           </div>
           <div className="mx-auto mt-3.5 grid max-w-[720px] justify-items-center gap-3 sm:mt-5">
@@ -32,7 +32,7 @@ export default function LessonSkeleton() {
 
       <div
         className={cn(
-          "bg-surface rounded-panel mt-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] lg:m-2.5 lg:ml-0",
+          "bg-surface rounded-panel mt-2 inset-ring inset-ring-white/6 lg:m-2.5 lg:ml-0",
           rail ? "lg:w-[60px]" : "lg:w-[300px]",
         )}
       >

@@ -89,7 +89,7 @@ export function RailIndex({ sections, active, minutes, position, onJump }: Index
 
   return (
     <nav aria-label="On this page" className="sticky top-24 hidden self-start lg:block">
-      <div className="flex items-baseline justify-between gap-4 text-[13px]">
+      <div className="text-2sm flex items-baseline justify-between gap-4">
         <p className="text-foreground font-medium">On this page</p>
         <p className="text-muted-foreground whitespace-nowrap tabular-nums">{timeLeft(minutes)}</p>
       </div>
@@ -109,7 +109,7 @@ export function RailIndex({ sections, active, minutes, position, onJump }: Index
                 onClick={(event) => onJump(event, index)}
                 aria-current={index === active ? "location" : undefined}
                 className={cn(
-                  "block py-1.5 pl-8 text-[13px] leading-5 transition-colors duration-200",
+                  "text-2sm block py-1.5 pl-8 leading-5 transition-colors duration-200",
                   index === active && "text-foreground",
                   index < active && "text-secondary-foreground hover:text-foreground",
                   index > active && "text-muted-foreground hover:text-foreground",
@@ -157,7 +157,7 @@ export function PhoneIndex({ sections, active, minutes, position, onJump }: Inde
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-11 w-full items-center gap-2.5 px-6 text-left text-[13px] sm:px-12"
+        className="text-2sm flex h-11 w-full items-center gap-2.5 px-6 text-left sm:px-12"
       >
         <span className="text-muted-foreground flex-none tabular-nums">
           {active < 0 ? `${sections.length} sections` : `${active + 1} of ${sections.length}`}

@@ -39,7 +39,7 @@ function SceneRing({ kept, done, video, className }: RingProps) {
           r="10"
           className={cn(
             "transition-[fill] duration-200 motion-reduce:transition-none",
-            done ? "fill-[#78dcaa] delay-300" : "fill-[rgba(8,8,14,0.78)]",
+            done ? "fill-success delay-300" : "fill-background/78",
           )}
         />
         <circle cx="10" cy="10" r="6.5" fill="none" strokeWidth="2.2" className="stroke-white/15" />
@@ -70,7 +70,7 @@ function SceneRing({ kept, done, video, className }: RingProps) {
           strokeDasharray="1 1"
           strokeDashoffset={done ? 0 : 1}
           className={cn(
-            "stroke-[#0b2a1c] transition-[stroke-dashoffset] duration-[400ms] ease-out motion-reduce:transition-none",
+            "stroke-background transition-[stroke-dashoffset] duration-[400ms] ease-out motion-reduce:transition-none",
             done && "delay-[450ms]",
           )}
         />
@@ -91,7 +91,7 @@ export default function ScenesPanel(props: ScenesPanelProps) {
     <aside
       aria-label="Scenes in this lesson"
       className={cn(
-        "bg-surface rounded-panel mx-0 mt-2 mb-[110px] flex flex-col overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] lg:m-2.5 lg:ml-0",
+        "bg-surface rounded-panel mx-0 mt-2 mb-[110px] flex flex-col overflow-hidden inset-ring inset-ring-white/6 lg:m-2.5 lg:ml-0",
         "ease-snappy transition-[width] duration-[450ms]",
         strip ? "lg:w-[60px] lg:overflow-visible" : "lg:w-[300px]",
       )}
@@ -104,7 +104,7 @@ export default function ScenesPanel(props: ScenesPanelProps) {
       >
         {!strip && (
           <>
-            <h2 className="text-[15px] font-semibold">Scenes</h2>
+            <h2 className="text-base font-semibold">Scenes</h2>
             <span className="text-muted-foreground text-xs tabular-nums">
               {scenes.length} scenes{total > 0 && `, ${formatTime(total)}`}
             </span>
@@ -141,14 +141,12 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
               onClick={() => onSelect(scene.position)}
               className={cn(
                 "group rounded-row grid w-full grid-cols-[104px_1fr] items-center gap-3 p-2 text-left transition-[background-color,box-shadow] duration-250",
-                on
-                  ? "from-accent/12 to-accent/4 bg-linear-to-b shadow-[inset_0_0_0_1px_rgba(155,124,255,0.35)]"
-                  : "hover:bg-white/4",
+                on ? "from-accent/12 to-accent/4 inset-ring-accent/35 bg-linear-to-b inset-ring" : "hover:bg-white/4",
               )}
             >
               <div
                 className={cn(
-                  "rounded-tight relative aspect-video overflow-hidden bg-[#0a0b10]",
+                  "rounded-tight bg-surface relative aspect-video overflow-hidden",
                   !scene.video_url && "text-danger grid place-items-center",
                 )}
               >
@@ -164,7 +162,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                       />
                     )}
                     {length > 0 && (
-                      <span className="text-foreground rounded-tight absolute right-1 bottom-1 bg-black/75 px-[5px] py-px text-[11px] tabular-nums">
+                      <span className="text-foreground rounded-tight text-2xs absolute right-1 bottom-1 bg-black/75 px-[5px] py-px tabular-nums">
                         {formatTime(length)}
                       </span>
                     )}
@@ -185,7 +183,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                       : on
                         ? "text-accent-soft"
                         : done
-                          ? "text-[#8fe0ba]"
+                          ? "text-success"
                           : "text-muted-foreground",
                   )}
                 >
@@ -235,12 +233,12 @@ function Filmstrip({ scenes, current, watched, progress, onSelect, video }: Scen
               onClick={() => onSelect(scene.position)}
               aria-label={label}
               className={cn(
-                "group relative block aspect-video w-10 rounded-md bg-[#0a0b10] transition-shadow duration-250",
+                "group bg-surface relative block aspect-video w-10 rounded-md transition-shadow duration-250",
                 !scene.video_url
-                  ? "text-danger grid place-items-center shadow-[0_0_0_1px_rgba(255,127,122,0.4)]"
+                  ? "text-danger ring-danger/40 grid place-items-center ring-1"
                   : on
-                    ? "shadow-[0_0_0_2px_#b7a4ff,0_0_14px_rgba(155,124,255,0.35)]"
-                    : "shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+                    ? "ring-accent-soft shadow-spark ring-2"
+                    : "ring-1 ring-white/10",
               )}
             >
               {scene.video_url ? (
@@ -259,14 +257,14 @@ function Filmstrip({ scenes, current, watched, progress, onSelect, video }: Scen
                       kept={progress[scene.position] ?? 0}
                       done={done}
                       video={on ? video : null}
-                      className="-top-[6px] -right-[6px] size-4 rounded-full shadow-[0_0_0_2px_var(--color-surface)]"
+                      className="ring-surface -top-[6px] -right-[6px] size-4 rounded-full ring-2"
                     />
                   )}
                 </>
               ) : (
                 <CircleAlert size={16} />
               )}
-              <span className="text-foreground pointer-events-none absolute top-1/2 right-[52px] -translate-y-1/2 rounded-[7px] bg-[#1a1b26] px-2 py-1 text-xs whitespace-nowrap opacity-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="text-foreground bg-raised pointer-events-none absolute top-1/2 right-[52px] -translate-y-1/2 rounded-[7px] px-2 py-1 text-xs whitespace-nowrap opacity-0 inset-ring inset-ring-white/10 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                 {label}
               </span>
             </button>

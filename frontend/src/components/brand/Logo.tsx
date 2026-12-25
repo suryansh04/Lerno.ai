@@ -3,7 +3,7 @@ import { useId } from "react";
 import { LOGO_FACES } from "@/components/brand/logo-shape";
 
 const TONES = {
-  front: ["#a996ff", "#e2b6ff"],
+  front: ["var(--color-brand-from)", "var(--color-brand-to)"],
   top: ["#c3b6ff", "#ebccff"],
   side: ["#7056da", "#8763da"],
 };

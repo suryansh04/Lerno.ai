@@ -13,7 +13,7 @@ import { cn, formatTime } from "@/lib/utils";
 const CARDS = 3;
 const ROW = "grid gap-2.5 [grid-area:1/1] lg:grid-cols-3 lg:gap-4";
 const FRAME =
-  "grid grid-cols-[112px_1fr] items-center gap-x-3 rounded-surface bg-white/2 p-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] lg:block lg:pb-3.5";
+  "grid grid-cols-[112px_1fr] items-center gap-x-3 rounded-surface bg-white/2 p-2 inset-ring inset-ring-white/6 lg:block lg:pb-3.5";
 
 export default function ContinueWatching({
   lessons,
@@ -87,19 +87,19 @@ function LessonCard({ lesson, enter, index }: { lesson: Lesson; enter: boolean; 
         FRAME,
         // The card stays still on hover; only its light and its picture respond.
         "group transition-[background-color,box-shadow] duration-300",
-        "hover:bg-white/[0.035] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]",
+        "hover:bg-white/[0.035] hover:inset-ring-white/12",
         enter && "motion-safe:animate-enter",
       )}
       style={{ animationDelay: `${SETTLE_MS + index * 70}ms` }}
     >
-      <div className="rounded-tile relative row-span-2 aspect-video overflow-hidden bg-[#0a0b10]">
+      <div className="rounded-tile bg-surface relative row-span-2 aspect-video overflow-hidden">
         {picture && (
           <Thumbnail
             src={picture}
             className="opacity-85 transition-[opacity,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:opacity-100"
           />
         )}
-        <span className="text-foreground rounded-tight absolute bottom-2.5 left-2 flex items-center gap-1.5 bg-black/80 px-2 py-1 text-[11px] font-medium tabular-nums opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="text-foreground rounded-tight text-2xs absolute bottom-2.5 left-2 flex items-center gap-1.5 bg-black/80 px-2 py-1 font-medium tabular-nums opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
           <PlayIcon size={10} />
           {progress ? `Resume · ${formatTime(progress.time)}` : "Play"}
         </span>

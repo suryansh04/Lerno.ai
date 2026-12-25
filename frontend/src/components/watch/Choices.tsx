@@ -22,17 +22,17 @@ export default function Choices({ choices, correct, picked, onPick, small, wide 
           disabled={answered}
           onClick={() => onPick(k)}
           className={cn(
-            "text-foreground rounded-tight flex items-center gap-3 bg-white/4 text-left shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] transition-[background-color,box-shadow] duration-250",
-            small ? "px-2.5 py-2 text-[13px] pointer-coarse:py-3" : "px-3.5 py-3 text-[13px] sm:text-[15px]",
-            !answered && "hover:bg-accent/8 hover:shadow-[inset_0_0_0_1px_rgba(155,124,255,0.45)]",
-            answered && k === correct && "bg-[rgba(120,220,170,0.1)] shadow-[inset_0_0_0_1px_rgba(120,220,170,0.55)]",
-            answered && k === picked && k !== correct && "bg-danger/8 shadow-[inset_0_0_0_1px_rgba(255,127,122,0.5)]",
+            "text-foreground rounded-tight flex items-center gap-3 bg-white/4 text-left inset-ring inset-ring-white/10 transition-[background-color,box-shadow] duration-250",
+            small ? "text-2sm px-2.5 py-2 pointer-coarse:py-3" : "text-2sm px-3.5 py-3 sm:text-base",
+            !answered && "hover:bg-accent/8 hover:inset-ring-accent/45",
+            answered && k === correct && "bg-success/10 inset-ring-success/55 inset-ring",
+            answered && k === picked && k !== correct && "bg-danger/8 inset-ring-danger/50 inset-ring",
           )}
         >
           <span
             className={cn(
-              "text-secondary-foreground rounded-tight grid flex-none place-items-center text-xs shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]",
-              small ? "size-5 text-[11px]" : "size-6",
+              "text-secondary-foreground rounded-tight grid flex-none place-items-center text-xs inset-ring inset-ring-white/15",
+              small ? "text-2xs size-5" : "size-6",
             )}
           >
             {"ABCD"[k]}

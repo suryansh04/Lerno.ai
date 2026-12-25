@@ -87,8 +87,8 @@ function GiantLogo() {
             <stop offset="1" stopColor="#4a3f80" />
           </linearGradient>
           <linearGradient id={`${id}-fill`} gradientUnits="userSpaceOnUse" y1="10" y2="246" x1="0" x2="0">
-            <stop offset="0" stopColor="#9b7cff" stopOpacity="0.1" />
-            <stop offset="1" stopColor="#9b7cff" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--color-accent)" stopOpacity="0.1" />
+            <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <LogoOutline stroke={`url(#${id}-stroke)`} fill={`url(#${id}-fill)`} weight={1} />
@@ -101,9 +101,9 @@ function GiantLogo() {
       >
         <defs>
           <linearGradient id={`${id}-brand`} gradientUnits="userSpaceOnUse" x1="20" x2="1120">
-            <stop offset="0" stopColor="#a996ff" />
-            <stop offset="0.4" stopColor="#efeaff" />
-            <stop offset="1" stopColor="#e2b6ff" />
+            <stop offset="0" stopColor="var(--color-brand-from)" />
+            <stop offset="0.4" stopColor="var(--color-brand-mid)" />
+            <stop offset="1" stopColor="var(--color-brand-to)" />
           </linearGradient>
         </defs>
         <LogoOutline stroke={`url(#${id}-brand)`} fill={`url(#${id}-fill)`} weight={2} />

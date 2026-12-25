@@ -24,13 +24,13 @@ export default function Card({ title, open, onClose, chip, footer, children }: C
       inert={!open}
       className={cn(
         "rounded-panel fixed inset-x-2 bottom-2 z-40 flex h-[72vh] origin-bottom flex-col overflow-hidden max-sm:bottom-16 lg:inset-x-auto lg:right-(--rail-edge) lg:bottom-24 lg:z-[29] lg:h-[min(540px,calc(100vh-140px))] lg:w-[380px] lg:origin-bottom-right",
-        "bg-linear-to-b from-[rgba(20,18,33,0.985)] to-[rgba(10,10,18,0.99)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_0_1px_rgba(255,255,255,0.08),0_30px_80px_-20px_rgba(0,0,0,0.8)]",
+        "inset-shadow-highlight shadow-dialog bg-linear-to-b from-[rgba(20,18,33,0.985)] to-[rgba(10,10,18,0.99)] inset-ring inset-ring-white/8",
         "ease-snappy transition-[opacity,scale,right] duration-[400ms]",
         open ? "opacity-100" : "pointer-events-none scale-[0.94] opacity-0",
       )}
     >
       <div className="flex flex-none items-center gap-2.5 border-b border-white/6 py-3 pr-3 pl-[18px]">
-        <h2 className="text-[15px] font-semibold">{title}</h2>
+        <h2 className="text-base font-semibold">{title}</h2>
         {chip}
         <button type="button" onClick={onClose} aria-label="Close" className={cn(ICON_BUTTON, "ml-auto")}>
           <X size={16} />

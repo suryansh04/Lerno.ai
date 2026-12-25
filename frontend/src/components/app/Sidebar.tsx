@@ -55,15 +55,15 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
       <aside
         aria-label="Lessons"
         className={cn(
-          "bg-surface rounded-panel fixed inset-y-2 left-2 z-20 flex w-[min(300px,calc(100vw-48px))] flex-col overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_30px_80px_rgba(0,0,0,0.7)]",
+          "bg-surface rounded-panel shadow-dialog fixed inset-y-2 left-2 z-20 flex w-[min(300px,calc(100vw-48px))] flex-col overflow-hidden inset-ring inset-ring-white/8",
           "ease-snappy transition-[translate,width] duration-[450ms]",
           open ? "translate-x-0" : "-translate-x-[calc(100%+16px)]",
-          "lg:relative lg:inset-auto lg:mb-2.5 lg:ml-2.5 lg:min-h-0 lg:flex-1 lg:translate-x-0 lg:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
+          "lg:relative lg:inset-auto lg:mb-2.5 lg:ml-2.5 lg:min-h-0 lg:flex-1 lg:translate-x-0 lg:shadow-none lg:inset-ring-white/6",
           rail ? "lg:w-[60px]" : "lg:w-[272px]",
         )}
       >
         <div className="relative flex h-[60px] flex-none items-center pl-4">
-          <b className={cn("text-[15px] font-semibold whitespace-nowrap", FADE)}>Your lessons</b>
+          <b className={cn("text-base font-semibold whitespace-nowrap", FADE)}>Your lessons</b>
           <button
             type="button"
             onClick={onToggleRail}
@@ -221,7 +221,7 @@ function UsageMeter({ used, limit, next_at }: Usage) {
             key={index}
             className={cn(
               "h-1 rounded-[2px]",
-              index < left ? "bg-linear-to-r from-[#a996ff] to-[#e2b6ff]" : "bg-white/10",
+              index < left ? "from-brand-from to-brand-to bg-linear-to-r" : "bg-white/10",
             )}
           />
         ))}

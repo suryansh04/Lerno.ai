@@ -14,7 +14,7 @@ const SWIPE_PX = 76;
 // A finger that moves less than this is a tap.
 const TAP_PX = 8;
 const MENU_ITEM =
-  "flex h-8 pointer-coarse:h-11 w-full items-center rounded-tile px-2.5 text-left text-[13px] outline-none";
+  "flex h-8 pointer-coarse:h-11 w-full items-center rounded-tile px-2.5 text-left text-2sm outline-none";
 
 interface LessonRowProps {
   lesson: Lesson;
@@ -70,7 +70,7 @@ export default function LessonRow({ lesson, repeated, onOpen, onRename, onDelete
                 setAsking(true);
               }}
               style={{ width: SWIPE_PX }}
-              className="bg-danger/15 text-danger absolute inset-y-0 left-full text-[13px] font-medium"
+              className="bg-danger/15 text-danger text-2sm absolute inset-y-0 left-full font-medium"
             >
               Delete
             </button>
@@ -105,7 +105,7 @@ function madeAt(lesson: Lesson) {
 function RowNote({ lesson, repeated }: { lesson: Lesson; repeated: boolean }) {
   const failed = lesson.status === "failed";
   const note = isMaking(lesson) ? "Making" : failed ? "Failed" : repeated && madeAt(lesson);
-  return note && <span className={cn("text-[11px]", failed ? "text-danger" : "text-muted-foreground")}>{note}</span>;
+  return note && <span className={cn("text-2xs", failed ? "text-danger" : "text-muted-foreground")}>{note}</span>;
 }
 
 // A native popover: the browser closes it on an outside click or Esc, and the sidebar's edges can't clip it.
@@ -154,7 +154,7 @@ function RowMenu({ name, onRename, onDelete }: { name: string; onRename: () => v
         onBeforeToggle={(event) => event.newState === "open" && place()}
         // Esc and Space act on the menu only, not on the lesson page's own keys.
         onKeyDown={(event) => event.stopPropagation()}
-        className="rounded-row text-secondary-foreground fixed inset-auto m-0 w-[132px] bg-[#12131b] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.55)]"
+        className="rounded-row text-secondary-foreground bg-raised shadow-menu fixed inset-auto m-0 w-[132px] p-1 inset-ring inset-ring-white/8"
       >
         <button
           type="button"
@@ -228,7 +228,7 @@ function RenameBox({ name, onSave, onClose }: RenameBoxProps) {
         autoFocus
         aria-label="Lesson name"
         // iPhones zoom the page into a box with text under 16px.
-        className="text-foreground caret-accent-soft rounded-tile h-8 w-full bg-[#05060a] px-2 text-sm shadow-[inset_0_0_0_1px_rgba(155,124,255,0.55)] outline-none pointer-coarse:h-11 pointer-coarse:text-base"
+        className="text-foreground caret-accent-soft rounded-tile bg-background inset-ring-accent/55 h-8 w-full px-2 text-sm inset-ring outline-none pointer-coarse:h-11 pointer-coarse:text-base"
       />
       {error && (
         <p role="alert" className="text-danger px-2 py-1 text-xs">

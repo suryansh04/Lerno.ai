@@ -50,7 +50,7 @@ export default function LegalPage({
             <ArrowLeft size={16} />
             Back
           </Link>
-          <h1 className="mt-4 text-[32px] leading-tight font-semibold tracking-[-0.03em] sm:text-[40px]">{title}</h1>
+          <h1 className="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-[40px]">{title}</h1>
           <p className="text-muted-foreground mt-3 text-sm">Last updated {updated}</p>
           <div className="text-secondary-foreground mt-8 leading-7">{intro}</div>
 

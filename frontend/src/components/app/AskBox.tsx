@@ -62,16 +62,16 @@ export default function AskBox({
       onSubmit={submit}
       autoComplete="off"
       className={cn(
-        "relative h-[52px] overflow-hidden rounded-full bg-[#05060a] sm:h-14",
-        "shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.1)]",
-        "hover:not-focus-within:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_2px_rgba(155,124,255,0.55),0_0_0_3px_rgba(155,124,255,0.12)]",
-        "focus-within:bg-[#08090f] focus-within:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_2px_rgba(155,124,255,0.8),0_0_0_6px_rgba(155,124,255,0.22),0_20px_60px_-20px_rgba(122,96,230,0.5)]",
+        "bg-background relative h-[52px] overflow-hidden rounded-full sm:h-14",
+        "inset-shadow-well ring-1 ring-white/10",
+        "hover:not-focus-within:ring-accent/55 hover:not-focus-within:shadow-halo-soft hover:not-focus-within:ring-2",
+        "focus-within:bg-well focus-within:ring-accent/80 focus-within:shadow-halo-lift focus-within:ring-2",
         "ease-spring transition-[box-shadow,background-color,opacity] duration-[400ms]",
         locked && "pointer-events-none opacity-55",
       )}
     >
       {!value && (
-        <div className="text-muted-foreground pointer-events-none absolute inset-y-0 right-16 left-5 flex items-center overflow-hidden text-[15px] whitespace-nowrap sm:left-[26px] sm:text-base">
+        <div className="text-muted-foreground pointer-events-none absolute inset-y-0 right-13 left-5 flex items-center overflow-hidden text-base whitespace-nowrap max-sm:tracking-tight sm:right-16 sm:left-[26px]">
           <AnimatePresence mode="wait" initial={false}>
             <m.span
               key={examples[example]}
@@ -94,7 +94,7 @@ export default function AskBox({
         disabled={locked}
         aria-label="Your question"
         className={cn(
-          "caret-accent-soft text-foreground relative z-[2] size-full bg-transparent pr-16 pl-5 text-[15px] outline-none sm:pl-[26px] sm:text-base",
+          "caret-accent-soft text-foreground relative z-[2] size-full bg-transparent pr-16 pl-5 text-base outline-none sm:pl-[26px]",
           (vanishing || cover) && "text-transparent",
         )}
       />
@@ -106,9 +106,7 @@ export default function AskBox({
         className={cn(
           "group/send tap absolute top-2 right-2 z-[4] grid size-9 place-items-center rounded-full sm:size-10",
           "ease-snappy transition-[background-color,color,box-shadow,scale] duration-300 active:scale-94",
-          value
-            ? "bg-foreground text-background shadow-[0_0_28px_rgba(155,124,255,0.35)]"
-            : "text-muted-foreground bg-[#1a1c26]",
+          value ? "bg-foreground text-background shadow-glow" : "text-muted-foreground bg-raised-high",
         )}
       >
         {busy ? (
@@ -127,6 +125,9 @@ export default function AskBox({
   );
 }
 
+// A canvas cannot read CSS variables by itself.
+const cssColor = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`);
+
 // Draws the text onto a canvas, turns its pixels into dots, and sweeps them away from right to left.
 function vanish(canvas: HTMLCanvasElement, input: HTMLInputElement, done: () => void) {
   const dpr = window.devicePixelRatio || 1;
@@ -140,7 +141,9 @@ function vanish(canvas: HTMLCanvasElement, input: HTMLInputElement, done: () => 
   const style = getComputedStyle(input);
   const left = parseFloat(style.paddingLeft);
   context.font = `${style.fontSize} ${style.fontFamily}`;
-  context.fillStyle = "#f5f5f7";
+  const ink = cssColor("foreground");
+  const swept = cssColor("accent-soft");
+  context.fillStyle = ink;
   context.textBaseline = "middle";
   context.fillText(input.value, left, height / 2);
 
@@ -167,7 +170,7 @@ function vanish(canvas: HTMLCanvasElement, input: HTMLInputElement, done: () => 
       if (dot.r <= 0) continue;
       alive++;
       context.globalAlpha = dot.a * dot.r;
-      context.fillStyle = dot.x > edge ? "#b7a4ff" : "#f5f5f7";
+      context.fillStyle = dot.x > edge ? swept : ink;
       context.fillRect(dot.x, dot.y, dot.r * 2, dot.r * 2);
     }
     if (alive) frame = requestAnimationFrame(step);

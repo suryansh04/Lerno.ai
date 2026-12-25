@@ -15,6 +15,7 @@ export interface Lesson {
 }
 
 export type Language = "hi" | "ta" | "bn";
+export const LANGUAGE_NAMES: Record<Language, string> = { hi: "Hindi", ta: "Tamil", bn: "Bengali" };
 
 // The narration in another language: the same video with a new voice, made the first time someone picks it.
 export interface SceneVoice {

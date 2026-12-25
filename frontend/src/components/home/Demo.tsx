@@ -76,9 +76,9 @@ export default function Demo() {
         {/* A gradient, not a blur filter: iOS Safari drew the 100px blur so slowly the hero above stayed black. */}
         <div
           aria-hidden="true"
-          className="absolute -inset-x-[127px] -inset-y-[143px] -z-10 bg-[radial-gradient(closest-side,rgba(155,124,255,0.25),rgba(155,124,255,0.2)_25%,rgba(155,124,255,0.11)_50%,rgba(155,124,255,0.04)_75%,transparent)]"
+          className="absolute -inset-x-[127px] -inset-y-[143px] -z-10 bg-[radial-gradient(closest-side,--alpha(var(--color-accent)/25%),--alpha(var(--color-accent)/20%)_25%,--alpha(var(--color-accent)/11%)_50%,--alpha(var(--color-accent)/4%)_75%,transparent)]"
         />
-        <div className="rounded-[28px] border border-white/10 bg-white/3 p-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+        <div className="inset-shadow-highlight rounded-[28px] border border-white/10 bg-white/3 p-2">
           <div className="overflow-hidden rounded-[20px] border border-white/10 bg-black">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 text-xs">
               <div className="flex min-w-0 items-center gap-3">
@@ -151,7 +151,7 @@ export default function Demo() {
                       aria-pressed={selected}
                       onClick={() => choose(option)}
                       className={cn(
-                        "group/tab relative grid size-11 place-items-center rounded-[10px] transition-colors duration-300",
+                        "group/tab rounded-control relative grid size-11 place-items-center transition-colors duration-300",
                         KEY,
                         selected ? "text-white" : "text-secondary-foreground hover:text-foreground",
                       )}
@@ -161,14 +161,14 @@ export default function Demo() {
                           layoutId="active-lesson"
                           transition={reduceMotion ? INSTANT : SLIDE}
                           style={{ borderRadius: 10 }}
-                          className="border-accent/40 absolute -inset-px border bg-[radial-gradient(120%_90%_at_50%_0%,#7a6aa8_0%,#463c6b_45%,#2a2440_100%)] shadow-[0_8px_20px_rgba(0,0,0,0.6),0_0_18px_rgba(155,124,255,0.25),inset_0_1px_0_rgba(255,255,255,0.25)]"
+                          className="border-accent/40 inset-shadow-highlight absolute -inset-px border bg-[radial-gradient(120%_90%_at_50%_0%,#7a6aa8_0%,#463c6b_45%,#2a2440_100%)] shadow-[0_8px_20px_rgba(0,0,0,0.6),0_0_18px_--alpha(var(--color-accent)/25%)] inset-shadow-white/25"
                         />
                       )}
                       <option.icon className="relative size-[18px]" />
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 rounded-lg border border-white/10 bg-[#101219] px-2.5 py-1 text-[13px] font-medium whitespace-nowrap text-white opacity-0 shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-opacity duration-300 group-hover/tab:opacity-100!",
+                          "bg-raised text-2sm shadow-menu pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 rounded-lg border border-white/10 px-2.5 py-1 font-medium whitespace-nowrap text-white opacity-0 transition-opacity duration-300 group-hover/tab:opacity-100!",
                           (selected || hinting) && "opacity-100 group-hover/dock:opacity-0",
                         )}
                       >
@@ -186,7 +186,7 @@ export default function Demo() {
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={reduceMotion ? INSTANT : { duration: 0.5, ease: FADE.ease }}
-                className="text-secondary-foreground mx-auto min-h-[5lh] max-w-2xl text-center text-sm leading-relaxed sm:min-h-[3lh] sm:text-[15px]"
+                className="text-secondary-foreground mx-auto min-h-[5lh] max-w-2xl text-center text-sm leading-relaxed sm:min-h-[3lh] sm:text-base"
               >
                 {lesson.scenes[scene].narration}
               </m.p>

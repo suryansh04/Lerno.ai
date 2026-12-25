@@ -94,7 +94,7 @@ export function AnimationsVisual() {
   }, [playing, drawn]);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-xl border border-white/10 bg-[#0b0c12]">
+    <div ref={ref} className="bg-surface overflow-hidden rounded-xl border border-white/10">
       <p className="text-muted-foreground border-b border-white/6 px-4 py-2.5 text-xs">
         Lerno · <span className="text-secondary-foreground">{SINE_LESSON.title}</span>
       </p>
@@ -125,7 +125,7 @@ export function AnimationsVisual() {
             variants={draw}
             onAnimationComplete={(definition) => definition === "shown" && setDrawn(true)}
             d={WAVE}
-            stroke="#b7a4ff"
+            stroke="var(--color-accent-soft)"
             strokeWidth={3}
             strokeLinecap="round"
           />
@@ -134,7 +134,7 @@ export function AnimationsVisual() {
             custom={DRAW_DELAY + DRAW_TIME}
             x={waveX(1 / 2)}
             y={waveY(1 / 2) + 30}
-            fill="#b7a4ff"
+            fill="var(--color-accent-soft)"
             fontSize={18}
             fontFamily="Georgia, serif"
             fontStyle="italic"
@@ -143,8 +143,15 @@ export function AnimationsVisual() {
             y = sin x
           </m.text>
           <g ref={gliderRef} style={{ opacity: 0 }}>
-            <line x1={-46} x2={46} stroke="#efeaff" strokeOpacity={0.6} strokeWidth={2} strokeLinecap="round" />
-            <circle r={5.5} fill="#efeaff" stroke="#9b7cff" strokeWidth={3} />
+            <line
+              x1={-46}
+              x2={46}
+              stroke="var(--color-brand-mid)"
+              strokeOpacity={0.6}
+              strokeWidth={2}
+              strokeLinecap="round"
+            />
+            <circle r={5.5} fill="var(--color-brand-mid)" stroke="var(--color-accent)" strokeWidth={3} />
           </g>
         </svg>
       </div>
@@ -199,7 +206,7 @@ function LevelThumb({ level }: { level: number }) {
             width={8.5}
             height={8.5}
             rx={1.5}
-            fill="#9b7cff"
+            fill="var(--color-accent)"
             fillOpacity={0.35}
           />
         ))}
@@ -211,14 +218,14 @@ function LevelThumb({ level }: { level: number }) {
             y={50 - height}
             width={15}
             height={height}
-            fill="#9b7cff"
+            fill="var(--color-accent)"
             fillOpacity={0.4}
-            stroke="#0b0c12"
+            stroke="var(--color-surface)"
           />
         ))}
-      {level === 2 && <path d={`${THUMB_CURVE} V50 Z`} fill="#9b7cff" fillOpacity={0.35} />}
+      {level === 2 && <path d={`${THUMB_CURVE} V50 Z`} fill="var(--color-accent)" fillOpacity={0.35} />}
       <path d="M4 50H68" stroke="white" strokeOpacity={0.25} />
-      <path d={THUMB_CURVE} stroke="#b7a4ff" strokeWidth={2} strokeLinecap="round" />
+      <path d={THUMB_CURVE} stroke="var(--color-accent-soft)" strokeWidth={2} strokeLinecap="round" />
     </svg>
   );
 }
@@ -237,7 +244,7 @@ export function LevelsVisual() {
   return (
     <m.div ref={ref} variants={fadeUp} className="flex flex-col gap-3">
       <SegmentedDisplay options={LEVEL_NAMES} selected={active} className="w-full auto-cols-fr" />
-      <div className="grid h-24 items-center overflow-hidden rounded-xl border border-white/10 bg-[#0b0c12] px-4">
+      <div className="bg-surface grid h-24 items-center overflow-hidden rounded-xl border border-white/10 px-4">
         <AnimatePresence mode="wait" initial={false}>
           <m.div
             key={active}
@@ -412,7 +419,7 @@ export function NotesVisual() {
         variants={fadeUp}
         style={GLOW}
         className={cn(
-          "animate-note-glow relative isolate rounded-xl border border-white/10 bg-[#0b0c12] p-4 text-sm motion-reduce:animate-none",
+          "animate-note-glow bg-surface relative isolate rounded-xl border border-white/10 p-4 text-sm motion-reduce:animate-none",
           !playing && "[animation-play-state:paused]",
         )}
       >
@@ -448,14 +455,14 @@ export function NotesVisual() {
           className="bg-accent-soft ring-background absolute top-1/2 size-2 -translate-1/2 rounded-full ring-2"
           style={{ left: NOTE_SHARE }}
         />
-        <span className="text-muted-foreground absolute top-3 left-0 text-[11px] tabular-nums">0:00</span>
+        <span className="text-muted-foreground text-2xs absolute top-3 left-0 tabular-nums">0:00</span>
         <span
-          className="text-accent-soft absolute top-3 -translate-x-1/2 text-[11px] font-medium tabular-nums"
+          className="text-accent-soft text-2xs absolute top-3 -translate-x-1/2 font-medium tabular-nums"
           style={{ left: NOTE_SHARE }}
         >
           {formatTime(NOTE_AT)}
         </span>
-        <span className="text-muted-foreground absolute top-3 right-0 text-[11px] tabular-nums">
+        <span className="text-muted-foreground text-2xs absolute top-3 right-0 tabular-nums">
           {formatTime(AREA_LESSON.duration)}
         </span>
       </m.div>

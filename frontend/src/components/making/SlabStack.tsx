@@ -163,7 +163,7 @@ export default function SlabStack({ step, failed, compact }: SlabStackProps) {
                 cy={y + H * 0.4}
                 rx={A * 0.9}
                 ry={H * 0.7}
-                fill="#7a60e6"
+                fill="var(--color-glow)"
                 opacity={0.55}
                 filter="url(#slab-soft)"
                 className="motion-safe:animate-breathe"
@@ -213,15 +213,15 @@ export default function SlabStack({ step, failed, compact }: SlabStackProps) {
             fill="none"
             strokeWidth={2}
             strokeLinecap="round"
-            stroke={failed ? "#ff7f7a" : "#b7a4ff"}
+            stroke={failed ? "var(--color-danger)" : "var(--color-accent-soft)"}
             strokeDasharray={failed || ready ? undefined : "14 40"}
             className={cn("origin-center [transform-box:fill-box]", !failed && !ready && "motion-safe:animate-spin")}
           />
           <g className={cn(SWAP, swapping && "opacity-0 blur-[6px]")}>
-            <text x={612} y={-3} className="fill-foreground text-[20px] font-semibold tracking-[-0.01em]">
+            <text x={612} y={-3} className="fill-foreground text-xl font-semibold tracking-[-0.01em]">
               {label[0]}
             </text>
-            <text x={612} y={17} className="fill-secondary-foreground text-[13px]">
+            <text x={612} y={17} className="fill-secondary-foreground text-2sm">
               {label[1]}
             </text>
           </g>

@@ -1,22 +1,20 @@
 import { cn } from "@/lib/utils";
 
-export const KEY =
-  "bg-linear-to-b from-[#1d2030] to-[#141723] shadow-[0_1px_3px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] ring-1 ring-white/7";
-
-export const RAISED_KEY =
-  "bg-linear-to-b from-[#1d2030] to-[#141723] shadow-[0_1px_3px_rgba(0,0,0,0.5),0_0_14px_rgba(155,124,255,0.12),inset_0_1px_0_rgba(183,164,255,0.22)] ring-1 ring-white/7";
+const KEY_FACE = "bg-linear-to-b from-[#1d2030] to-[#141723] inset-shadow-highlight ring-1 ring-white/7";
+export const KEY = `${KEY_FACE} shadow-key`;
+export const RAISED_KEY = `${KEY_FACE} inset-shadow-accent-soft/22 shadow-key-lit`;
 
 export const SNAPPY = "duration-300 ease-snappy";
 
 // The long background transition keeps autofilled fields dark.
 export const FIELD = cn(
-  "placeholder:text-muted-foreground caret-accent-soft h-12 w-full rounded-control bg-[#05060a] px-4 text-sm outline-none",
-  "shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_0_rgba(155,124,255,0)] ring-1 ring-white/10",
-  "hover:ring-2 hover:ring-accent/55 hover:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_3px_rgba(155,124,255,0.12)]",
-  "focus:ring-2 focus:ring-accent/80 focus:bg-[#08090f] focus:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_6px_rgba(155,124,255,0.22)]",
-  "aria-invalid:ring-danger/70 aria-invalid:focus:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_6px_rgba(255,127,122,0.18)]",
+  "placeholder:text-muted-foreground caret-accent-soft h-12 w-full rounded-control bg-background px-4 text-sm outline-none",
+  "inset-shadow-well ring-1 ring-white/10",
+  "hover:ring-2 hover:ring-accent/55 hover:shadow-halo-soft",
+  "focus:ring-2 focus:ring-accent/80 focus:bg-well focus:shadow-halo",
+  "aria-invalid:ring-danger/70 aria-invalid:focus:shadow-danger/18",
   "ease-spring transition-[box-shadow,background-color] duration-[400ms]",
-  "autofill:[-webkit-text-fill-color:#f5f5f7] autofill:[transition:background-color_99999s,box-shadow_400ms_cubic-bezier(0.34,1.56,0.64,1)]",
+  "autofill:[-webkit-text-fill-color:var(--color-foreground)] autofill:[transition:background-color_99999s,box-shadow_400ms_cubic-bezier(0.34,1.56,0.64,1)]",
 );
 
 export const UNDERLINE = cn(

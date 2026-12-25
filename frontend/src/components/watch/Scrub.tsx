@@ -117,11 +117,11 @@ export default function Scrub({ video, playing, duration, notes, onSeek, onOpenN
             className="group absolute -top-[3px] grid size-6 -translate-x-1/2 place-items-center"
             style={{ left: `${at * 100}%` }}
           >
-            <i className="bg-accent-soft ease-snappy size-[9px] rotate-45 rounded-[2px] shadow-[0_0_0_2px_#000,0_0_12px_rgba(183,164,255,0.6)] transition-[scale] duration-200 group-hover:scale-125" />
+            <i className="bg-accent-soft ease-snappy shadow-spark size-[9px] rotate-45 rounded-[2px] ring-2 ring-black transition-[scale] duration-200 group-hover:scale-125" />
             {/* A preview of the note itself, the way a video site previews a chapter. Kept inside the film's edges. */}
             <span
               className={cn(
-                "pointer-events-none absolute bottom-7 w-max max-w-[240px] rounded-[10px] bg-[rgba(16,15,26,0.96)] px-3 py-2 text-left opacity-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1),0_12px_30px_rgba(0,0,0,0.5)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
+                "rounded-control bg-glass/96 shadow-menu pointer-events-none absolute bottom-7 w-max max-w-[240px] px-3 py-2 text-left opacity-0 inset-ring inset-ring-white/10 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100",
                 at < 0.2 ? "left-0" : at > 0.8 ? "right-0" : "left-1/2 -translate-x-1/2",
               )}
             >
@@ -131,15 +131,13 @@ export default function Scrub({ video, playing, duration, notes, onSeek, onOpenN
                   <span className="text-muted-foreground font-normal">+{group.length - 1} more</span>
                 )}
               </Stamp>
-              <span className="text-foreground mt-1 line-clamp-2 block text-[13px] leading-snug">
-                {group[0].content}
-              </span>
+              <span className="text-foreground text-2sm mt-1 line-clamp-2 block leading-snug">{group[0].content}</span>
             </span>
           </button>
         ))}
       {/* A full-width track that moves, so its percentage is a share of the bar, not of the knob. */}
       <span ref={knob} className="pointer-events-none absolute inset-x-0 top-[3px] will-change-transform">
-        <span className="bg-foreground absolute left-0 size-3 -translate-x-1/2 rounded-full shadow-[0_0_0_4px_rgba(155,124,255,0.25)]" />
+        <span className="bg-foreground ring-accent/25 absolute left-0 size-3 -translate-x-1/2 rounded-full ring-4" />
       </span>
     </div>
   );

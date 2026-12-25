@@ -1,6 +1,6 @@
 import Picker from "@/components/ui/picker";
 import type useVoice from "@/hooks/useVoice";
-import type { Language } from "@/lib/api";
+import { LANGUAGE_NAMES, type Language } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 // Each language in its own script, so a student finds theirs at a glance, and in English for everyone else.
@@ -10,7 +10,6 @@ const OPTIONS: [Language | "en", string][] = [
   ["ta", "தமிழ் (Tamil)"],
   ["bn", "বাংলা (Bengali)"],
 ];
-export const LANGUAGE_NAMES: Record<Language, string> = { hi: "Hindi", ta: "Tamil", bn: "Bengali" };
 
 export default function VoicePicker({
   voice,

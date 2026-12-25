@@ -36,17 +36,14 @@ const PANEL_BACKGROUND = [
   GRAIN,
   `repeating-linear-gradient(45deg, ${LATTICE})`,
   `repeating-linear-gradient(-45deg, ${LATTICE})`,
-  "radial-gradient(90% 70% at 0% 0%, rgba(155,124,255,0.42), transparent 70%)",
+  "radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--color-accent) 42%, transparent), transparent 70%)",
   "linear-gradient(160deg, #1b1440, #0b0a1a)",
 ].join(", ");
 
 function VioletPanel({ className, style, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "overflow-hidden rounded-3xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] ring-1 ring-white/8",
-        className,
-      )}
+      className={cn("inset-shadow-highlight overflow-hidden rounded-3xl ring-1 ring-white/8", className)}
       style={{ backgroundImage: PANEL_BACKGROUND, ...style }}
       {...props}
     />

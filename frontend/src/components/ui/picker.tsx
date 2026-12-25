@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const GAP = 8;
 const ITEM =
-  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
+  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-tile px-2.5 text-left text-2sm outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
 
 interface PickerProps<T extends string> {
   label: string;
@@ -71,7 +71,7 @@ export default function Picker<T extends string>({
   };
 
   return (
-    <div className="relative flex items-center gap-2 text-[13px] select-none">
+    <div className="text-2sm relative flex items-center gap-2 select-none">
       <span id={`${id}-label`} className="text-muted-foreground">
         {label}
       </span>
@@ -104,7 +104,7 @@ export default function Picker<T extends string>({
         inert={!open}
         onKeyDown={onKey}
         className={cn(
-          "rounded-row absolute right-0 z-30 w-[200px] bg-[#12131b] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.55)]",
+          "rounded-row bg-raised shadow-menu absolute right-0 z-30 w-[200px] p-1 inset-ring inset-ring-white/8",
           up ? "bottom-full mb-1.5" : "top-full mt-1.5",
           "transition-opacity duration-[140ms] ease-out",
           !open && "pointer-events-none opacity-0",

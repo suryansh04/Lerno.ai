@@ -18,7 +18,7 @@ function Track({ className, children, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "grid w-fit auto-cols-max grid-flow-col rounded-[11px] bg-[#05060a]/80 p-[3px] text-xs font-medium shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)] ring-1 ring-white/6 sm:text-[13px]",
+        "bg-background/80 inset-shadow-well sm:text-2sm grid w-fit auto-cols-max grid-flow-col rounded-[11px] p-[3px] text-xs font-medium ring-1 ring-white/6",
         className,
       )}
       {...props}

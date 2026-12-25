@@ -6,7 +6,7 @@ import { BUTTON, SOLID } from "@/components/watch/shared";
 import type { Scene } from "@/lib/api";
 
 // Over the video on larger screens; on a phone it takes the video's place and grows with its text.
-const COVER = "absolute inset-0 z-20 bg-[rgba(5,6,9,0.93)] backdrop-blur-[14px] max-sm:relative max-sm:min-h-[56.25vw]";
+const COVER = "absolute inset-0 z-20 bg-background/93 backdrop-blur-[14px] max-sm:relative max-sm:min-h-[56.25vw]";
 
 function Overlay({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
   return (
@@ -45,9 +45,7 @@ export function QuizOverlay({ scene, total, picked, onPick, onNext }: QuizOverla
           <small className="text-accent-soft text-xs">
             Quick check, scene {scene.position} of {total}
           </small>
-          <h2 className="text-[17px] leading-snug font-semibold tracking-[-0.015em] sm:text-xl">
-            {scene.mcq_question}
-          </h2>
+          <h2 className="text-lg leading-snug font-semibold tracking-[-0.015em] sm:text-xl">{scene.mcq_question}</h2>
           <Choices choices={scene.mcq_choices} correct={scene.mcq_correct_index} picked={picked} onPick={onPick} wide />
         </div>
       </div>
@@ -83,7 +81,7 @@ interface CompleteOverlayProps {
 export function CompleteOverlay({ score, total, onAgain, onAskTutor }: CompleteOverlayProps) {
   return (
     <Overlay label="Lesson complete" className="justify-items-center text-center">
-      <h2 className="text-[17px] font-semibold tracking-[-0.015em] sm:text-[22px]">Lesson complete</h2>
+      <h2 className="text-lg font-semibold tracking-[-0.015em] sm:text-xl">Lesson complete</h2>
       <p className="text-secondary-foreground text-sm">
         {total > 0 ? `You got ${score} of ${total} quick checks right.` : "You skipped the quick checks."}
       </p>

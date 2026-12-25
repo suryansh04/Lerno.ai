@@ -30,7 +30,7 @@ function Window({ title, className, children }: WindowProps) {
     <m.div
       variants={fadeUp}
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-linear-to-b from-[#14151f] to-[#0b0c12] text-sm shadow-[0_-24px_64px_-24px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.08)]",
+        "from-raised to-surface inset-shadow-highlight flex h-full flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-linear-to-b text-sm shadow-[0_-24px_64px_-24px_rgba(0,0,0,0.8)]",
         className,
       )}
     >
@@ -105,7 +105,7 @@ export function AskPanel() {
           <m.span
             variants={press}
             custom={TYPED + 1}
-            className="bg-foreground text-background flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium shadow-[0_0_24px_rgba(155,124,255,0.25)]"
+            className="bg-foreground text-background shadow-glow flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium"
           >
             Generate lesson
             <ArrowRight strokeWidth={3} className="size-3" />
@@ -192,7 +192,12 @@ const ring = phases("opacity", 0, 1, 0);
 
 const dim = phases("opacity", 0, 0, 1);
 
-const titleColor = phases("color", "#737789", "#f5f5f7", "#a7aab8");
+const titleColor = phases(
+  "color",
+  "var(--color-muted-foreground)",
+  "var(--color-foreground)",
+  "var(--color-secondary-foreground)",
+);
 
 const playhead: Variants = {
   hidden: { left: "0%", opacity: 1 },
@@ -260,7 +265,7 @@ export function PlanPanel() {
             <m.span
               variants={playhead}
               onUpdate={showTime}
-              className="absolute -inset-y-1.5 w-0.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_12px_rgba(183,164,255,0.8)] motion-reduce:hidden"
+              className="shadow-spark absolute -inset-y-1.5 w-0.5 -translate-x-1/2 rounded-full bg-white motion-reduce:hidden"
             />
           </div>
           <ol className="mt-2.5 flex gap-px text-xs">
@@ -356,7 +361,7 @@ export function ExplorePanel() {
             variants={fadeUp}
             custom={NOTE_REVEAL}
             style={{ left: PAUSED_SHARE }}
-            className="absolute bottom-11 max-w-[60%] -translate-x-1/2 rounded-lg border border-white/10 bg-[#101219]/95 px-3 py-2 text-xs leading-relaxed shadow-lg backdrop-blur"
+            className="bg-raised/95 absolute bottom-11 max-w-[60%] -translate-x-1/2 rounded-lg border border-white/10 px-3 py-2 text-xs leading-relaxed shadow-lg backdrop-blur"
           >
             <span className="text-accent-soft flex items-center gap-1.5 font-medium">
               <Bookmark className="size-3" />

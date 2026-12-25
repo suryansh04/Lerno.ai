@@ -45,7 +45,7 @@ export default function TutorCard({ open, onClose, tutor, moment, onAsk }: Tutor
           {error && <p className="text-danger px-1 text-xs">{error}</p>}
           <form
             onSubmit={send}
-            className="relative h-[46px] rounded-full bg-[#05060a] shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.1)] transition-[box-shadow] duration-[400ms] focus-within:shadow-[inset_0_1px_2px_rgba(0,0,0,0.6),0_0_0_2px_rgba(155,124,255,0.8),0_0_0_5px_rgba(155,124,255,0.2)]"
+            className="bg-background inset-shadow-well focus-within:ring-accent/80 focus-within:shadow-halo relative h-[46px] rounded-full ring-1 ring-white/10 transition-[box-shadow] duration-[400ms] focus-within:ring-2"
           >
             <input
               ref={input}
@@ -64,7 +64,7 @@ export default function TutorCard({ open, onClose, tutor, moment, onAsk }: Tutor
               disabled={locked || pending}
               className={cn(
                 "tap absolute top-1.5 right-1.5 grid size-[34px] place-items-center rounded-full transition-[background-color,color] duration-300",
-                draft.trim() && !locked ? "bg-foreground text-background" : "text-muted-foreground bg-[#1a1c26]",
+                draft.trim() && !locked ? "bg-foreground text-background" : "text-muted-foreground bg-raised-high",
               )}
             >
               <ArrowRight size={16} />
@@ -84,7 +84,7 @@ export default function TutorCard({ open, onClose, tutor, moment, onAsk }: Tutor
       }
     >
       {!messages.length && !pending && (
-        <p className="text-muted-foreground px-2.5 py-8 text-center text-[13px]">
+        <p className="text-muted-foreground text-2sm px-2.5 py-8 text-center">
           Ask about what's on screen. The tutor knows which scene you're in and the moment you paused at.
         </p>
       )}

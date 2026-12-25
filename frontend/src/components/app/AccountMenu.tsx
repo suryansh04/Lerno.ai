@@ -19,7 +19,7 @@ const GAP = 8;
 const WIDE = 1024;
 const ITEMS = "[role=menuitem]";
 const ITEM =
-  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full items-center gap-2.5 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
+  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full items-center gap-2.5 rounded-tile px-2.5 text-left text-2sm outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
 
 // The account row and its menu. The menu is drawn over the page, since the sidebar clips what leaves its edges.
 export default function AccountMenu() {
@@ -109,8 +109,8 @@ export default function AccountMenu() {
         <Avatar name={name} />
         <span className={cn("min-w-0 flex-1", FADE)}>
           <span className="sr-only">Account: </span>
-          <b className="block text-[13px] font-medium">{name}</b>
-          <small className="text-muted-foreground block truncate text-[11px]">{user.email}</small>
+          <b className="text-2sm block font-medium">{name}</b>
+          <small className="text-muted-foreground text-2xs block truncate">{user.email}</small>
         </span>
         <ChevronsUpDown size={16} className={cn("text-muted-foreground mr-1 flex-none", FADE)} />
       </button>
@@ -124,7 +124,7 @@ export default function AccountMenu() {
           onKeyDown={onKey}
           style={place.style}
           className={cn(
-            "rounded-row fixed z-50 bg-[#12131b] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.55)]",
+            "rounded-row bg-raised shadow-menu fixed z-50 p-1 inset-ring inset-ring-white/8",
             place.side === "right" && "w-[248px]",
             "transition-opacity duration-[140ms] ease-out",
             !open && "pointer-events-none opacity-0",
@@ -133,8 +133,8 @@ export default function AccountMenu() {
           <div className="flex items-center gap-2.5 px-2 pt-1.5 pb-2.5">
             <Avatar name={name} />
             <span className="min-w-0">
-              <b className="block truncate text-[13px] font-medium">{name}</b>
-              <small className="text-muted-foreground block truncate text-[11px]" title={user.email}>
+              <b className="text-2sm block truncate font-medium">{name}</b>
+              <small className="text-muted-foreground text-2xs block truncate" title={user.email}>
                 {user.email}
               </small>
             </span>
@@ -154,7 +154,7 @@ export default function AccountMenu() {
             <Lifebuoy size={16} className="flex-none" />
             <span>
               Get help
-              <small aria-live="polite" className="text-muted-foreground block text-[11px]">
+              <small aria-live="polite" className="text-muted-foreground text-2xs block">
                 {help}
               </small>
             </span>

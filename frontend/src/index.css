@@ -44,7 +44,38 @@
   --color-accent: #9b7cff;
   --color-accent-soft: #b7a4ff;
   --color-danger: #ff7f7a;
+  --color-success: #78dcaa;
+  /* Darker than a surface (wells), lighter (menus, dialogs, tips), and the violet-black that floats over the video. */
+  --color-well: #07080d;
+  --color-raised: #12131b;
+  --color-raised-high: #1a1c26;
+  --color-glass: #0e0d18;
+  --color-brand-from: #a996ff;
+  --color-brand-mid: #efeaff;
+  --color-brand-to: #e2b6ff;
+  /* The deeper violet of light on the page; haze is its faint wash behind a screen. */
+  --color-glow: #7a60e6;
+  --color-haze: --alpha(var(--color-glow) / 16%);
   --color-accent-surface: color-mix(in oklab, var(--color-accent) 10%, var(--color-background));
+
+  /* Between Tailwind's sizes. Only names shaped like Tailwind's work: cn reads any other as a colour and drops one. */
+  --text-2xs: 0.6875rem;
+  --text-2sm: 0.8125rem;
+
+  /* Hairlines are inset-ring or ring classes; these are the depth and the light. */
+  --shadow-key: 0 1px 3px rgb(0 0 0 / 0.5);
+  --shadow-key-lit: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 14px --alpha(var(--color-accent) / 12%);
+  --shadow-menu: 0 16px 40px rgb(0 0 0 / 0.55);
+  --shadow-dialog: 0 30px 80px rgb(0 0 0 / 0.6);
+  --shadow-film: 0 40px 120px -40px --alpha(var(--color-glow) / 60%);
+  --shadow-spark: 0 0 12px --alpha(var(--color-accent-soft) / 60%);
+  --shadow-glow: 0 0 32px --alpha(var(--color-accent) / 30%);
+  --shadow-glow-lg: 0 0 44px --alpha(var(--color-accent) / 50%);
+  --shadow-halo-soft: 0 0 0 3px --alpha(var(--color-accent) / 12%);
+  --shadow-halo: 0 0 0 6px --alpha(var(--color-accent) / 22%);
+  --shadow-halo-lift: 0 0 0 6px --alpha(var(--color-accent) / 22%), 0 20px 60px -20px --alpha(var(--color-glow) / 50%);
+  --inset-shadow-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --inset-shadow-well: inset 0 1px 2px rgb(0 0 0 / 0.6);
 
   --radius-control: 0.625rem;
   --radius-lg: 0.75rem;
@@ -85,12 +116,12 @@
   @keyframes note-flash {
     0%,
     25% {
-      background-color: rgb(155 124 255 / 0.14);
-      box-shadow: inset 0 0 0 1px rgb(183 164 255 / 0.6);
+      background-color: --alpha(var(--color-accent) / 14%);
+      box-shadow: inset 0 0 0 1px --alpha(var(--color-accent-soft) / 60%);
     }
     100% {
-      background-color: rgb(155 124 255 / 0);
-      box-shadow: inset 0 0 0 1px rgb(183 164 255 / 0);
+      background-color: --alpha(var(--color-accent) / 0%);
+      box-shadow: inset 0 0 0 1px --alpha(var(--color-accent-soft) / 0%);
     }
   }
 
@@ -141,11 +172,11 @@
     57%,
     100% {
       border-color: rgb(255 255 255 / 0.1);
-      box-shadow: 0 0 0 0 rgb(155 124 255 / 0);
+      box-shadow: 0 0 0 0 --alpha(var(--color-accent) / 0%);
     }
     50% {
-      border-color: rgb(155 124 255 / 0.45);
-      box-shadow: 0 0 28px -4px rgb(155 124 255 / 0.35);
+      border-color: --alpha(var(--color-accent) / 45%);
+      box-shadow: 0 0 28px -4px --alpha(var(--color-accent) / 35%);
     }
   }
 
@@ -167,7 +198,12 @@
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(to right, #a996ff, #efeaff 40%, #e2b6ff);
+  background-image: linear-gradient(
+    to right,
+    var(--color-brand-from),
+    var(--color-brand-mid) 40%,
+    var(--color-brand-to)
+  );
 }
 
 /* A finger needs about 44px: on touch screens this grows a small control's hit area, not its look. The control must be

@@ -128,15 +128,15 @@ export default function NewLesson() {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(450px_260px_at_50%_26%,rgba(122,96,230,0.16),transparent)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(450px_260px_at_50%_26%,var(--color-haze),transparent)]" />
       <GraphPaper />
 
       {/* Above the section below, which the level menu opens over. */}
       <section className="relative z-[2] mt-[12vh] w-full max-w-[640px] text-center lg:mt-[19vh]">
-        <h1 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-balance lg:text-[40px]">
+        <h1 className="text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-balance lg:text-[40px]">
           What do you want to <GradientText>understand?</GradientText>
         </h1>
-        <p className="text-secondary-foreground mt-2.5 text-sm lg:text-[15px]">
+        <p className="text-secondary-foreground mt-2.5 text-sm lg:text-base">
           Ask about any maths idea. We'll animate it into a short lesson.
         </p>
 
@@ -150,7 +150,7 @@ export default function NewLesson() {
                 key={chip}
                 type="button"
                 onClick={() => type(chip)}
-                className="text-secondary-foreground hover:text-foreground hover:bg-accent/8 flex-none rounded-full bg-white/[0.025] px-[13px] py-[7px] text-[13px] whitespace-nowrap shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[color,background-color,box-shadow] duration-250 hover:shadow-[inset_0_0_0_1px_rgba(155,124,255,0.4)] pointer-coarse:py-3"
+                className="text-secondary-foreground hover:text-foreground hover:bg-accent/8 text-2sm hover:inset-ring-accent/40 flex-none rounded-full bg-white/[0.025] px-[13px] py-[7px] whitespace-nowrap inset-ring inset-ring-white/8 transition-[color,background-color,box-shadow] duration-250 pointer-coarse:py-3"
               >
                 {chip}
               </button>
@@ -184,7 +184,7 @@ export default function NewLesson() {
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.35, ease: EASE_EXPO }}
-                className="text-muted-foreground overflow-hidden pl-5 text-left text-[13px] sm:pl-[26px]"
+                className="text-muted-foreground text-2sm overflow-hidden pl-5 text-left sm:pl-[26px]"
               >
                 <span className="block pt-2.5">Lerno makes maths lessons only. Pick the suggestion to use it.</span>
               </m.p>
@@ -208,7 +208,7 @@ export default function NewLesson() {
         </div>
 
         {(limit || error) && (
-          <p role="status" className="text-secondary-foreground mt-3.5 text-[13px]">
+          <p role="status" className="text-secondary-foreground text-2sm mt-3.5">
             {limit || error}
           </p>
         )}
@@ -237,7 +237,7 @@ function GraphPaper() {
       viewBox="0 0 1100 640"
       preserveAspectRatio="xMidYMin slice"
       aria-hidden="true"
-      className="pointer-events-none absolute top-[2vh] left-0 h-[640px] w-full [mask-image:radial-gradient(40%_42%_at_50%_40%,#000_20%,transparent_100%)] stroke-[rgba(183,164,255,0.065)]"
+      className="stroke-accent-soft/[0.065] pointer-events-none absolute top-[2vh] left-0 h-[640px] w-full [mask-image:radial-gradient(40%_42%_at_50%_40%,#000_20%,transparent_100%)]"
     >
       {columns.map((x) => (
         <path key={`x${x}`} d={`M${x} 40V600`} />

@@ -46,7 +46,7 @@ export default function VideoControls({
       >
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/18" />
         <span className="bg-foreground absolute top-1/2 left-0 h-1 w-(--progress,0%) -translate-y-1/2 rounded-full" />
-        <span className="bg-foreground absolute top-1/2 left-(--progress,0%) size-3 -translate-1/2 rounded-full shadow-[0_0_0_4px_rgba(155,124,255,0.25)]" />
+        <span className="bg-foreground ring-accent/25 absolute top-1/2 left-(--progress,0%) size-3 -translate-1/2 rounded-full ring-4" />
       </div>
       <span className="text-secondary-foreground tabular-nums">
         {formatTime(seconds)} / {formatTime(duration)}

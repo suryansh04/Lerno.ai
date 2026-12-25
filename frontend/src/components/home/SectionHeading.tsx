@@ -11,8 +11,8 @@ interface SectionHeadingProps {
 export default function SectionHeading({ tag, icon: TagIcon, title, children }: SectionHeadingProps) {
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="flex items-center gap-2 rounded-[10px] border border-white/10 bg-white/4 py-1 pr-3 pl-1 text-sm font-medium shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
-        <span className="grid size-6 place-items-center rounded-md bg-linear-to-br from-[#9f8cf5] to-[#6a55cf] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]">
+      <p className="rounded-control inset-shadow-highlight flex items-center gap-2 border border-white/10 bg-white/4 py-1 pr-3 pl-1 text-sm font-medium">
+        <span className="inset-shadow-highlight grid size-6 place-items-center rounded-md bg-linear-to-br from-[#9f8cf5] to-[#6a55cf] text-white inset-shadow-white/25">
           <TagIcon className="size-3.5" />
         </span>
         {tag}

@@ -2,6 +2,7 @@ import { ArrowRight } from "@keyline-icons/react";
 import { m, useReducedMotion } from "motion/react";
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
 
+import { cn } from "@/lib/utils";
 import { EASE_EXPO } from "@/lib/variants";
 
 interface TopicSuggestionProps {
@@ -38,11 +39,15 @@ export default function TopicSuggestion({ topic, suggestion, onTaken, ref }: Top
   return (
     <div
       ref={row}
-      className="pointer-events-none absolute inset-y-0 right-14 left-5 z-[3] flex items-center gap-2.5 text-[15px] sm:left-[26px] sm:text-base"
+      className="pointer-events-none absolute inset-y-0 right-14 left-5 z-[3] flex items-center gap-2.5 text-base sm:left-[26px]"
     >
       <m.span
-        initial={reduceMotion ? false : { backgroundSize: "0% 1.5px", color: "#f5f5f7" }}
-        animate={{ opacity: landing === null ? 1 : 0, backgroundSize: "100% 1.5px", color: "#737789" }}
+        initial={reduceMotion ? false : { backgroundSize: "0% 1.5px", color: "var(--color-foreground)" }}
+        animate={{
+          opacity: landing === null ? 1 : 0,
+          backgroundSize: "100% 1.5px",
+          color: "var(--color-muted-foreground)",
+        }}
         transition={landing !== null ? { duration: 0.2 } : { duration: 0.5, ease: EASE_EXPO, delay: 0.1 }}
         className="min-w-[3ch] truncate bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_55%] bg-no-repeat whitespace-pre"
       >
@@ -66,14 +71,15 @@ export default function TopicSuggestion({ topic, suggestion, onTaken, ref }: Top
         className="group/use text-foreground focus-visible:outline-accent/60 pointer-events-auto max-w-[75%] flex-none cursor-pointer rounded-sm py-2 outline-offset-2 focus-visible:outline-2"
       >
         {/* Dotted reads as "you can pick this"; it turns solid on hover and fades as the text slides into place. */}
-        <m.span
+        <span
           ref={text}
-          animate={{ textDecorationColor: landing === null ? "rgba(183,164,255,0.7)" : "rgba(183,164,255,0)" }}
-          transition={{ duration: 0.25 }}
-          className="block truncate underline decoration-dotted decoration-[1.5px] underline-offset-[5px] group-hover/use:decoration-solid"
+          className={cn(
+            "block truncate underline decoration-dotted decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-250 group-hover/use:decoration-solid",
+            landing === null ? "decoration-accent-soft/70" : "decoration-transparent",
+          )}
         >
           {suggestion}
-        </m.span>
+        </span>
       </m.button>
     </div>
   );

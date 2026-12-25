@@ -66,7 +66,7 @@ export default function NotesCard({
               <button
                 type="button"
                 onClick={onAdd}
-                className="text-foreground rounded-tile focus-visible:ring-accent/60 flex h-10 w-full items-center justify-center gap-2 bg-white/8 text-[13px] font-medium transition-colors outline-none hover:bg-white/12 focus-visible:ring-2"
+                className="text-foreground rounded-tile focus-visible:ring-accent/60 text-2sm flex h-10 w-full items-center justify-center gap-2 bg-white/8 font-medium transition-colors outline-none hover:bg-white/12 focus-visible:ring-2"
               >
                 <SquarePen size={16} />
                 <span className="tabular-nums">Add a note at {moment}</span>
@@ -77,7 +77,7 @@ export default function NotesCard({
       }
     >
       {!notes.length && (
-        <p className="text-muted-foreground px-2.5 py-8 text-center text-[13px]">
+        <p className="text-muted-foreground text-2sm px-2.5 py-8 text-center">
           No notes yet.{canAdd && " Save a thought at the current moment."}
         </p>
       )}
@@ -171,7 +171,7 @@ function NoteRow({ note, flash, first, folded, onOpen, onEdit, onDelete, onDelet
 
   if (editing)
     return (
-      <div className="rounded-tight grid gap-2 bg-white/3 p-2.5 shadow-[inset_0_0_0_1px_rgba(155,124,255,0.3)]">
+      <div className="rounded-tight inset-ring-accent/30 grid gap-2 bg-white/3 p-2.5 inset-ring">
         <textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -179,7 +179,7 @@ function NoteRow({ note, flash, first, folded, onOpen, onEdit, onDelete, onDelet
           maxLength={NOTE_MAX}
           autoFocus
           aria-label="Edit note"
-          className="text-foreground caret-accent-soft rounded-tight h-20 resize-none bg-[#05060a] px-2.5 py-2 text-sm shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] outline-none"
+          className="text-foreground caret-accent-soft rounded-tight bg-background h-20 resize-none px-2.5 py-2 text-sm inset-ring inset-ring-white/10 outline-none"
         />
         {error && <p className="text-danger text-xs">{error}</p>}
         <div className="flex justify-end gap-2">
@@ -203,7 +203,7 @@ function NoteRow({ note, flash, first, folded, onOpen, onEdit, onDelete, onDelet
       <div className={cn("min-h-0", folded && "overflow-hidden")}>
         <div
           ref={row}
-          className="group rounded-tight relative grid gap-1 bg-white/3 px-3 py-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition-colors duration-250 hover:bg-white/5"
+          className="group rounded-tight relative grid gap-1 bg-white/3 px-3 py-2.5 inset-ring inset-ring-white/6 transition-colors duration-250 hover:bg-white/5"
         >
           {flash && (
             <span

@@ -94,12 +94,12 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
       className="relative flex w-full flex-1 flex-col items-center justify-start pt-[4vh] sm:justify-center sm:pt-0"
     >
       {/* Reaches past the main area's 16px phone gutter, so the glow has no hard side edges. */}
-      <div className="pointer-events-none absolute -inset-x-4 inset-y-0 bg-[radial-gradient(410px_310px_at_50%_46%,rgba(122,96,230,0.17),transparent)] lg:inset-x-0" />
+      <div className="pointer-events-none absolute -inset-x-4 inset-y-0 bg-[radial-gradient(410px_310px_at_50%_46%,var(--color-haze),transparent)] lg:inset-x-0" />
       {!reduceMotion && <Dust around={stage} tilt={tilt} />}
 
       <header className="relative text-center">
-        <small className="text-muted-foreground text-[13px]">{LEVELS[lesson.audience]}</small>
-        <h1 className="mt-1 text-[21px] font-semibold tracking-[-0.02em] text-balance sm:text-[26px]">
+        <small className="text-muted-foreground text-2sm">{LEVELS[lesson.audience]}</small>
+        <h1 className="mt-1 text-xl font-semibold tracking-[-0.02em] text-balance sm:text-2xl">
           {lesson.title ?? lesson.topic}
         </h1>
       </header>
@@ -127,18 +127,18 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
       <div className="relative grid justify-items-center gap-1.5 text-center">
         {failed ? (
           <>
-            <p className="text-danger max-w-[380px] text-[13px]">{lesson.error}</p>
+            <p className="text-danger text-2sm max-w-[380px]">{lesson.error}</p>
             <button
               type="button"
               onClick={() => navigate("/new", { state: { topic: lesson.topic, level: lesson.audience, send: true } })}
-              className="bg-foreground text-background mt-2.5 h-11 rounded-[10px] px-5 font-semibold shadow-[0_0_32px_rgba(155,124,255,0.3)] transition-[box-shadow,scale] duration-300 hover:shadow-[0_0_44px_rgba(155,124,255,0.5)] active:scale-[0.985]"
+              className="bg-foreground text-background rounded-control shadow-glow hover:shadow-glow-lg mt-2.5 h-11 px-5 font-semibold transition-[box-shadow,scale] duration-300 active:scale-[0.985]"
             >
               Try again
             </button>
             <Link
               to="/new"
               state={{ topic: lesson.topic, level: lesson.audience }}
-              className="text-accent-soft hover:text-foreground decoration-accent-soft/40 tap relative mt-1 text-[13px] underline underline-offset-4 transition-colors duration-200 hover:decoration-current"
+              className="text-accent-soft hover:text-foreground decoration-accent-soft/40 tap text-2sm relative mt-1 underline underline-offset-4 transition-colors duration-200 hover:decoration-current"
             >
               Change the question
             </Link>

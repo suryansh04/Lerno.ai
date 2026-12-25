@@ -16,10 +16,7 @@ export default function Stamp({ children, note = false, className }: StampProps)
       className={cn("text-accent-soft inline-flex items-center gap-1.5 text-xs font-medium tabular-nums", className)}
     >
       {note && (
-        <i
-          aria-hidden="true"
-          className="bg-accent-soft size-[7px] flex-none rotate-45 rounded-[2px] shadow-[0_0_8px_rgba(183,164,255,0.55)]"
-        />
+        <i aria-hidden="true" className="bg-accent-soft shadow-spark size-[7px] flex-none rotate-45 rounded-[2px]" />
       )}
       {children}
     </span>
