@@ -58,6 +58,22 @@ MATH_TEMPLATE = TexTemplate(
 \usepackage{unicode-math}
 \setmainfont{Geist}
 \setmathfont{FiraMath-Regular.otf}
+% Symbols Fira Math does not have (they showed as an empty box) come from a spare font, loaded only when one is used.
+\newcommand{\spare}[1]{\text{\fontspec{latinmodern-math.otf}\symbol{"#1}}}
+\AtBeginDocument{
+\def\triangle{\spare{25B3}} \def\blacktriangle{\spare{25B2}} \def\triangledown{\spare{25BD}}
+\def\square{\spare{25A1}} \def\Box{\square} \def\blacksquare{\spare{25A0}}
+\def\diamond{\mathbin{\spare{22C4}}} \def\Diamond{\spare{2662}} \def\star{\mathbin{\spare{22C6}}}
+\def\heartsuit{\spare{2661}} \def\diamondsuit{\spare{2662}} \def\checkmark{\spare{2713}}
+\def\setminus{\mathbin{\spare{2216}}} \def\triangleq{\mathrel{\spare{225C}}} \def\models{\mathrel{\spare{22A7}}}
+\def\vdash{\mathrel{\spare{22A2}}} \def\vDash{\mathrel{\spare{22A8}}}
+\def\frown{\mathrel{\spare{2322}}} \def\smile{\mathrel{\spare{2323}}}
+\def\vdots{\spare{22EE}} \def\ddots{\spare{22F1}} \def\Re{\spare{211C}} \def\Im{\spare{2111}}
+}
+% Common commands from packages that are not here.
+\providecommand{\degree}{^\circ}
+\providecommand{\coloneqq}{\coloneq}
+\providecommand{\cancel}[1]{\ooalign{\hfil$#1$\hfil\cr\hfil$/$\hfil\cr}}
 """,
 )
 
@@ -150,7 +166,8 @@ class Scene(manim.Scene):
         gone = {id(part) for mobject in leaving for part in mobject.get_family()}
         for label in [label for mobject in arriving for label in _labels(mobject)]:
             own = {id(part) for part in label.get_family()}
-            boxes, lines = _obstacles([*self.mobjects, *arriving], gone | own)
+            copies = {id(old) for old in _texts(self.mobjects) for new in _texts([label]) if _is_copy(old, new)}
+            boxes, lines = _obstacles([*self.mobjects, *arriving], gone | own | copies)
             start = _box(label)
             # A line written under a moved one makes the same move, so stacked lines stay lined up.
             moves = [move for old, move in self.moved if _in_line(old, start)]
@@ -174,7 +191,7 @@ class Scene(manim.Scene):
             return
         for index, first in enumerate(texts):
             for second in texts[index + 1 :]:
-                if _shared(_box(first), _box(second)) > OVERLAP_SHARE:
+                if _shared(_box(first), _box(second)) > OVERLAP_SHARE and not _is_copy(first, second):
                     raise ValueError(
                         f"Text {_words(first)!r} overlaps text {_words(second)!r}. Move one to an empty spot with "
                         ".next_to(..., buff=0.3), or FadeOut the old text in the same play that shows the new one."
@@ -290,6 +307,11 @@ def _shared(a, b) -> float:
     return width * height / smaller if smaller > 0 else 0
 
 
+# A copy exactly on top of its original looks like one text; scenes do this to slide a label to a new place.
+def _is_copy(first, second) -> bool:
+    return _words(first) == _words(second) and np.allclose(_box(first), _box(second), atol=0.05)
+
+
 def _words(text) -> str:
     return getattr(text, "original_text", None) or getattr(text, "tex_string", "")
 
@@ -301,3 +323,19 @@ def scene_label(text: str) -> VGroup:
     label = VGroup(bar, title).to_corner(UL, buff=0.5)
     label.is_title = True
     return label
+
+
+# An angle drawn at its corner with the label inside it, so generated code never has to guess either position.
+def angle_mark(corner, first, second, label: str, color=AMBER) -> VGroup:
+    corner = np.array(corner, dtype=float)
+    start = angle_of_vector(np.array(first) - corner)
+    # Always the angle below 180 degrees, whichever side is given first.
+    angle = (angle_of_vector(np.array(second) - corner) - start + PI) % TAU - PI
+    wedge = AnnularSector(0, 0.5, angle=angle, start_angle=start, color=color, fill_opacity=0.35, stroke_width=3)
+    text = MathTex(label, font_size=32, color=color)
+    # In a narrow angle the label needs to be further in to fit between the sides.
+    reach = np.hypot(text.width, text.height) / 2 + 0.08
+    distance = max(0.5 + reach, min(reach / np.sin(abs(angle) / 2), 1.8))
+    middle = start + angle / 2
+    text.move_to(corner + distance * np.array([np.cos(middle), np.sin(middle), 0]))
+    return VGroup(wedge.shift(corner), text)

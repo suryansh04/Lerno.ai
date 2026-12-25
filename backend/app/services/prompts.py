@@ -24,8 +24,8 @@ Rules:
 - Define exactly one class: class LessonScene(Scene)
 - Show every label, number and equation the description names, with its exact text; they carry the explanation
 - Simple sequential animations only: no loops, comprehensions, custom functions, randomness or if statements
-- Use only: scene_label, Text, MathTex, Axes, NumberPlane, Arrow, Line, DashedLine, Dot, Circle, Square, Rectangle,
-  Polygon, SurroundingRectangle, Brace, VGroup
+- Use only: scene_label, angle_mark, Text, MathTex, Axes, NumberPlane, Arrow, Line, DashedLine, Dot, Circle, Square,
+  Rectangle, Polygon, SurroundingRectangle, Brace, VGroup
 - Animations: Create, Write, FadeIn, FadeOut, Transform, GrowArrow, Indicate
 - No images, SVGs, sounds, file access or imports other than lerno_theme
 - Title: the first line of construct is title = scene_label("Scene title") in sentence case, shown with
@@ -37,6 +37,10 @@ Rules:
   .next_to(shape, direction, buff=0.2); equations go beside the diagram with .next_to(diagram, RIGHT, buff=0.5) or
   below it, several stacked in a VGroup with .arrange(DOWN, buff=0.4); text beside a wide diagram has little room,
   so keep it to 4 words per line or put it below; the render stops with an error if any text leaves the screen
+- Angles: draw every marked angle with angle_mark(corner, p, q, r"60^\circ", RED), where p and q are points on its
+  two sides; it draws the coloured corner with the label inside, as one mobject for FadeIn or Transform; to change a
+  label, for example to "x", Transform the mark into a new angle_mark with the same corner and sides; never place an
+  angle's label, arc or corner by hand
 - Numbers: show only values given in the scene description or exact simple ones; never work out new decimals;
   round any approximation to 2 decimal places and write it with \approx
 - Layout: the safe area is x from -6 to 6 and y from -3.4 to 2.7; the main diagram fills most of it
@@ -103,7 +107,8 @@ For each scene give:
 - animation_description: 5 or 6 numbered steps in the order they are animated, one or two new things in each; for each
   step say what appears, its exact text (every label and equation, with maths as symbols: "A = πr²", never
   "pi x r squared"), its colour (one of {COLORS}), and where it is placed
-  (left, right of the diagram, below); work out every number shown and check it, so the animation never has to calculate
+  (left, right of the diagram, below; an angle's label inside that angle); work out every number shown and check it,
+  so the animation never has to calculate
 - mcq_question and mcq_choices: test understanding, not memory: the student applies the idea or predicts a result;
   exactly 4 choices, the wrong ones being common mistakes (for example a wrong formula or a skipped step), the
   correct one at a random position, its 0-based index in mcq_correct_index
