@@ -118,8 +118,9 @@ const SECTIONS = [
     title: "Closing your account",
     body: (
       <p>
-        You can stop using Lerno at any time. To delete your account and data, email {MAIL}. We may suspend or close an
-        account that breaks these terms, or if the law requires it. Where it is fair and safe, we will tell you why.
+        You can stop using Lerno at any time. To delete your account and data, choose &ldquo;Delete account&rdquo; in
+        the account menu, or email {MAIL}. We may suspend or close an account that breaks these terms, or if the law
+        requires it. Where it is fair and safe, we will tell you why.
       </p>
     ),
   },
@@ -172,7 +173,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of service"
-      updated="6 November 2026"
+      updated="25 December 2026"
       intro={
         <p>
           These terms explain the rules for using Lerno, in plain words. The most important part: lessons are made by AI

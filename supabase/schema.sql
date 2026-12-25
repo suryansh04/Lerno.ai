@@ -80,6 +80,12 @@ create table topic_checks (
 );
 create index topic_checks_user_created on topic_checks (user_id, created_at);
 
+-- Accounts the student deleted. Sign-in is blocked at once; the clean-up removes the account and its data a day later.
+create table account_deletions (
+  user_id uuid primary key references auth.users on delete cascade,
+  created_at timestamptz not null default now()
+);
+
 -- Only the backend (service key) may touch these tables.
 alter table lessons enable row level security;
 alter table scenes enable row level security;
@@ -87,7 +93,8 @@ alter table scene_voices enable row level security;
 alter table notes enable row level security;
 alter table tutor_messages enable row level security;
 alter table topic_checks enable row level security;
-grant select, insert, update, delete on lessons, scenes, scene_voices, notes, tutor_messages, topic_checks
+alter table account_deletions enable row level security;
+grant select, insert, update, delete on lessons, scenes, scene_voices, notes, tutor_messages, topic_checks, account_deletions
   to service_role;
 
 insert into storage.buckets (id, name, public) values ('videos', 'videos', false);

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import AuthForm, { GoogleSignIn } from "@/components/auth/AuthForm";
 import AuthLayout from "@/components/auth/AuthLayout";
@@ -24,11 +24,20 @@ async function signIn(data: FormData) {
 }
 
 export default function Login() {
+  const state = useLocation().state as { refused?: string | null; deleted?: boolean } | null;
   const { errors, failure, pending, clearError, submit } = useAuthForm(signIn);
 
   return (
     <AuthLayout shapes={SURFACES}>
-      <AuthForm title="Sign in to Lerno" subtitle="Pick up your lessons where you left off." onSubmit={submit}>
+      <AuthForm
+        title={state?.deleted ? "Your account is deleted" : "Sign in to Lerno"}
+        subtitle={
+          state?.deleted
+            ? "Your data will be removed in about 24 hours. After that, you can create a new account with the same email."
+            : "Pick up your lessons where you left off."
+        }
+        onSubmit={submit}
+      >
         <GoogleSignIn />
         <div className="flex flex-col gap-4">
           <EmailField error={errors.email} onChange={() => clearError("email")} />
@@ -48,7 +57,7 @@ export default function Login() {
           />
         </div>
 
-        <Message text={failure} error />
+        <Message text={failure || (state?.refused ? authMessage({ code: state.refused }) : undefined)} error />
         <SubmitButton pending={pending}>{pending ? "Signing in…" : "Sign in"}</SubmitButton>
 
         <AuthSwitch prompt="Don't have an account?" label="Create account" to="/signup" />

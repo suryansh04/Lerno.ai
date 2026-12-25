@@ -28,9 +28,10 @@ const MESSAGES: Record<string, string> = {
   user_already_exists: "An account with this email already exists. Sign in instead.",
   weak_password: "Choose a stronger password.",
   same_password: "Choose a password you haven't used before.",
+  user_banned: "This account is closed. If you deleted it, you can create a new one 24 hours after that.",
   over_email_send_rate_limit: "Too many emails sent. Wait a few minutes and try again.",
   over_request_rate_limit: "Too many tries. Wait a few minutes and try again.",
 };
 
-export const authMessage = (error: AuthError) =>
+export const authMessage = (error: Pick<AuthError, "code">) =>
   (error.code && MESSAGES[error.code]) || "Something went wrong. Check your connection and try again.";

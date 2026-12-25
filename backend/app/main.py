@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import FRONTEND_URLS, IS_PRODUCTION
-from app.routes import lessons, messages, notes, usage
+from app.routes import account, lessons, messages, notes, usage
 
 app = FastAPI(title="Lerno API", openapi_url=None if IS_PRODUCTION else "/openapi.json", redoc_url=None)
 app.add_middleware(
@@ -14,7 +14,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
-for module in (lessons, notes, messages, usage):
+for module in (lessons, notes, messages, usage, account):
     app.include_router(module.router)
 
 

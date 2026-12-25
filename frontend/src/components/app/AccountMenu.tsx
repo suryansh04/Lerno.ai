@@ -1,13 +1,17 @@
 import { ChevronsUpDown, Keyboard, Lifebuoy, LogOut } from "@keyline-icons/react";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { useNavigate } from "react-router";
 
 import Avatar from "@/components/app/Avatar";
+import DeleteDialog from "@/components/app/DeleteDialog";
 import ShortcutsDialog from "@/components/app/ShortcutsDialog";
 import { FADE } from "@/components/app/Sidebar";
 import { CONTACT, LEGAL_LINKS } from "@/content/site-links";
 import useAuth from "@/hooks/useAuth";
+import { api } from "@/lib/api";
 import { userName } from "@/lib/auth";
+import { forgetSaved } from "@/lib/saved";
 import signOut from "@/lib/signOut";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +26,8 @@ export default function AccountMenu() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [shortcuts, setShortcuts] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const navigate = useNavigate();
   const [help, setHelp] = useState(CONTACT);
   const [place, setPlace] = useState<{ style: CSSProperties; side: "right" | "top" }>({ style: {}, side: "top" });
   const trigger = useRef<HTMLButtonElement>(null);
@@ -72,6 +78,15 @@ export default function AccountMenu() {
       event.stopPropagation();
       close(true);
     } else if (event.key === "Tab") close(false);
+  };
+
+  const deleteAccount = async () => {
+    await api("/account", { method: "DELETE" });
+    setDeleting(false);
+    // Read by the sign-in page, which the app moves to once nobody is signed in.
+    navigate("/new", { replace: true, state: { deleted: true } });
+    await signOut();
+    forgetSaved();
   };
 
   if (!user) return null;
@@ -185,10 +200,31 @@ export default function AccountMenu() {
               </a>
             ))}
           </div>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              close(false);
+              setDeleting(true);
+            }}
+            className={cn(ITEM, "text-muted-foreground hover:text-danger focus-visible:text-danger text-xs")}
+          >
+            Delete account
+          </button>
         </div>,
         document.body,
       )}
 
+      {deleting && (
+        <DeleteDialog
+          title="Delete your account?"
+          text="Your lessons, videos and notes will be deleted. You can't undo this."
+          failure="Couldn't delete your account. Try again."
+          word="DELETE"
+          onClose={() => setDeleting(false)}
+          onDelete={deleteAccount}
+        />
+      )}
       <ShortcutsDialog open={shortcuts} onClose={() => setShortcuts(false)} />
     </>
   );

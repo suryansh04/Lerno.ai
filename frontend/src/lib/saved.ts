@@ -18,6 +18,15 @@ function write(key: string, value: unknown) {
   }
 }
 
+// For a deleted account: everything Lerno kept in this browser.
+export function forgetSaved() {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith("lerno:")) localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked, so there is nothing to forget.
+  }
+}
+
 export const savedLevel = () => read<Level>("lerno:level", "high_school");
 export const saveLevel = (level: Level) => write("lerno:level", level);
 

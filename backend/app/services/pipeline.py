@@ -144,17 +144,35 @@ def _remove_folder(bucket: str, folder: str) -> None:
         db.storage.from_(bucket).remove([f"{folder}/{file['name']}" for file in files])
 
 
+# Files first: the row goes only when they are gone, so a failure is tried again. It takes the notes, scenes and voices
+# with it.
+def _remove_lesson(lesson: dict) -> None:
+    _remove_folder(VIDEO_BUCKET, f"{lesson['user_id']}/{lesson['id']}")
+    _remove_folder(THUMBNAIL_BUCKET, lesson["id"])
+    db.table("lessons").delete().eq("id", lesson["id"]).execute()
+
+
 def remove_deleted_lessons() -> None:
     lessons = db.table("lessons").select("id, user_id").lt("deleted_at", window_start()).execute().data
     for lesson in lessons:
-        # Files first: the row goes only when they are gone, so a failure is tried again. It takes the notes, scenes and
-        # voices with it.
         try:
-            _remove_folder(VIDEO_BUCKET, f"{lesson['user_id']}/{lesson['id']}")
-            _remove_folder(THUMBNAIL_BUCKET, lesson["id"])
-            db.table("lessons").delete().eq("id", lesson["id"]).execute()
+            _remove_lesson(lesson)
         except Exception:
             log.exception("Removing deleted lesson %s failed", lesson["id"])
+
+
+def remove_deleted_accounts() -> None:
+    accounts = db.table("account_deletions").select("user_id").lt("created_at", window_start()).execute().data
+    for user_id in (account["user_id"] for account in accounts):
+        try:
+            # One query returns at most 1,000 lessons, so it asks until none are left.
+            while lessons := db.table("lessons").select("id, user_id").eq("user_id", user_id).execute().data:
+                for lesson in lessons:
+                    _remove_lesson(lesson)
+            # Last: it takes every other row of this person with it, the deletion's own row too.
+            db.auth.admin.delete_user(user_id)
+        except Exception:
+            log.exception("Removing deleted account %s failed", user_id)
 
 
 def clean_up() -> None:
@@ -162,3 +180,4 @@ def clean_up() -> None:
     dub.expire_stale_voices()
     delete_old_logs()
     remove_deleted_lessons()
+    remove_deleted_accounts()

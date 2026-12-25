@@ -138,9 +138,10 @@ const SECTIONS = [
         </p>
         <p>
           We keep your account and what you created for as long as your account exists. A lesson you delete is hidden at
-          once, and its videos and notes are removed about 24 hours later. When you ask us to delete your account, we
-          delete your account, lessons, tutor chats and notes within 30 days. Server logs are kept for a short time by
-          our providers and then deleted.
+          once, and its videos and notes are removed about 24 hours later. When you delete your account in the account
+          menu, it is closed at once, and your account, lessons, videos and notes are removed about 24 hours later. If
+          you ask us by email instead, we do this within 30 days. Server logs are kept for a short time by our providers
+          and then deleted.
         </p>
         <p>
           We protect your data with encrypted connections (HTTPS), checks so each account can reach only its own lessons
@@ -163,9 +164,10 @@ const SECTIONS = [
           <li>stop using your data, by withdrawing your agreement.</li>
         </ul>
         <p>
-          Email {MAIL} from the address on your account. We reply within 30 days. If you are not happy with our answer,
-          you can complain to the Data Protection Board of India, or, if you live in the European Union or the United
-          Kingdom, to your local data protection authority. You can also name a person to use these rights for you.
+          You can delete your account yourself in the account menu. For anything else, email {MAIL} from the address on
+          your account. We reply within 30 days. If you are not happy with our answer, you can complain to the Data
+          Protection Board of India, or, if you live in the European Union or the United Kingdom, to your local data
+          protection authority. You can also name a person to use these rights for you.
         </p>
       </>
     ),
@@ -210,7 +212,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="24 December 2026"
+      updated="25 December 2026"
       intro={
         <p>
           Lerno turns maths questions into short animated lessons. To do that, it needs a little of your data. This page

@@ -2,7 +2,7 @@ import { MoreHorizontal } from "@keyline-icons/react";
 import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
-import DeleteLessonDialog from "@/components/app/DeleteLessonDialog";
+import DeleteDialog from "@/components/app/DeleteDialog";
 import { ApiError, isMaking, lessonName, type Lesson } from "@/lib/api";
 import { prefetchLesson } from "@/lib/lessonStore";
 import { cn } from "@/lib/utils";
@@ -77,8 +77,10 @@ export default function LessonRow({ lesson, repeated, onOpen, onRename, onDelete
         )}
       </div>
       {asking && (
-        <DeleteLessonDialog
-          name={lessonName(lesson)}
+        <DeleteDialog
+          title={`Delete “${lessonName(lesson)}”?`}
+          text="Its videos and your notes will be deleted too. You can't undo this."
+          failure="Couldn't delete this lesson. Try again."
           onClose={() => setAsking(false)}
           onDelete={async () => {
             await onDelete();
