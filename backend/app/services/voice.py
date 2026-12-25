@@ -6,6 +6,8 @@ import re
 import threading
 import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from typing import NamedTuple
 
 import httpx
@@ -17,7 +19,7 @@ MURF_SECONDS = 60
 # Our Murf plan takes 5 calls at a time. Another job on another machine can still go over, so a refused call waits
 # and tries again.
 _murf_slots = threading.BoundedSemaphore(5)
-MURF_TRIES = 3
+MURF_TRIES = 5
 VOICES = {
     "en": {"voiceId": "en-IN-isha", "locale": "en-IN", "style": "Narration"},
     "hi": {"voiceId": "hi-IN-shweta", "locale": "hi-IN"},
@@ -169,15 +171,20 @@ def speak(text: str, language: str) -> Clip:
     return Clip(clip, [round(max(ms - lead_ms, 0)) for ms in starts])
 
 
+def speak_all(texts: list[str], language: str) -> list[Clip]:
+    # All sentences at once; the slots keep the calls within Murf's limit.
+    with ThreadPoolExecutor() as pool:
+        return list(pool.map(partial(speak, language=language), texts))
+
+
 def _narrate(narration: str) -> Voice:
-    sentences, clips, word_ms, at = [], [], [], 0.0
-    for text in split_sentences(narration):
-        clip = speak(text, "en")
-        clips.append(clip.samples)
-        word_ms.append(clip.word_ms)
+    texts = split_sentences(narration)
+    clips = speak_all(texts, "en")
+    sentences, at = [], 0.0
+    for text, clip in zip(texts, clips):
         sentences.append(Sentence(text, at, at + clip.seconds))
         at += clip.seconds + PAUSE_SECONDS
-    return Voice(sentences, clips, word_ms)
+    return Voice(sentences, [clip.samples for clip in clips], [clip.word_ms for clip in clips])
 
 
 def narrate(narration: str) -> Voice | None:

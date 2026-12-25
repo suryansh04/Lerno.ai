@@ -1,5 +1,8 @@
 import json
 import logging
+from collections.abc import Iterator
+from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
@@ -40,6 +43,10 @@ MANIM_SECONDS = 170
 # Stays under the 60 seconds where Modal's own time limit stops working.
 FFMPEG_SECONDS = 30
 TIMEOUT_EXIT_CODE = 124
+# Also covers the wait while Claude writes the code.
+SANDBOX_SECONDS = 600
+# Loads Manim, the fonts and LaTeX from disk once, so the real drawing starts faster.
+WARM_UP = "from lerno_theme import *; Text('a'); MathTex('a')"
 
 TIMED_OUT = f"Rendering took longer than {MANIM_SECONDS} seconds. Make the animation shorter and simpler."
 NO_VIDEO = "Manim produced no video. The scene needs at least one self.play() animation."
@@ -126,31 +133,48 @@ def _thumbnail(sandbox: modal.Sandbox, video: str, duration: float) -> bytes | N
     return None
 
 
-def render(code: str, spoken: Voice | None, allow_overlap: bool = False) -> tuple[Rendered | None, str]:
+def _start() -> modal.Sandbox:
     # AI-written code only ever runs here: isolated, no network, no secrets.
-    sandbox = modal.Sandbox.create(image=MANIM_IMAGE, block_network=True, timeout=300, cpu=2, memory=2048)
-    try:
-        sandbox.filesystem.write_text(code, f"{WORK_DIR}/scene.py")
-        if spoken:
-            sandbox.filesystem.write_text(json.dumps([s.start for s in spoken.sentences]), TIMING_FILE)
-        if allow_overlap:
-            sandbox.filesystem.write_text("", OVERLAP_ALLOWED_FILE)
-        # Linux timeout, not Modal's: above 60 seconds Modal raises an error instead of reporting the time-out.
-        manim = _run(sandbox, "timeout", str(MANIM_SECONDS), "manim", "-qm", "--progress_bar", "none", "scene.py", "LessonScene")
-        if manim.returncode != 0:
-            return None, _error_text(manim)
-        if _run(sandbox, "test", "-s", VIDEO_FILE).returncode != 0:
-            return None, NO_VIDEO
-        hold, word_starts = 0.0, None
-        if spoken:
-            track = voice.track(spoken, _marks(sandbox, spoken))
-            sandbox.filesystem.write_bytes(track.wav, VOICE_FILE)
-            # An unknown video length means no hold, so the voice may run past the last frame.
-            hold = max(track.seconds - (_duration(sandbox, VIDEO_FILE) or track.seconds), 0)
-            word_starts = track.word_starts_ms
-        video, voiced = _stamp(sandbox, spoken is not None, hold)
-        duration = _duration(sandbox, video)
-        thumbnail = _thumbnail(sandbox, video, duration) if duration else None
-        return Rendered(sandbox.filesystem.read_bytes(video), thumbnail, duration, word_starts if voiced else None), ""
-    finally:
-        sandbox.terminate()
+    sandbox = modal.Sandbox.create(
+        image=MANIM_IMAGE, block_network=True, timeout=SANDBOX_SECONDS, cpu=2, memory=2048
+    )
+    sandbox.exec("python", "-c", WARM_UP)
+    return sandbox
+
+
+@contextmanager
+def starting_sandbox() -> Iterator[Future[modal.Sandbox]]:
+    """A sandbox that starts in the background while the code for it is written."""
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        starting = pool.submit(_start)
+        try:
+            yield starting
+        finally:
+            starting.result().terminate()
+
+
+def render(
+    sandbox: modal.Sandbox, code: str, spoken: Voice | None, allow_overlap: bool = False
+) -> tuple[Rendered | None, str]:
+    sandbox.filesystem.write_text(code, f"{WORK_DIR}/scene.py")
+    if spoken:
+        sandbox.filesystem.write_text(json.dumps([s.start for s in spoken.sentences]), TIMING_FILE)
+    if allow_overlap:
+        sandbox.filesystem.write_text("", OVERLAP_ALLOWED_FILE)
+    # Linux timeout, not Modal's: above 60 seconds Modal raises an error instead of reporting the time-out.
+    manim = _run(sandbox, "timeout", str(MANIM_SECONDS), "manim", "-qm", "--progress_bar", "none", "scene.py", "LessonScene")
+    if manim.returncode != 0:
+        return None, _error_text(manim)
+    if _run(sandbox, "test", "-s", VIDEO_FILE).returncode != 0:
+        return None, NO_VIDEO
+    hold, word_starts = 0.0, None
+    if spoken:
+        track = voice.track(spoken, _marks(sandbox, spoken))
+        sandbox.filesystem.write_bytes(track.wav, VOICE_FILE)
+        # An unknown video length means no hold, so the voice may run past the last frame.
+        hold = max(track.seconds - (_duration(sandbox, VIDEO_FILE) or track.seconds), 0)
+        word_starts = track.word_starts_ms
+    video, voiced = _stamp(sandbox, spoken is not None, hold)
+    duration = _duration(sandbox, video)
+    thumbnail = _thumbnail(sandbox, video, duration) if duration else None
+    return Rendered(sandbox.filesystem.read_bytes(video), thumbnail, duration, word_starts if voiced else None), ""

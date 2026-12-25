@@ -1,6 +1,6 @@
 import logging
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import timedelta
 from functools import partial
 
@@ -14,7 +14,7 @@ from app.config import (
 from app.db import db, now_iso, thumbnail_path, window_start
 from app.schemas import ScenePlan
 from app.services import dub, llm, renderer, voice
-from app.services.voice import Sentence, Voice
+from app.services.voice import Voice
 
 MAX_FIXES = 2
 ACTIVE = ["queued", "generating"]
@@ -24,6 +24,14 @@ log = logging.getLogger(__name__)
 def _update(lesson_id: str, **fields) -> None:
     # Once a lesson is ready or failed, a late job must not change it back.
     db.table("lessons").update(fields).eq("id", lesson_id).in_("status", ACTIVE).execute()
+
+
+def _show_progress(lesson_id: str, **fields) -> None:
+    # Losing a progress update is not worth losing the lesson over.
+    try:
+        _update(lesson_id, **fields)
+    except Exception:
+        log.exception("Saving the progress of lesson %s failed", lesson_id)
 
 
 def _finish(lesson_id: str, **fields) -> None:
@@ -39,37 +47,45 @@ def _upload_thumbnail(lesson_id: str, position: int, thumbnail: bytes) -> None:
         log.exception("Thumbnail upload for scene %s of lesson %s failed", position, lesson_id)
 
 
-def _animate(lesson: dict, position: int, code: str, spoken: Voice | None, sentences: list[Sentence]) -> tuple[dict, str]:
+def _upload(lesson: dict, position: int, rendered: renderer.Rendered) -> str:
+    path = f"{lesson['user_id']}/{lesson['id']}/scene_{position}.mp4"
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        if rendered.thumbnail:
+            pool.submit(_upload_thumbnail, lesson["id"], position, rendered.thumbnail)
+        db.storage.from_(VIDEO_BUCKET).upload(path, rendered.video, {"content-type": "video/mp4", "upsert": "true"})
+    return path
+
+
+def _animate(
+    lesson: dict, position: int, scene: ScenePlan, speaking: Future[Voice | None], on_code: Callable[[], object]
+) -> tuple[dict, str]:
+    # The code only needs estimated sentence lengths, so Murf speaks while it is written.
+    sentences = voice.estimate(scene.narration)
+    code = error = ""
     for attempt in range(MAX_FIXES + 1):
-        rendered, error = renderer.render(code, spoken, allow_overlap=attempt == MAX_FIXES)
+        with renderer.starting_sandbox() as starting:
+            code = llm.fix_manim(code, error, sentences) if attempt else llm.write_manim(scene, sentences)
+            spoken = speaking.result()
+            sentences = spoken.sentences if spoken else sentences
+            on_code()
+            rendered, error = renderer.render(starting.result(), code, spoken, allow_overlap=attempt == MAX_FIXES)
         if rendered:
-            path = f"{lesson['user_id']}/{lesson['id']}/scene_{position}.mp4"
-            db.storage.from_(VIDEO_BUCKET).upload(path, rendered.video, {"content-type": "video/mp4", "upsert": "true"})
-            if rendered.thumbnail:
-                _upload_thumbnail(lesson["id"], position, rendered.thumbnail)
             return {
-                "video_path": path,
+                "video_path": _upload(lesson, position, rendered),
                 "duration_seconds": rendered.duration,
                 "word_starts_ms": rendered.word_starts_ms,
             }, code
         log.warning("Scene %s render failed (attempt %s): %s", position, attempt + 1, error[-500:])
-        if attempt < MAX_FIXES:
-            code = llm.fix_manim(code, error, sentences)
     return {}, code
 
 
-def _scene_row(lesson: dict, position: int, scene: ScenePlan) -> dict:
+def _scene_row(lesson: dict, on_code: Callable[[], object], position: int, scene: ScenePlan) -> dict:
     code, video = None, {}
     # One scene crashing must not take down the other two.
     try:
-        # The code only needs estimated sentence lengths, so Murf speaks while it is written.
-        estimated = voice.estimate(scene.narration)
         with ThreadPoolExecutor(max_workers=1) as pool:
             speaking = pool.submit(voice.narrate, scene.narration)
-            code = llm.write_manim(scene, estimated)
-        spoken = speaking.result()
-        _update(lesson["id"], step=3)
-        video, code = _animate(lesson, position, code, spoken, spoken.sentences if spoken else estimated)
+            video, code = _animate(lesson, position, scene, speaking, on_code)
     except Exception:
         log.exception("Scene %s of lesson %s crashed", position, lesson["id"])
     return {
@@ -100,13 +116,16 @@ def run(lesson_id: str, language: str | None = None, start_dub: Callable[[str, s
     if lesson["status"] not in ACTIVE:
         return
     try:
-        _update(lesson_id, status="generating", step=1)
-        plan = llm.plan_lesson(lesson["topic"], lesson["audience"])
-        scenes = plan.scenes[:SCENES_PER_LESSON]
-        # Empty, not blank, so the app falls back to the topic.
-        _update(lesson_id, step=2, title=plan.title.strip() or None)
-        with ThreadPoolExecutor() as pool:
-            rows = list(pool.map(partial(_scene_row, lesson), range(1, len(scenes) + 1), scenes))
+        # Each save takes most of a second, so progress is saved in the background; one worker keeps the steps in order.
+        with ThreadPoolExecutor(max_workers=1) as saver, ThreadPoolExecutor() as pool:
+            progress = partial(saver.submit, _show_progress, lesson_id)
+            progress(status="generating", step=1)
+            plan = llm.plan_lesson(lesson["topic"], lesson["audience"])
+            scenes = plan.scenes[:SCENES_PER_LESSON]
+            # Empty, not blank, so the app falls back to the topic.
+            progress(step=2, title=plan.title.strip() or None)
+            make = partial(_scene_row, lesson, partial(progress, step=3))
+            rows = list(pool.map(make, range(1, len(scenes) + 1), scenes))
         # An empty plan can't be inserted; it ends below as "couldn't animate".
         if rows:
             db.table("scenes").insert(rows).execute()

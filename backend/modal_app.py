@@ -17,7 +17,9 @@ dub_image = (
     .add_local_python_source("app", ignore=["**/__pycache__/**"])
 )
 
-# Imported here, not in the job, so the memory snapshot holds the loaded code and a new machine skips loading it.
+# Imported here, not in the jobs, so the memory snapshot holds the loaded code and a new machine skips loading it.
+with image.imports():
+    from app.services import pipeline
 with dub_image.imports():
     from app.services import dub
 
@@ -29,10 +31,8 @@ def _show_info() -> None:
 
 
 # Must stay under STALE_AFTER_MINUTES, so a job never outlives the "too slow" check.
-@app.function(timeout=20 * 60)
+@app.function(timeout=20 * 60, enable_memory_snapshot=True)
 def generate_lesson(lesson_id: str, language: str | None = None) -> None:
-    from app.services import pipeline
-
     _show_info()
     pipeline.run(lesson_id, language, dub_lesson.spawn)
 
@@ -59,6 +59,4 @@ def api():
 
 @app.function(schedule=modal.Period(minutes=5))
 def clean_up() -> None:
-    from app.services import pipeline
-
     pipeline.clean_up()
