@@ -87,6 +87,8 @@ class ScenePlan(BaseModel):
 
 
 class LessonPlan(BaseModel):
+    # First, so the numbers are worked out before the scenes use them; never shown or saved.
+    working: str
     title: str
     scenes: list[ScenePlan]
 

@@ -45,8 +45,9 @@ FFMPEG_SECONDS = 30
 TIMEOUT_EXIT_CODE = 124
 # Also covers the wait while Claude writes the code.
 SANDBOX_SECONDS = 600
-# Loads Manim, the fonts and LaTeX from disk once, so the real drawing starts faster.
-WARM_UP = "from lerno_theme import *; Text('a'); MathTex('a')"
+# Loads Manim, the fonts and LaTeX from disk once, so the real drawing starts faster. It has its own folder:
+# Manim deletes its LaTeX files when done, which broke a drawing that ran at the same moment.
+WARM_UP = "from lerno_theme import *; config.media_dir = '/tmp/warm_up'; Text('a'); MathTex('a')"
 
 TIMED_OUT = f"Rendering took longer than {MANIM_SECONDS} seconds. Make the animation shorter and simpler."
 NO_VIDEO = "Manim produced no video. The scene needs at least one self.play() animation."

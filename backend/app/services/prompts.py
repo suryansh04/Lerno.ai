@@ -87,18 +87,23 @@ origin, then adding them tip to tail. Each scene shows a diagram with labels (na
 Use axes only for graphs and coordinates, never for shapes like triangles or squares.
 Keep each screen easy to read: {SCREEN_LIMITS}. When there are many values, write them in one equation beside the
 diagram instead of a label on every shape; split longer working into short lines that appear one after another, and
-fade out text that is no longer needed.
+fade out text that is no longer needed. There is little room beside a wide diagram: a label to its left or right has at
+most 3 words or one short equation ("h = 3"); anything longer goes below the diagram.
+
+First fill in working, at most 90 words, never shown to the student: the one example used in all three scenes, every
+number that will appear, worked out and checked, and why the rule is true in one line.
 
 Give the whole lesson a title: a short name of at most 5 words in plain text, for example "Area under y = x²".
 
 For each scene give:
 - title: at most 5 words
-- narration: read aloud to the student by a voice: 2 or 3 short sentences, 20-30 words in all, each ending with a
-  full stop; say what appears and why it matters, in the order it appears; write all maths as spoken words
-  ("y equals x squared", "one half"), never symbols or digits, and no abbreviations
-- animation_description: 5 to 7 numbered steps in the order they are animated; for each step say what appears, its
-  exact text (every label and equation), its colour (one of {COLORS}), and where it is placed (left, right of the
-  diagram, below); work out every number shown and check it, so the animation never has to calculate
+- narration: read aloud to the student by a voice: 2 or 3 short sentences of at most 11 words each, 20-30 words in
+  all, each ending with a full stop; say what appears and why it matters, in the order it appears; write all maths as
+  spoken words ("y equals x squared", "one half"), never symbols or digits, and no abbreviations
+- animation_description: 5 or 6 numbered steps in the order they are animated, one or two new things in each; for each
+  step say what appears, its exact text (every label and equation, with maths as symbols: "A = πr²", never
+  "pi x r squared"), its colour (one of {COLORS}), and where it is placed
+  (left, right of the diagram, below); work out every number shown and check it, so the animation never has to calculate
 - mcq_question and mcq_choices: test understanding, not memory: the student applies the idea or predicts a result;
   exactly 4 choices, the wrong ones being common mistakes (for example a wrong formula or a skipped step), the
   correct one at a random position, its 0-based index in mcq_correct_index
