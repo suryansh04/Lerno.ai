@@ -22,7 +22,7 @@ export default function AccountMenu() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [shortcuts, setShortcuts] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [help, setHelp] = useState(CONTACT);
   const [place, setPlace] = useState<{ style: CSSProperties; side: "right" | "top" }>({ style: {}, side: "top" });
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export default function AccountMenu() {
         ? { side: "right", style: { left: sidebar.right + GAP, bottom: window.innerHeight - row.bottom } }
         : { side: "top", style: { left: row.left, bottom: window.innerHeight - row.top + 6, width: row.width } },
     );
-    setCopied(false);
+    setHelp(CONTACT);
     setOpen(true);
   };
 
@@ -125,14 +125,13 @@ export default function AccountMenu() {
             </span>
           </div>
           <div className="mx-1 mb-1 h-px bg-white/7" />
-          {/* Copies too: with no mail app set up, a mail link does nothing. */}
-          <a
-            href={`mailto:${CONTACT}`}
+          <button
+            type="button"
             role="menuitem"
             onClick={() =>
               navigator.clipboard.writeText(CONTACT).then(
-                () => setCopied(true),
-                () => {},
+                () => setHelp("Address copied"),
+                () => setHelp(`Copy failed: ${CONTACT}`),
               )
             }
             className={cn(ITEM, "h-11")}
@@ -141,10 +140,10 @@ export default function AccountMenu() {
             <span>
               Get help
               <small aria-live="polite" className="text-muted-foreground block text-[11px]">
-                {copied ? "Address copied" : CONTACT}
+                {help}
               </small>
             </span>
-          </a>
+          </button>
           <button
             type="button"
             role="menuitem"
