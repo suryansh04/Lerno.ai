@@ -6,12 +6,20 @@ import SlabStack from "@/components/making/SlabStack";
 import { READY, SWAP, useStepLabel } from "@/components/making/steps";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import { LEVELS, type LessonWithScenes } from "@/lib/api";
-import { cn, formatTime, prefersReducedMotion } from "@/lib/utils";
+import { cn, prefersReducedMotion } from "@/lib/utils";
 
 // A step that moves fast is still shown for a moment, so the loader never skips one.
 const MIN_STEP_MS = 1200;
 // After the last slab lights, a short pause before the lesson opens.
 const OPEN_DELAY_MS = 1200;
+
+// From real lessons: half are ready in 96 seconds, nearly all in 2 minutes. Words, as an exact countdown would be wrong.
+function timeLeft(seconds: number) {
+  if (seconds < 35) return "Less than 2 minutes left";
+  if (seconds < 75) return "About 1 minute left";
+  if (seconds < 120) return "Almost ready";
+  return "Taking longer than usual";
+}
 
 /** Which slab a lesson is at: Plan, Write or Animate while it is made, Ready at the end, and the step it failed at. */
 function slabOf(lesson: LessonWithScenes) {
@@ -98,7 +106,7 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
 
       <div
         ref={stage}
-        className="ease-snappy relative mt-2 mb-1 w-[min(800px,100%,max(420px,calc((100svh-300px)*800/470)))] [transform:perspective(1000px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] transition-transform duration-600 sm:mt-2.5"
+        className="ease-snappy relative mt-2 mb-1 w-[min(100%,max(180px,calc((100svh-300px)*350/470)))] [transform:perspective(1000px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] transition-transform duration-600 sm:mt-2.5 sm:w-[min(800px,100%,max(420px,calc((100svh-300px)*800/470)))]"
       >
         <SlabStack step={shown} failed={failed} compact={compact} />
       </div>
@@ -139,14 +147,9 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
             </p>
           </>
         ) : (
-          <>
-            <p className="text-[15px] tabular-nums">
-              {formatTime(seconds)} <span className="text-muted-foreground">so far</span>
-            </p>
-            <p className="text-secondary-foreground max-w-[380px] text-[13px]">
-              Usually takes about 2 minutes. You can leave this page. We keep making your lesson.
-            </p>
-          </>
+          <p role="status" className="text-secondary-foreground text-sm">
+            {shown === READY ? "Your lesson is ready" : `${timeLeft(seconds)}. You can leave this page.`}
+          </p>
         )}
         {offline && <p className="text-muted-foreground text-xs">Reconnecting…</p>}
       </div>
