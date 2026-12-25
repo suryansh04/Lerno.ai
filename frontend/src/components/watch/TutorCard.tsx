@@ -63,7 +63,7 @@ export default function TutorCard({ open, onClose, tutor, moment, onAsk }: Tutor
               aria-label="Send"
               disabled={locked || pending}
               className={cn(
-                "absolute top-1.5 right-1.5 grid size-[34px] place-items-center rounded-full transition-[background-color,color] duration-300",
+                "tap absolute top-1.5 right-1.5 grid size-[34px] place-items-center rounded-full transition-[background-color,color] duration-300",
                 draft.trim() && !locked ? "bg-foreground text-background" : "text-muted-foreground bg-[#1a1c26]",
               )}
             >

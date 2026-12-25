@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const GAP = 8;
 const ITEM =
-  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 w-full cursor-pointer items-center justify-between gap-3 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
+  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
 
 interface PickerProps<T extends string> {
   label: string;
@@ -89,7 +89,7 @@ export default function Picker<T extends string>({
         aria-expanded={open}
         aria-labelledby={`${id}-label ${id}-value`}
         className={cn(
-          "text-foreground focus-visible:ring-accent/60 flex h-8 cursor-pointer items-center gap-2 rounded-full bg-white/8 pr-3 pl-3.5 whitespace-nowrap transition-colors outline-none hover:bg-white/12 focus-visible:ring-2",
+          "text-foreground focus-visible:ring-accent/60 tap relative flex h-8 cursor-pointer items-center gap-2 rounded-full bg-white/8 pr-3 pl-3.5 whitespace-nowrap transition-colors outline-none hover:bg-white/12 focus-visible:ring-2",
           open && "bg-white/12",
         )}
       >

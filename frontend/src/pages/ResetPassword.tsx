@@ -9,11 +9,13 @@ import { SURFACES } from "@/components/auth/shapes";
 import SubmitButton from "@/components/auth/SubmitButton";
 import useAuth from "@/hooks/useAuth";
 import useAuthForm from "@/hooks/useAuthForm";
+import usePageTitle from "@/hooks/usePageTitle";
 import { authMessage } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 // The emailed link signs the reader in, so a session here means the link worked.
 export default function ResetPassword() {
+  usePageTitle("Set a new password");
   const { user, loading } = useAuth();
   const [changed, setChanged] = useState(false);
 

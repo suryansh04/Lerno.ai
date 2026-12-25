@@ -7,6 +7,7 @@ import LessonPage from "@/components/watch/LessonPage";
 import LessonSkeleton from "@/components/watch/LessonSkeleton";
 import type { AppData } from "@/hooks/useAppData";
 import useLesson from "@/hooks/useLesson";
+import usePageTitle from "@/hooks/usePageTitle";
 import { lessonName } from "@/lib/api";
 import { UNDERLINE } from "@/lib/styles";
 
@@ -29,6 +30,7 @@ function LessonScreen({ id }: { id: string }) {
 
   // The list has a new name first, right after a rename.
   const name = lessons?.find((l) => l.id === id)?.title ?? (lesson && lessonName(lesson)) ?? "";
+  usePageTitle(missing ? "Lesson not found" : name || "Lesson");
 
   let screen = null;
   if (missing)

@@ -8,7 +8,7 @@ export default function AuthSwitch({ prompt, label, to }: { prompt: string; labe
   return (
     <p className="text-secondary-foreground mt-6 text-center text-sm">
       {prompt}{" "}
-      <Link to={to} className={cn("text-foreground font-medium", UNDERLINE)}>
+      <Link to={to} className={cn("text-foreground tap relative font-medium", UNDERLINE)}>
         {label}
       </Link>
     </p>

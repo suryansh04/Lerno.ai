@@ -9,10 +9,12 @@ import Notice from "@/components/auth/Notice";
 import { SURFACES } from "@/components/auth/shapes";
 import SubmitButton from "@/components/auth/SubmitButton";
 import useAuthForm from "@/hooks/useAuthForm";
+import usePageTitle from "@/hooks/usePageTitle";
 import { authMessage } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 export default function ForgotPassword() {
+  usePageTitle("Reset your password");
   const [sentTo, setSentTo] = useState("");
 
   const { errors, failure, pending, clearError, submit } = useAuthForm(async (data) => {

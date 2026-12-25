@@ -12,12 +12,14 @@ import { SOLIDS } from "@/components/auth/shapes";
 import SubmitButton from "@/components/auth/SubmitButton";
 import TextField from "@/components/auth/TextField";
 import useAuthForm from "@/hooks/useAuthForm";
+import usePageTitle from "@/hooks/usePageTitle";
 import { authMessage } from "@/lib/auth";
 import { UNDERLINE } from "@/lib/styles";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 export default function SignUp() {
+  usePageTitle("Create account");
   const [sentTo, setSentTo] = useState("");
 
   const { errors, failure, pending, clearError, submit } = useAuthForm(async (data) => {

@@ -3,12 +3,14 @@ import { Link } from "react-router";
 import Logo from "@/components/brand/Logo";
 import CtaLink from "@/components/ui/cta-link";
 import { HairlineFigure } from "@/components/ui/hairline-figure";
+import usePageTitle from "@/hooks/usePageTitle";
 import placeValue from "@/vendor/hairline/place-value.js";
 
 export default function NotFound() {
+  usePageTitle("Page not found");
   return (
     <main className="flex min-h-svh flex-col px-6 py-6 sm:px-12 sm:py-8">
-      <Link to="/" aria-label="Lerno home" className="self-start">
+      <Link to="/" aria-label="Lerno home" className="tap relative self-start">
         <Logo />
       </Link>
 

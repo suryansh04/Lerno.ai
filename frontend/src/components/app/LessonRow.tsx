@@ -13,7 +13,8 @@ const MENU_GAP = 4;
 const SWIPE_PX = 76;
 // A finger that moves less than this is a tap.
 const TAP_PX = 8;
-const MENU_ITEM = "flex h-8 w-full items-center rounded-tile px-2.5 text-left text-[13px] outline-none";
+const MENU_ITEM =
+  "flex h-8 pointer-coarse:h-11 w-full items-center rounded-tile px-2.5 text-left text-[13px] outline-none";
 
 interface LessonRowProps {
   lesson: Lesson;
@@ -48,9 +49,9 @@ export default function LessonRow({ lesson, repeated, onOpen, onRename, onDelete
           draggable={false}
           title={lesson.status === "failed" ? "Couldn't make this lesson" : lesson.topic}
           className={cn(
-            "rounded-tile flex h-8 items-center gap-2.5 px-2 text-sm whitespace-nowrap transition-colors duration-200",
+            "rounded-tile flex h-8 items-center gap-2.5 px-2 text-sm whitespace-nowrap transition-colors duration-200 pointer-coarse:h-11",
             active ? "text-foreground pointer-coarse:bg-accent/12" : "text-secondary-foreground hover:text-foreground",
-            editable && "group-hover/row:pr-9 group-has-focus-visible/row:pr-9 pointer-coarse:pr-9",
+            editable && "group-hover/row:pr-9 group-has-focus-visible/row:pr-9 pointer-coarse:pr-11",
           )}
         >
           <span className="flex-1 truncate">{lessonName(lesson)}</span>
@@ -117,7 +118,7 @@ function RowMenu({ name, onRename, onDelete }: { name: string; onRename: () => v
   const place = () => {
     const { top, bottom, right } = trigger.current!.getBoundingClientRect();
     const { style } = menu.current!;
-    const below = bottom + 90 < window.innerHeight;
+    const below = bottom + menu.current!.offsetHeight + MENU_GAP * 2 < window.innerHeight;
     style.top = below ? `${bottom + MENU_GAP}px` : "auto";
     style.bottom = below ? "auto" : `${window.innerHeight - top + MENU_GAP}px`;
     style.right = `${window.innerWidth - right}px`;
@@ -140,7 +141,7 @@ function RowMenu({ name, onRename, onDelete }: { name: string; onRename: () => v
         popoverTarget={id}
         aria-label={`Options for ${name}`}
         className={cn(
-          "text-muted-foreground hover:text-foreground rounded-tight absolute inset-y-0.5 right-0.5 grid w-7 place-items-center opacity-0 transition-opacity duration-150",
+          "text-muted-foreground hover:text-foreground rounded-tight absolute inset-y-0.5 right-0.5 grid w-7 place-items-center opacity-0 transition-opacity duration-150 pointer-coarse:inset-y-0 pointer-coarse:w-11",
           "group-hover/row:opacity-100 group-has-focus-visible/row:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100",
         )}
       >
@@ -227,7 +228,7 @@ function RenameBox({ name, onSave, onClose }: RenameBoxProps) {
         autoFocus
         aria-label="Lesson name"
         // iPhones zoom the page into a box with text under 16px.
-        className="text-foreground caret-accent-soft rounded-tile h-8 w-full bg-[#05060a] px-2 text-sm shadow-[inset_0_0_0_1px_rgba(155,124,255,0.55)] outline-none pointer-coarse:text-base"
+        className="text-foreground caret-accent-soft rounded-tile h-8 w-full bg-[#05060a] px-2 text-sm shadow-[inset_0_0_0_1px_rgba(155,124,255,0.55)] outline-none pointer-coarse:h-11 pointer-coarse:text-base"
       />
       {error && (
         <p role="alert" className="text-danger px-2 py-1 text-xs">

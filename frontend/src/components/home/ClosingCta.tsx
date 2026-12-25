@@ -16,7 +16,7 @@ export default function ClosingCta() {
         Ready to see maths <GradientText>come alive?</GradientText>
       </h2>
       <p className="text-secondary-foreground mx-auto mt-4 max-w-xl text-base sm:text-lg">
-        Type any topic and get your first animated lesson in about 2 minutes.
+        Type any topic and get your first animated lesson in about a minute.
       </p>
       <div className="mt-8 flex justify-center">
         <CtaLink to="/signup" size="lg">

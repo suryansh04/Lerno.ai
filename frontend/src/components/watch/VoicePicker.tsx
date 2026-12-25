@@ -42,7 +42,7 @@ export default function VoicePicker({
               <button
                 type="button"
                 onClick={() => onPick(voice.language)}
-                className="text-foreground cursor-pointer underline"
+                className="text-foreground tap relative cursor-pointer underline"
               >
                 Try again
               </button>

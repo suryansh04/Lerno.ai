@@ -131,14 +131,14 @@ export default function MakingScreen({ lesson, offline, onReady }: MakingScreenP
             <button
               type="button"
               onClick={() => navigate("/new", { state: { topic: lesson.topic, level: lesson.audience, send: true } })}
-              className="bg-foreground text-background mt-2.5 h-[42px] rounded-[10px] px-5 font-semibold shadow-[0_0_32px_rgba(155,124,255,0.3)] transition-[box-shadow,scale] duration-300 hover:shadow-[0_0_44px_rgba(155,124,255,0.5)] active:scale-[0.985]"
+              className="bg-foreground text-background mt-2.5 h-11 rounded-[10px] px-5 font-semibold shadow-[0_0_32px_rgba(155,124,255,0.3)] transition-[box-shadow,scale] duration-300 hover:shadow-[0_0_44px_rgba(155,124,255,0.5)] active:scale-[0.985]"
             >
               Try again
             </button>
             <Link
               to="/new"
               state={{ topic: lesson.topic, level: lesson.audience }}
-              className="text-accent-soft hover:text-foreground decoration-accent-soft/40 mt-1 text-[13px] underline underline-offset-4 transition-colors duration-200 hover:decoration-current"
+              className="text-accent-soft hover:text-foreground decoration-accent-soft/40 tap relative mt-1 text-[13px] underline underline-offset-4 transition-colors duration-200 hover:decoration-current"
             >
               Change the question
             </Link>

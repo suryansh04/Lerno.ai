@@ -1,9 +1,11 @@
-import { useRef, useState, type MouseEvent, type SyntheticEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type SyntheticEvent } from "react";
+
+import { seekKey } from "@/lib/seek";
 
 // State and handlers for the home page's video controls; spread `videoProps` on the video.
 export default function useVideoControls(onSecond?: (second: number) => void) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const seekBarRef = useRef<HTMLButtonElement>(null);
+  const seekBarRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -25,11 +27,17 @@ export default function useVideoControls(onSecond?: (second: number) => void) {
     else video.pause();
   };
 
-  const seek = (event: MouseEvent<HTMLButtonElement>) => {
+  const seek = (event: MouseEvent<HTMLDivElement>) => {
     const video = videoRef.current;
     if (!video || !duration) return;
     const { left, width } = event.currentTarget.getBoundingClientRect();
     video.currentTime = ((event.clientX - left) / width) * duration;
+  };
+
+  const seekWithKey = (event: KeyboardEvent) => {
+    const video = videoRef.current;
+    const time = video && duration ? seekKey(event, video.currentTime, duration) : undefined;
+    if (time !== undefined) video!.currentTime = time;
   };
 
   return {
@@ -41,6 +49,6 @@ export default function useVideoControls(onSecond?: (second: number) => void) {
       onSeeking: updateProgress,
       onLoadedMetadata: (event: SyntheticEvent<HTMLVideoElement>) => setDuration(event.currentTarget.duration),
     },
-    controls: { playing, seconds, duration, seekBarRef, toggle, seek },
+    controls: { playing, seconds, duration, seekBarRef, toggle, seek, seekWithKey },
   };
 }

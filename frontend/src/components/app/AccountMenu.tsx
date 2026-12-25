@@ -19,7 +19,7 @@ const GAP = 8;
 const WIDE = 1024;
 const ITEMS = "[role=menuitem]";
 const ITEM =
-  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 w-full items-center gap-2.5 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
+  "text-secondary-foreground hover:text-foreground focus-visible:text-foreground flex h-8 pointer-coarse:h-11 w-full items-center gap-2.5 rounded-tile px-2.5 text-left text-[13px] outline-none transition-colors duration-150 hover:bg-white/6 focus-visible:bg-white/6";
 
 // The account row and its menu. The menu is drawn over the page, since the sidebar clips what leaves its edges.
 export default function AccountMenu() {
@@ -100,7 +100,6 @@ export default function AccountMenu() {
         onClick={() => (open ? close(false) : show())}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label="Account"
         className={cn(
           "rounded-tile flex w-full items-center gap-2.5 px-1 py-1.5 text-left whitespace-nowrap transition-colors duration-150 hover:bg-white/4",
           open && "bg-white/4",
@@ -109,6 +108,7 @@ export default function AccountMenu() {
       >
         <Avatar name={name} />
         <span className={cn("min-w-0 flex-1", FADE)}>
+          <span className="sr-only">Account: </span>
           <b className="block text-[13px] font-medium">{name}</b>
           <small className="text-muted-foreground block truncate text-[11px]">{user.email}</small>
         </span>

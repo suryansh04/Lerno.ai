@@ -17,7 +17,7 @@ interface VideoControlsProps {
 }
 
 export default function VideoControls({
-  controls: { playing, seconds, duration, seekBarRef, toggle, seek },
+  controls: { playing, seconds, duration, seekBarRef, toggle, seek, seekWithKey },
   children,
   className,
 }: VideoControlsProps) {
@@ -31,11 +31,23 @@ export default function VideoControls({
       <BarButton label={playing ? "Pause" : "Play"} onClick={toggle}>
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
       </BarButton>
-      <button ref={seekBarRef} type="button" onClick={seek} aria-label="Seek" className="relative h-6 flex-1">
+      <div
+        ref={seekBarRef}
+        role="slider"
+        tabIndex={0}
+        aria-label="Seek"
+        aria-valuemin={0}
+        aria-valuemax={Math.round(duration)}
+        aria-valuenow={seconds}
+        aria-valuetext={`${formatTime(seconds)} of ${formatTime(duration)}`}
+        onClick={seek}
+        onKeyDown={seekWithKey}
+        className="tap relative h-6 flex-1 cursor-pointer rounded"
+      >
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/18" />
         <span className="bg-foreground absolute top-1/2 left-0 h-1 w-(--progress,0%) -translate-y-1/2 rounded-full" />
         <span className="bg-foreground absolute top-1/2 left-(--progress,0%) size-3 -translate-1/2 rounded-full shadow-[0_0_0_4px_rgba(155,124,255,0.25)]" />
-      </button>
+      </div>
       <span className="text-secondary-foreground tabular-nums">
         {formatTime(seconds)} / {formatTime(duration)}
       </span>
@@ -53,7 +65,7 @@ interface BarButtonProps {
 // An icon button in the bar, with a hit area bigger than its icon.
 export function BarButton({ label, onClick, children }: BarButtonProps) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="-m-2 p-2">
+    <button type="button" onClick={onClick} aria-label={label} className="tap relative -m-2 p-2">
       {children}
     </button>
   );
@@ -73,7 +85,7 @@ export function CloseButton({ onClick, ref, className }: CloseButtonProps) {
       onClick={onClick}
       aria-label="Close"
       className={cn(
-        "absolute top-3 right-3 grid size-9 place-items-center rounded-full border border-white/10 bg-black/60 backdrop-blur-sm transition-opacity duration-200",
+        "tap absolute top-3 right-3 grid size-9 place-items-center rounded-full border border-white/10 bg-black/60 backdrop-blur-sm transition-opacity duration-200",
         className,
       )}
     >

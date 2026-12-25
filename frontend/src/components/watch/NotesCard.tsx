@@ -117,7 +117,8 @@ export default function NotesCard({
   );
 }
 
-const TOOL = "text-muted-foreground hover:text-foreground rounded-tight px-1.5 py-0.5 text-xs hover:bg-white/6";
+const TOOL =
+  "text-muted-foreground hover:text-foreground tap relative rounded-tight px-1.5 py-1 text-xs hover:bg-white/6";
 
 interface NoteRowProps {
   note: Note;
@@ -211,13 +212,9 @@ function NoteRow({ note, flash, first, folded, onOpen, onEdit, onDelete, onDelet
               className="animate-note-flash rounded-tight pointer-events-none absolute inset-0"
             />
           )}
-          <button
-            type="button"
-            onClick={onOpen}
-            className="grid gap-1 text-left"
-            aria-label={`Play from ${formatTime(note.time_seconds)}`}
-          >
+          <button type="button" onClick={onOpen} className="grid gap-1 text-left">
             <Stamp note className="justify-self-start">
+              <span className="sr-only">Play from </span>
               {formatTime(note.time_seconds)}
             </Stamp>
             <p className="text-sm leading-normal whitespace-pre-line">{note.content}</p>

@@ -9,6 +9,7 @@ import PasswordField from "@/components/auth/PasswordField";
 import { SURFACES } from "@/components/auth/shapes";
 import SubmitButton from "@/components/auth/SubmitButton";
 import useAuthForm from "@/hooks/useAuthForm";
+import usePageTitle from "@/hooks/usePageTitle";
 import { authMessage } from "@/lib/auth";
 import { UNDERLINE } from "@/lib/styles";
 import { supabase } from "@/lib/supabase";
@@ -24,6 +25,7 @@ async function signIn(data: FormData) {
 }
 
 export default function Login() {
+  usePageTitle("Sign in");
   const state = useLocation().state as { refused?: string | null; deleted?: boolean } | null;
   const { errors, failure, pending, clearError, submit } = useAuthForm(signIn);
 
@@ -49,7 +51,7 @@ export default function Login() {
             action={
               <Link
                 to="/forgot-password"
-                className={cn("text-secondary-foreground hover:text-foreground text-sm", UNDERLINE)}
+                className={cn("text-secondary-foreground hover:text-foreground tap relative text-sm", UNDERLINE)}
               >
                 Forgot password?
               </Link>

@@ -10,7 +10,7 @@ import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 
 const VALUES = [
   { icon: Layers, label: "3 levels" },
-  { icon: Timer, label: "Ready in about 2 minutes" },
+  { icon: Timer, label: "Ready in about a minute" },
   { icon: MessageMore, label: "AI tutor" },
 ];
 

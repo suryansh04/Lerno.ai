@@ -104,7 +104,7 @@ export default function AskBox({
         type="submit"
         aria-label={busy ? "Checking your question" : cover ? "Use the suggestion" : "Make lesson"}
         className={cn(
-          "group/send absolute top-2 right-2 z-[4] grid size-9 place-items-center rounded-full sm:size-10",
+          "group/send tap absolute top-2 right-2 z-[4] grid size-9 place-items-center rounded-full sm:size-10",
           "ease-snappy transition-[background-color,color,box-shadow,scale] duration-300 active:scale-94",
           value
             ? "bg-foreground text-background shadow-[0_0_28px_rgba(155,124,255,0.35)]"

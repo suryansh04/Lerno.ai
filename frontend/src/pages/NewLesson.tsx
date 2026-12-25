@@ -9,6 +9,7 @@ import TopicSuggestion from "@/components/app/TopicSuggestion";
 import GradientText from "@/components/brand/GradientText";
 import Picker from "@/components/ui/picker";
 import type { AppData } from "@/hooks/useAppData";
+import usePageTitle from "@/hooks/usePageTitle";
 import { api, ApiError, LEVEL_CLASSES, LEVELS, type Lesson, type Level, type Usage } from "@/lib/api";
 import { rememberMade } from "@/lib/lessonStore";
 import { lastLanguage, saveLevel, savedLevel } from "@/lib/saved";
@@ -48,6 +49,7 @@ const CHIP_COUNT = 3;
 const COUNTER_FROM = 180;
 
 export default function NewLesson() {
+  usePageTitle("New lesson");
   const { lessons, usage, failed, lastCounts, reload } = useOutletContext<AppData>();
   const navigate = useNavigate();
   // A failed lesson's "Try again" sends its topic and level at once; "Change the question" only fills the box.
@@ -148,7 +150,7 @@ export default function NewLesson() {
                 key={chip}
                 type="button"
                 onClick={() => type(chip)}
-                className="text-secondary-foreground hover:text-foreground hover:bg-accent/8 flex-none rounded-full bg-white/[0.025] px-[13px] py-[7px] text-[13px] whitespace-nowrap shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[color,background-color,box-shadow] duration-250 hover:shadow-[inset_0_0_0_1px_rgba(155,124,255,0.4)]"
+                className="text-secondary-foreground hover:text-foreground hover:bg-accent/8 flex-none rounded-full bg-white/[0.025] px-[13px] py-[7px] text-[13px] whitespace-nowrap shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[color,background-color,box-shadow] duration-250 hover:shadow-[inset_0_0_0_1px_rgba(155,124,255,0.4)] pointer-coarse:py-3"
               >
                 {chip}
               </button>

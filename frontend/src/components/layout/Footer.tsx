@@ -19,7 +19,8 @@ const COLUMNS = [
   },
 ];
 
-const LINK_CLASS = "text-muted-foreground hover:text-foreground inline-block py-1 text-sm transition";
+const LINK_CLASS =
+  "text-muted-foreground hover:text-foreground inline-block py-1 pointer-coarse:py-3 text-sm transition";
 
 function FooterLink({ label, href }: { label: string; href: string }) {
   return href.startsWith("#") ? (

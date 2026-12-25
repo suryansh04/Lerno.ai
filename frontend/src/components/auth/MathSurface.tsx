@@ -263,7 +263,7 @@ export default function MathSurface({ shapes, className }: { shapes: ShapeSet; c
           </m.div>
         </AnimatePresence>
 
-        <div role="group" aria-label="Shape" className="pointer-events-auto flex gap-1.5">
+        <div role="group" aria-label="Shape" className="pointer-events-auto flex">
           {shapes.items.map((item, index) => (
             <button
               key={item.name}
@@ -271,7 +271,7 @@ export default function MathSurface({ shapes, className }: { shapes: ShapeSet; c
               onClick={() => setCurrent(index)}
               aria-label={item.name}
               aria-pressed={index === current}
-              className="-my-2 py-2"
+              className="-my-2.5 px-1 py-2.5"
             >
               <span
                 className={cn(

@@ -5,8 +5,10 @@ import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import usePageTitle from "@/hooks/usePageTitle";
 
 export default function Home() {
+  usePageTitle();
   return (
     <>
       <Navbar />

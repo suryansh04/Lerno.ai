@@ -24,7 +24,7 @@ const LOAD_AHEAD = "0px 0px 320px 0px";
 const MORE_ROWS = 3;
 
 export const ICON_BUTTON =
-  "grid size-8 flex-none place-items-center rounded-tile text-muted-foreground transition-colors duration-300 hover:bg-white/5 hover:text-foreground";
+  "tap relative grid size-8 flex-none place-items-center rounded-tile text-muted-foreground transition-colors duration-300 hover:bg-white/5 hover:text-foreground";
 
 // In the rail, words fade out while the sidebar narrows, so nothing wraps mid-animation. The sidebar's `data-rail`
 // drives it, so no part needs to be told.
@@ -45,12 +45,12 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
   return (
     <div data-rail={rail || undefined} className="group/sidebar lg:flex lg:h-svh lg:flex-col">
       {/* `w-0 min-w-full` keeps the faded name from holding the narrow column open. */}
-      <div className="hidden h-[58px] w-0 min-w-full flex-none items-center overflow-hidden pl-[27px] lg:flex">
+      <header className="hidden h-[58px] w-0 min-w-full flex-none items-center overflow-hidden pl-[27px] lg:flex">
         <Link to="/new" className="flex items-center gap-[9px] font-semibold tracking-tight whitespace-nowrap">
           <LogoIcon className="size-[26px] flex-none" />
           <span className={FADE}>Lerno</span>
         </Link>
-      </div>
+      </header>
 
       <aside
         aria-label="Lessons"
@@ -79,7 +79,7 @@ export default function Sidebar({ data, rail, onToggleRail, open, onClose }: Sid
           to="/new"
           onClick={onClose}
           className={cn(
-            "rounded-tile mx-3 mt-1 flex h-10 flex-none items-center gap-2.5 px-3 text-sm font-medium whitespace-nowrap",
+            "rounded-tile mx-3 mt-1 flex h-10 flex-none items-center gap-2.5 px-3 text-sm font-medium whitespace-nowrap pointer-coarse:h-11",
             RAISED_KEY,
             PRESS,
             rail && "lg:mx-2.5 lg:w-10",
@@ -173,7 +173,7 @@ function LessonList({ data, onClose }: { data: AppData; onClose: () => void }) {
 
 function SkeletonRow({ index }: { index: number }) {
   return (
-    <span className="flex h-8 items-center gap-2.5 px-2">
+    <span className="flex h-8 items-center gap-2.5 px-2 pointer-coarse:h-11">
       <i
         className="h-2.5 rounded-full bg-white/6 motion-safe:animate-pulse"
         style={{ width: `${ROW_WIDTHS[index % ROW_WIDTHS.length]}%`, animationDelay: `${index * 120}ms` }}

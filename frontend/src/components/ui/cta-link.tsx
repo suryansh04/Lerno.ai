@@ -7,7 +7,7 @@ import { CTA, CTA_POINTER } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 
 const SIZES = {
-  md: "px-5 py-2.5 text-sm",
+  md: "px-5 py-2.5 pointer-coarse:py-3 text-sm",
   lg: "px-7 py-3.5",
 };
 

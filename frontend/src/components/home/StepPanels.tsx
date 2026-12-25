@@ -100,7 +100,7 @@ export function AskPanel() {
         <div className="flex items-center justify-between gap-3 border-t border-white/6 pt-5">
           <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
             <Timer className="size-3.5" />
-            Ready in about 2 min · Animated
+            Ready in about a minute
           </span>
           <m.span
             variants={press}

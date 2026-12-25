@@ -46,7 +46,7 @@ export default function QuizCard({ open, onClose, scenes, answers, onPick }: Qui
               <button
                 type="button"
                 onClick={() => setShown([...shown, scene.position])}
-                className="text-accent-soft mt-1.5 text-[13px]"
+                className="text-accent-soft tap relative mt-1.5 text-[13px]"
               >
                 Show answer
               </button>

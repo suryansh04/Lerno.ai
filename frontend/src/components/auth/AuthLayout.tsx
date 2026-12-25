@@ -17,7 +17,7 @@ export default function AuthLayout({ shapes, children }: { shapes: ShapeSet; chi
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
       <section className="flex flex-col px-6 py-6 sm:px-12 sm:py-8">
-        <Link to="/" aria-label="Lerno home" className="self-start">
+        <Link to="/" aria-label="Lerno home" className="tap relative self-start">
           <Logo />
         </Link>
 
@@ -27,7 +27,7 @@ export default function AuthLayout({ shapes, children }: { shapes: ShapeSet; chi
           <span>{COPYRIGHT}</span>
           <nav className="flex gap-4">
             {LEGAL_LINKS.map(({ label, href }) => (
-              <Link key={href} to={href} className={cn("hover:text-secondary-foreground", UNDERLINE)}>
+              <Link key={href} to={href} className={cn("hover:text-secondary-foreground tap relative", UNDERLINE)}>
                 {label}
               </Link>
             ))}

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const SHRINK = { type: "spring", stiffness: 260, damping: 34 } as const;
 
-const LINK_CLASS = "text-secondary-foreground hover:text-foreground py-2 text-sm transition";
+const LINK_CLASS = "text-secondary-foreground hover:text-foreground py-2 pointer-coarse:py-3 text-sm transition";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return SECTION_LINKS.map((link) => (
@@ -57,7 +57,7 @@ export default function Navbar() {
           )}
         >
           <m.div layout="position">
-            <Link to="/" aria-label="Lerno home">
+            <Link to="/" aria-label="Lerno home" className="tap relative block">
               <Logo />
             </Link>
           </m.div>
@@ -76,7 +76,7 @@ export default function Navbar() {
             onClick={() => setOpen((isOpen) => !isOpen)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="text-foreground rounded-lg p-2 md:hidden"
+            className="text-foreground tap relative rounded-lg p-2 md:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </m.button>

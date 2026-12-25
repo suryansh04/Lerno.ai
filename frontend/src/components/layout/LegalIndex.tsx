@@ -191,7 +191,7 @@ export function PhoneIndex({ sections, active, minutes, position, onJump }: Inde
                 }}
                 aria-current={index === active ? "location" : undefined}
                 className={cn(
-                  "rounded-row block px-3 py-2 text-sm",
+                  "rounded-row block px-3 py-2 text-sm pointer-coarse:py-3",
                   index === active ? "text-foreground bg-white/4" : "text-secondary-foreground",
                 )}
               >

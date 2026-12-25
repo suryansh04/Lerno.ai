@@ -20,11 +20,11 @@ import useTutor from "@/hooks/useTutor";
 import useVideoTime from "@/hooks/useVideoTime";
 import useVoice from "@/hooks/useVoice";
 import { LEVEL_CLASSES, LEVELS, type Language, type LessonWithScenes, type Scene } from "@/lib/api";
+import { SKIP_SECONDS } from "@/lib/seek";
 import { saveProgress, saveScenesRail, savedProgress, savedScenesRail } from "@/lib/saved";
 import { cn, formatTime } from "@/lib/utils";
 
 const NOTES_LIMIT = 100;
-const SKIP_SECONDS = 5;
 const IDLE_MS = 2500;
 // Just short of the end, so a new voice for a finished scene shows its last frame without ending it again.
 const END_GAP = 0.05;
@@ -659,7 +659,7 @@ function Narration({
   return (
     <p
       className={cn(
-        "text-foreground/50 mx-auto mt-3.5 max-w-[720px] text-center text-base leading-relaxed tracking-[-0.01em] sm:mt-5 sm:min-h-[60px] sm:text-[19px]",
+        "text-foreground/55 mx-auto mt-3.5 max-w-[720px] text-center text-base leading-relaxed tracking-[-0.01em] sm:mt-5 sm:min-h-[60px] sm:text-[19px]",
         className,
       )}
     >

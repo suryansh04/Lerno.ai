@@ -69,7 +69,7 @@ export default function Demo() {
   return (
     <section id="demo" className="relative mx-auto -mt-20 max-w-5xl px-4 md:-mt-28 2xl:max-w-6xl">
       <p className="text-center text-lg font-medium sm:text-xl">
-        See a real lesson. <span className="text-muted-foreground">Made by Lerno in about 2 minutes.</span>
+        See a real lesson. <span className="text-muted-foreground">Made from start to finish by Lerno.</span>
       </p>
 
       <div className="relative isolate mt-8">

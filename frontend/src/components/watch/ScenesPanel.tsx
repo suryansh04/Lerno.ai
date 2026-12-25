@@ -104,7 +104,7 @@ export default function ScenesPanel(props: ScenesPanelProps) {
       >
         {!strip && (
           <>
-            <b className="text-[15px] font-semibold">Scenes</b>
+            <h2 className="text-[15px] font-semibold">Scenes</h2>
             <span className="text-muted-foreground text-xs tabular-nums">
               {scenes.length} scenes{total > 0 && `, ${formatTime(total)}`}
             </span>
@@ -164,7 +164,7 @@ function SceneList({ scenes, current, watched, progress, onSelect, video }: Scen
                       />
                     )}
                     {length > 0 && (
-                      <span className="text-foreground rounded-tight absolute right-1 bottom-1 bg-black/75 px-[5px] py-px text-[10px] tabular-nums">
+                      <span className="text-foreground rounded-tight absolute right-1 bottom-1 bg-black/75 px-[5px] py-px text-[11px] tabular-nums">
                         {formatTime(length)}
                       </span>
                     )}

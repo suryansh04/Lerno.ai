@@ -38,7 +38,6 @@ export default function Dock({ card, onPick }: DockProps) {
           key={name}
           type="button"
           onClick={() => onPick(name)}
-          aria-label={label}
           aria-pressed={card === name}
           aria-keyshortcuts={key}
           className={cn(
@@ -51,7 +50,7 @@ export default function Dock({ card, onPick }: DockProps) {
         >
           {card === name ? <OpenIcon size={16} /> : <Icon size={16} />}
           {label}
-          <span className={HINT}>
+          <span aria-hidden="true" className={HINT}>
             Press <kbd className="text-foreground font-sans">{key}</kbd>
           </span>
         </button>

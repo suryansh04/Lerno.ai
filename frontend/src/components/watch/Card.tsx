@@ -30,7 +30,7 @@ export default function Card({ title, open, onClose, chip, footer, children }: C
       )}
     >
       <div className="flex flex-none items-center gap-2.5 border-b border-white/6 py-3 pr-3 pl-[18px]">
-        <b className="text-[15px] font-semibold">{title}</b>
+        <h2 className="text-[15px] font-semibold">{title}</h2>
         {chip}
         <button type="button" onClick={onClose} aria-label="Close" className={cn(ICON_BUTTON, "ml-auto")}>
           <X size={16} />

@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
 
 import Stamp from "@/components/watch/Stamp";
 import useVideoTime from "@/hooks/useVideoTime";
 import type { Note } from "@/hooks/useNotes";
+import { seekKey } from "@/lib/seek";
 import { cn, formatTime } from "@/lib/utils";
 
 // Markers closer than this share of the bar would overlap, so they merge into one with a count.
@@ -73,38 +74,47 @@ export default function Scrub({ video, playing, duration, notes, onSeek, onOpenN
     onSeek(fraction);
   };
 
+  const onKeyDown = (event: KeyboardEvent) => {
+    const time = duration ? seekKey(event, video?.currentTime ?? 0, duration) : undefined;
+    if (time !== undefined) onSeek(time / duration);
+  };
+
   return (
-    <div
-      ref={bar}
-      role="slider"
-      aria-label="Seek"
-      aria-valuemin={0}
-      aria-valuemax={Math.round(duration)}
-      aria-valuenow={seconds}
-      onPointerDown={(event) => {
-        event.currentTarget.setPointerCapture(event.pointerId);
-        dragging.current = true;
-        seek(event);
-      }}
-      onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && seek(event)}
-      onLostPointerCapture={() => (dragging.current = false)}
-      className="relative ml-1.5 h-[18px] flex-1 cursor-pointer touch-none"
-    >
-      <span className="absolute inset-x-0 top-[7px] h-1 rounded bg-white/18" />
-      <span
-        ref={fill}
-        className="bg-foreground absolute inset-x-0 top-[7px] h-1 origin-left rounded will-change-transform"
-      />
+    <div className="relative ml-1.5 h-[18px] flex-1">
+      <div
+        ref={bar}
+        role="slider"
+        tabIndex={0}
+        aria-label="Seek"
+        aria-valuemin={0}
+        aria-valuemax={Math.round(duration)}
+        aria-valuenow={seconds}
+        aria-valuetext={`${formatTime(seconds)} of ${formatTime(duration)}`}
+        onKeyDown={onKeyDown}
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          dragging.current = true;
+          seek(event);
+        }}
+        onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && seek(event)}
+        onLostPointerCapture={() => (dragging.current = false)}
+        className="tap absolute inset-0 cursor-pointer touch-none rounded"
+      >
+        <span className="absolute inset-x-0 top-[7px] h-1 rounded bg-white/18" />
+        <span
+          ref={fill}
+          className="bg-foreground absolute inset-x-0 top-[7px] h-1 origin-left rounded will-change-transform"
+        />
+      </div>
       {duration > 0 &&
         mergeMarkers(notes, duration).map(({ at, notes: group }) => (
-          // A marker opens its notes; it must not also seek the bar under it.
+          // Beside the bar, not inside it: a control inside a slider is hidden from screen readers.
           <button
             key={group.map((note) => note.id).join()}
             type="button"
             aria-label={`Open ${group.length > 1 ? `${group.length} notes` : "note"} at ${formatTime(group[0].time_seconds)}`}
-            onPointerDown={(event) => event.stopPropagation()}
             onClick={() => onOpenNotes(group.map((note) => note.id))}
-            className="group absolute -top-0.5 grid size-[22px] -translate-x-1/2 place-items-center"
+            className="group absolute -top-[3px] grid size-6 -translate-x-1/2 place-items-center"
             style={{ left: `${at * 100}%` }}
           >
             <i className="bg-accent-soft ease-snappy size-[9px] rotate-45 rounded-[2px] shadow-[0_0_0_2px_#000,0_0_12px_rgba(183,164,255,0.6)] transition-[scale] duration-200 group-hover:scale-125" />
