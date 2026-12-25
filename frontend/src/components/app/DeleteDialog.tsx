@@ -21,7 +21,7 @@ export default function DeleteDialog({ title, text, failure, word, onClose, onDe
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const ready = !word || typed.trim().toUpperCase() === word;
+  const ready = !word || typed.trim() === word;
 
   useEffect(() => dialog.current!.showModal(), []);
 
